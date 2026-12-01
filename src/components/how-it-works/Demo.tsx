@@ -372,8 +372,16 @@ export default function HowItWorksDemo() {
           </div>
         )}
 
+        {/* The early warning is the point of step 2, so say it next to the
+            button that opens it. */}
+        {step === 2 && done[1] && LEAD > 0 && (
+          <p className="animate-fade-in mt-10 border-l-[3px] border-wheat pl-4 text-body-lg font-medium text-ink">
+            {nav.handoff(LEAD)}
+          </p>
+        )}
+
         {/* Back, next, restart */}
-        <div className="mt-10 flex flex-wrap items-center gap-4">
+        <div className={`${step === 2 && done[1] && LEAD > 0 ? "mt-5" : "mt-10"} flex flex-wrap items-center gap-4`}>
           {step > 1 && (
             <button type="button" onClick={() => goTo(step - 1)} className={quietBtn}>
               {nav.back}
