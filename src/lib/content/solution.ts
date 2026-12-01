@@ -1,8 +1,8 @@
 export const intro = {
   eyebrow: "The solution",
-  headline:
-    "One mismatch between what the truck says and what the product actually experienced can mean a rejected load, a disputed claim, or a failed audit.",
-  sub: "FARMILY closes that gap.",
+  headline: "See what happened to each shipment.",
+  sub: "A truck reading can tell a different story from a sensor travelling with the load. FARMILY helps importers and distributors spot temperature problems in transit and hand over a record the buyer can review at delivery.",
+  cta: { label: "Try a simulated shipment", href: "#demo" },
 };
 
 export const pillars = [
