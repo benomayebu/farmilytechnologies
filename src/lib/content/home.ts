@@ -32,7 +32,7 @@ export const pillars = [
 export const videoSection = {
   eyebrow: "How it works",
   headline: "One shipment, from dock to proof.",
-  body: "A sensor goes in with the cargo. FARMILY watches the whole route, catches problems early, and hands over a record anyone downstream can trust.",
+  body: "A sensor goes in with the cargo. FARMILY watches the whole route, catches problems early, and hands over a record anyone downstream can check.",
 };
 
 export const demoTeaser = {
