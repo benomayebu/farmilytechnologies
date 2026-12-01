@@ -19,7 +19,8 @@ export const founderStory = {
   eyebrow: "Where it started",
   paragraphs: [
     "FARMILY started with a simple, personal frustration: watching food lost, undervalued, or mistrusted somewhere between the farm and the people who needed it.",
-    "Benjamin Omayebu began researching the problem as an undergraduate at the University of Buckingham, and that research became the foundation for FARMILY. Today the focus is giving small and mid-size food distributors the tools to prove their shipments are safe, without an enterprise budget.",
+    "Benjamin Omayebu began researching the problem as an undergraduate at the University of Buckingham, and that research became the foundation for FARMILY. Today the focus is cold-chain shipments: giving food importers and distributors a record of what each load went through, which a buyer can check at delivery.",
+    "So far, FARMILY is a working prototype tested with simulated sensor data. We're preparing for our first real-sensor pilot.",
   ],
   // Every claim here can be checked: the degree and programme are named
   // exactly, and the publication links to the publisher's page.
