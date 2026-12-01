@@ -30,7 +30,7 @@ export const segments = [
   {
     key: "distributors",
     name: "Distributors & Importers",
-    line: "Records built for audits, without an enterprise budget.",
+    line: "A record for each load, ready for buyers and audits.",
     // Photo: Unsplash, "white truck parked near white building" — unsplash.com/photos/crHhZlES310
     image: "/images/segment-distributors.jpg",
   },
