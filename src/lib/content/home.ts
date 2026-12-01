@@ -1,10 +1,11 @@
 export const hero = {
   headline: "Prove your cold chain stayed cold.",
   subLine:
-    "Sensor monitoring, smart rules, early warnings and audit-ready records. Built for food distributors and importers, not enterprise budgets.",
-  primaryCta: { label: "Talk to us about piloting", href: "/contact" },
-  secondaryCta: { label: "See how it works", href: "/solution#demo" },
-  status: "Working prototype. Tested with simulated sensors. First real device next.",
+    "Track temperatures during refrigerated shipments, get warned about breaches, and share a verifiable record after delivery. Built for food importers and distributors.",
+  primaryCta: { label: "Try a simulated shipment", href: "/solution#demo" },
+  secondaryCta: { label: "Talk to us about piloting", href: "/contact" },
+  status:
+    "Working prototype tested with simulated sensor data. We're preparing for our first real-sensor pilot.",
 };
 
 export const pillars = [
