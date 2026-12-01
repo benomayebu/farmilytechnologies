@@ -53,8 +53,8 @@ export const statusNote =
  */
 export const appScreens = {
   eyebrow: "Inside FARMILY",
-  headline: "Real screens, on simulated trips.",
-  sub: "These screens come from a development build of FARMILY, running on trips from our simulator. Alerts, the web screens and the first real sensor are still in progress.",
+  headline: "Prototype screens with simulated shipment data.",
+  sub: "These come from a development build of FARMILY, running trips from our simulator. They show other example lots, not S2-DEMO. Alerts, the web screens and the first real sensor are still in progress.",
   items: [
     {
       key: "shipments",
