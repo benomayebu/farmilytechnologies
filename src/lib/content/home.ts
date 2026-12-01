@@ -46,23 +46,25 @@ export const closingCta = {
   cta: "Talk to us about piloting",
 };
 
-// Hero report card. Numbers come from the FARMILY simulator's power_loss
-// scenario (S2), a 2-hour run with one reading a minute. Always labelled
-// as simulated.
+// Hero report card. Every number is worked out from the shared S2-DEMO
+// readings in src/lib/demoShipment.ts. Always labelled as simulated.
 export const heroReport = {
   title: "Sealed shipment report",
   lot: "Example trip · Lot S2-DEMO · Chilled seafood",
   simulatedLabel: "Simulated data",
   chartLabel: "Temperature over 2 hours",
-  limitLabel: "Example limit 5°C",
-  excursionNote: "Reefer power lost for 22 minutes. Peak 9.4°C.",
-  stats: [
-    { label: "Peak", value: "9.4°C" },
-    { label: "Above limit", value: "22 min" },
-    { label: "In spec", value: "98 of 120 min" },
-  ],
-  integrityLabel: "Sealed record unchanged",
-  integrityValue: "Integrity: PASS",
-  ariaLabel:
-    "Example sealed shipment report, simulated data. Example trip, lot S2-DEMO, chilled seafood. Over a 2-hour run, reefer power was lost for 22 minutes and the temperature rose above the 5°C example limit for 22 minutes, peaking at 9.4°C. In spec 98 of 120 minutes. Integrity check: pass.",
+  limitLabel: (limit: string) => `Example limit ${limit}`,
+  excursionNote: (powerMinutes: number, peak: string) =>
+    `Reefer power lost for ${powerMinutes} minutes. Peak ${peak}.`,
+  statLabels: { peak: "Peak", above: "Above limit", within: "Within limit" },
+  temperatureOutcome: {
+    label: "Temperature outcome",
+    value: "Temperature breach recorded",
+    detail: (minutes: number, limit: string) => `${minutes} min above the ${limit} example limit`,
+  },
+  integrity: {
+    label: "Record integrity",
+    value: "Record unchanged since sealing",
+    detail: "The integrity check ran and passed.",
+  },
 } as const;
