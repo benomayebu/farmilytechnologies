@@ -13,19 +13,19 @@ export const pillars = [
     key: "sense",
     name: "Sense",
     description:
-      "Reads temperature, location and handling events from shipment sensors. Tested with simulated sensors so far.",
+      "Links sensor readings to a specific shipment, so every reading belongs to a load. Tested with simulated sensors so far.",
   },
   {
     key: "detect",
     name: "Detect",
     description:
-      "Smart rules and early warnings flag problems before they become a rejected shipment.",
+      "Flags when readings go outside the shipment's limit or stop arriving, and warns while the temperature is still rising.",
   },
   {
     key: "prove",
     name: "Prove",
     description:
-      "Reports built from sealed records. Each record is hash-chained and signed, so anyone can check the report offline.",
+      "Shares a sealed record that shows what was recorded, and whether the record has changed since it was sealed.",
   },
 ] as const;
 
@@ -36,10 +36,10 @@ export const videoSection = {
 };
 
 export const demoTeaser = {
-  eyebrow: "Try it yourself",
-  headline: "Break a shipment on purpose.",
-  body: "Step through one simulated trip. Cut the power, watch the early warning, and see the sealed report at the end.",
-  cta: { label: "Try the demo", href: "/solution#demo" },
+  eyebrow: "Simulated demo",
+  headline: "See what happens when refrigeration fails.",
+  body: "Take one chilled seafood shipment, cut the reefer power, and follow it to the sealed report. Four short steps, no sign-up.",
+  cta: { label: "Try a simulated shipment", href: "/solution#demo" },
 };
 
 export const closingCta = {
