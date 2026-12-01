@@ -213,7 +213,7 @@ export default function HowItWorksDemo() {
                   ].map(([label, value]) => (
                     <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line py-3 last:border-b-0">
                       <dt className="text-ink/70">{label}</dt>
-                      <dd className={`font-medium ${value === sensor.waiting ? "text-ink/60" : "text-ink"}`}>{value}</dd>
+                      <dd className={`font-medium ${value === sensor.waiting ? "text-ink/70" : "text-ink"}`}>{value}</dd>
                     </div>
                   ))}
                 </dl>
