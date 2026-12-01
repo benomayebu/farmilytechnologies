@@ -16,7 +16,7 @@ const publicSans = Public_Sans({
 const siteUrl = "https://farmilytechnologies.com";
 const title = "FARMILY | Prove your cold chain stayed cold";
 const description =
-  "Sensor monitoring, smart rules, early warnings and audit-ready records. Built for food distributors and importers, not enterprise budgets.";
+  "Track temperatures during refrigerated shipments, get warned about breaches, and share a verifiable record after delivery. Built for food importers and distributors.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <IOSTapFix />
         <Header />
-        <main id="main" tabIndex={-1} className="flex-1 scroll-mt-16 outline-none">
+        <main id="main" tabIndex={-1} className="flex-1 scroll-mt-20 outline-none">
           {children}
         </main>
         <Footer />

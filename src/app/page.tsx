@@ -24,7 +24,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate flex items-center overflow-hidden bg-ink text-paper lg:min-h-[min(840px,calc(100svh-4rem))]">
+      <section className="relative isolate flex items-center overflow-hidden bg-ink text-paper lg:min-h-[min(840px,calc(100svh-5rem))]">
         {/* Still photo: it sits behind the text, so it should not move. The
             navy gradient is strongest behind the headline and buttons on the
             left and opens up toward the truck on the right. */}

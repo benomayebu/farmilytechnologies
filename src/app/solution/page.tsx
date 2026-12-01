@@ -13,6 +13,7 @@ import {
   TruckIcon,
   WarehouseIcon,
 } from "@/components/icons";
+import Button from "@/components/ui/Button";
 import { intro, pillars, segments, status, statusNote } from "@/lib/content/solution";
 
 export const metadata: Metadata = {
@@ -32,14 +33,15 @@ export default function SolutionPage() {
         title={intro.headline}
         backdrop={{
           image: "/images/backgrounds/solution-reefer-trailer.webp",
-          // The long headline runs further right, so its strip is firmer.
+          // The intro paragraph runs well right, so its strip is firmer.
           overlay:
             "lg:bg-gradient-to-r lg:from-paper-deep/90 lg:from-45% lg:via-paper-deep/65 lg:via-70% lg:to-transparent lg:to-90% xl:from-35% xl:via-paper-deep/55 xl:via-60% xl:to-80%",
         }}
       >
-        <p className="font-display text-xl font-normal italic text-teal-deep">
-          {intro.sub}
-        </p>
+        <p>{intro.sub}</p>
+        <Button href={intro.cta.href} className="mt-7">
+          {intro.cta.label}
+        </Button>
       </PageHero>
 
       {/* What it produces */}

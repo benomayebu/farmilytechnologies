@@ -56,22 +56,22 @@ export default function Header() {
       className={`material-header sticky top-0 z-50 ${scrolled ? "is-scrolled" : ""}`}
     >
 
-      <Container className="flex h-16 items-center justify-between">
+      <Container className="flex h-20 items-center justify-between">
         <Link
           href="/"
           className="flex items-center"
           onClick={() => setOpen(false)}
         >
-          {/* Source is 579x640; width/height are the size it is shown at
-              (40px tall), keeping that ratio, so Next serves a 1x/2x file
+          {/* Source is 579x640; width/height are the largest size it is shown
+              at (64px tall), keeping that ratio, so Next serves a 1x/2x file
               sized for the header instead of the full PNG. */}
           <Image
             src="/logo.png"
             alt="FARMILY"
-            width={36}
-            height={40}
+            width={58}
+            height={64}
             preload
-            className="h-10 w-auto"
+            className="h-14 w-auto sm:h-16"
           />
         </Link>
 

@@ -1,10 +1,11 @@
 export const hero = {
   headline: "Prove your cold chain stayed cold.",
   subLine:
-    "Sensor monitoring, smart rules, early warnings and audit-ready records. Built for food distributors and importers, not enterprise budgets.",
-  primaryCta: { label: "Talk to us about piloting", href: "/contact" },
-  secondaryCta: { label: "See how it works", href: "/solution#demo" },
-  status: "Working prototype. Tested with simulated sensors. First real device next.",
+    "Track temperatures during refrigerated shipments, get warned about breaches, and share a verifiable record after delivery. Built for food importers and distributors.",
+  primaryCta: { label: "Try a simulated shipment", href: "/solution#demo" },
+  secondaryCta: { label: "Talk to us about piloting", href: "/contact" },
+  status:
+    "Working prototype tested with simulated sensor data. We're preparing for our first real-sensor pilot.",
 };
 
 export const pillars = [
@@ -12,33 +13,33 @@ export const pillars = [
     key: "sense",
     name: "Sense",
     description:
-      "Reads temperature, location and handling events from shipment sensors. Tested with simulated sensors so far.",
+      "Links sensor readings to a specific shipment, so every reading belongs to a load. Tested with simulated sensors so far.",
   },
   {
     key: "detect",
     name: "Detect",
     description:
-      "Smart rules and early warnings flag problems before they become a rejected shipment.",
+      "Flags when readings go outside the shipment's limit or stop arriving, and warns while the temperature is still rising.",
   },
   {
     key: "prove",
     name: "Prove",
     description:
-      "Reports built from sealed records. Each record is hash-chained and signed, so anyone can check the report offline.",
+      "Shares a sealed record that shows what was recorded, and whether the record has changed since it was sealed.",
   },
 ] as const;
 
 export const videoSection = {
   eyebrow: "How it works",
   headline: "One shipment, from dock to proof.",
-  body: "A sensor goes in with the cargo. FARMILY watches the whole route, catches problems early, and hands over a record anyone downstream can trust.",
+  body: "A sensor goes in with the cargo. FARMILY watches the whole route, catches problems early, and hands over a record anyone downstream can check.",
 };
 
 export const demoTeaser = {
-  eyebrow: "Try it yourself",
-  headline: "Break a shipment on purpose.",
-  body: "Step through one simulated trip. Cut the power, watch the early warning, and see the sealed report at the end.",
-  cta: { label: "Try the demo", href: "/solution#demo" },
+  eyebrow: "Simulated demo",
+  headline: "See what happens when refrigeration fails.",
+  body: "Take one chilled seafood shipment, cut the reefer power, and follow it to the sealed report. Four short steps, no sign-up.",
+  cta: { label: "Try a simulated shipment", href: "/solution#demo" },
 };
 
 export const closingCta = {
@@ -46,23 +47,25 @@ export const closingCta = {
   cta: "Talk to us about piloting",
 };
 
-// Hero report card. Numbers come from the FARMILY simulator's power_loss
-// scenario (S2), a 2-hour run with one reading a minute. Always labelled
-// as simulated.
+// Hero report card. Every number is worked out from the shared S2-DEMO
+// readings in src/lib/demoShipment.ts. Always labelled as simulated.
 export const heroReport = {
   title: "Sealed shipment report",
   lot: "Example trip · Lot S2-DEMO · Chilled seafood",
   simulatedLabel: "Simulated data",
   chartLabel: "Temperature over 2 hours",
-  limitLabel: "Example limit 5°C",
-  excursionNote: "Reefer power lost for 22 minutes. Peak 9.4°C.",
-  stats: [
-    { label: "Peak", value: "9.4°C" },
-    { label: "Above limit", value: "22 min" },
-    { label: "In spec", value: "98 of 120 min" },
-  ],
-  integrityLabel: "Sealed record unchanged",
-  integrityValue: "Integrity: PASS",
-  ariaLabel:
-    "Example sealed shipment report, simulated data. Example trip, lot S2-DEMO, chilled seafood. Over a 2-hour run, reefer power was lost for 22 minutes and the temperature rose above the 5°C example limit for 22 minutes, peaking at 9.4°C. In spec 98 of 120 minutes. Integrity check: pass.",
+  limitLabel: (limit: string) => `Example limit ${limit}`,
+  excursionNote: (powerMinutes: number, peak: string) =>
+    `Reefer power lost for ${powerMinutes} minutes. Peak ${peak}.`,
+  statLabels: { peak: "Peak", above: "Above limit", within: "Within limit" },
+  temperatureOutcome: {
+    label: "Temperature outcome",
+    value: "Temperature breach recorded",
+    detail: (minutes: number, limit: string) => `${minutes} min above the ${limit} example limit`,
+  },
+  integrity: {
+    label: "Record integrity",
+    value: "Record unchanged since sealing",
+    detail: "The integrity check ran and passed.",
+  },
 } as const;

@@ -1,8 +1,8 @@
 export const intro = {
   eyebrow: "The solution",
-  headline:
-    "One mismatch between what the truck says and what the product actually experienced can mean a rejected load, a disputed claim, or a failed audit.",
-  sub: "FARMILY closes that gap.",
+  headline: "See what happened to each shipment.",
+  sub: "A truck reading can tell a different story from a sensor travelling with the load. FARMILY helps importers and distributors spot temperature problems in transit and hand over a record the buyer can review at delivery.",
+  cta: { label: "Try a simulated shipment", href: "#demo" },
 };
 
 export const pillars = [
@@ -30,7 +30,7 @@ export const segments = [
   {
     key: "distributors",
     name: "Distributors & Importers",
-    line: "Records built for audits, without an enterprise budget.",
+    line: "A record for each load, ready for buyers and audits.",
     // Photo: Unsplash, "white truck parked near white building" — unsplash.com/photos/crHhZlES310
     image: "/images/segment-distributors.jpg",
   },
@@ -53,8 +53,8 @@ export const statusNote =
  */
 export const appScreens = {
   eyebrow: "Inside FARMILY",
-  headline: "Real screens, on simulated trips.",
-  sub: "These screens come from a development build of FARMILY, running on trips from our simulator. Alerts, the web screens and the first real sensor are still in progress.",
+  headline: "Prototype screens with simulated shipment data.",
+  sub: "These come from a development build of FARMILY, running trips from our simulator. They show other example lots, not S2-DEMO. Alerts, the web screens and the first real sensor are still in progress.",
   items: [
     {
       key: "shipments",
