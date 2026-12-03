@@ -14,9 +14,9 @@ const publicSans = Public_Sans({
 });
 
 const siteUrl = "https://farmilytechnologies.com";
-const title = "FARMILY | Prove your cold chain stayed cold";
+const title = "FARMILY | Know when a refrigerated shipment gets too warm";
 const description =
-  "Track temperatures during refrigerated shipments, get warned about breaches, and share a verifiable record after delivery. Built for food importers and distributors.";
+  "FARMILY helps refrigerated food importers and distributors spot temperature problems in transit and share a verifiable temperature record with the buyer at delivery.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

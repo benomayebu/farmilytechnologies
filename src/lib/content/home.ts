@@ -1,7 +1,8 @@
 export const hero = {
-  headline: "Prove your cold chain stayed cold.",
+  audience: "For refrigerated food importers and distributors",
+  headline: "Know when a refrigerated shipment gets too warm.",
   subLine:
-    "Track temperatures during refrigerated shipments, get warned about breaches, and share a verifiable record after delivery. Built for food importers and distributors.",
+    "FARMILY helps you spot temperature problems in transit and share a verifiable temperature record with your buyer at delivery.",
   primaryCta: { label: "Try a simulated shipment", href: "/solution#demo" },
   secondaryCta: { label: "Discuss a pilot", href: "/contact" },
   status:
