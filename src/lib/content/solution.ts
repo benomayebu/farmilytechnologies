@@ -64,6 +64,10 @@ export const appScreens = {
       width: 1600,
       height: 1075,
       alt: "FARMILY shipments list showing nine simulated lots. Two are flagged, the rest are on track, draft or delivered.",
+      callouts: [
+        { tone: "alert", label: "Flagged", value: "DEMO-4521 · Chilled lobster", place: "left" },
+        { tone: "neutral", label: "In transit", value: "5 lots" , place: "right" },
+      ],
     },
     {
       key: "lot",
@@ -73,6 +77,10 @@ export const appScreens = {
       width: 1600,
       height: 1075,
       alt: "A flagged simulated lot of chilled lobster. The chart shows the temperature rising to 9.4 °C after a power loss, then recovering. 75.8% of the trip was in spec.",
+      callouts: [
+        { tone: "alert", label: "Longest excursion", value: "22 min", place: "left" },
+        { tone: "neutral", label: "Time in spec", value: "75.8%", place: "right" },
+      ],
     },
     {
       key: "alert",
@@ -92,6 +100,10 @@ export const appScreens = {
       width: 1600,
       height: 1075,
       alt: "A simulated lot report: no temperature excursion, 100% time in spec, and a Verified badge confirming the sealed records are unchanged.",
+      callouts: [
+        { tone: "ok", label: "Integrity", value: "Verified, unchanged", place: "left" },
+        { tone: "neutral", label: "Time in spec", value: "100%", place: "right" },
+      ],
     },
   ],
 } as const;
