@@ -3,7 +3,7 @@ export const hero = {
   subLine:
     "Track temperatures during refrigerated shipments, get warned about breaches, and share a verifiable record after delivery. Built for food importers and distributors.",
   primaryCta: { label: "Try a simulated shipment", href: "/solution#demo" },
-  secondaryCta: { label: "Talk to us about piloting", href: "/contact" },
+  secondaryCta: { label: "Discuss a pilot", href: "/contact" },
   status:
     "Working prototype tested with simulated sensor data. We're preparing for our first real-sensor pilot.",
 };
@@ -44,7 +44,7 @@ export const demoTeaser = {
 
 export const closingCta = {
   line: "Built and tested with simulated data. We're looking for our first pilot partners.",
-  cta: "Talk to us about piloting",
+  cta: "Discuss a pilot",
 };
 
 // Hero report card. Every number is worked out from the shared S2-DEMO

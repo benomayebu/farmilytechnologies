@@ -19,7 +19,7 @@ export const nav = {
   back: "Back",
   restart: "Restart demo",
   next: ["See shipment monitoring", "Review the warning", "View sealed report"],
-  pilot: "Talk to us about piloting",
+  pilot: "Discuss a pilot",
   handoff: (lead: number) =>
     `FARMILY sent a warning ${lead} minutes before the shipment crossed the example limit.`,
 };
