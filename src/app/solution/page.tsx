@@ -60,6 +60,11 @@ export default function SolutionPage() {
                 sealed compliance record. The report is built from sealed records, not
                 assembled by hand the night before an audit.
               </p>
+              {/* The card beside this is the demo's shipment, so offer the
+                  demo here too, before the features and the gallery. */}
+              <Button href={intro.cta.href} className="mt-7">
+                {intro.cta.label}
+              </Button>
             </div>
             <Reveal delay={120} variant="materialize">
               <ProductPreview />
