@@ -4,7 +4,8 @@ import Container from "@/components/ui/Container";
 
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/solution", label: "Solution" },
+  { href: "/solution", label: "How it works" },
+  { href: "/solution#demo", label: "Try the demo" },
   { href: "/about", label: "About" },
   { href: "/research", label: "Research" },
   { href: "/contact", label: "Contact" },

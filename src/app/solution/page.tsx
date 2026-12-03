@@ -17,7 +17,7 @@ import Button from "@/components/ui/Button";
 import { intro, pillars, segments, status, statusNote } from "@/lib/content/solution";
 
 export const metadata: Metadata = {
-  title: "Solution | FARMILY",
+  title: "How it works | FARMILY",
   description:
     "Continuous monitoring, smart rules and early warnings, and tamper-evident compliance records, for distributors, importers and cold storage operators.",
 };

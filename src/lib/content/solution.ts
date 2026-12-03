@@ -1,5 +1,5 @@
 export const intro = {
-  eyebrow: "The solution",
+  eyebrow: "How it works",
   headline: "See what happened to each shipment.",
   sub: "A truck reading can tell a different story from a sensor travelling with the load. FARMILY helps importers and distributors spot temperature problems in transit and hand over a record the buyer can review at delivery.",
   cta: { label: "Try a simulated shipment", href: "#demo" },
