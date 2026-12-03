@@ -12,6 +12,7 @@ import {
   closingCta,
   demoTeaser,
   hero,
+  heroCards,
   journey,
 } from "@/lib/content/home";
 
@@ -61,16 +62,18 @@ export default function Home() {
           </div>
 
           {/* Product proof, simulated and labelled as such: the warning the
-              distributor gets in transit, over the report the buyer gets on
-              delivery. The alert arrives last so the eye lands on it. On
+              distributor gets in transit, then the report the buyer gets on
+              delivery, each captioned with who sees it and when. The alert
+              arrives last so the eye lands on it. On
               small screens both come after the buttons, so the buttons stay
               in the first screen. */}
           <div className="order-last mt-10 w-full max-w-md lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center">
-            <HeroAlert
-              className="animate-pop-in relative z-10 sm:mr-10 lg:-ml-8 lg:mr-12"
-              style={{ animationDelay: "320ms" }}
-            />
-            <div className="animate-pop-in -mt-3 sm:ml-6 lg:ml-8" style={{ animationDelay: "120ms" }}>
+            <div className="animate-pop-in sm:mr-10 lg:-ml-8 lg:mr-12" style={{ animationDelay: "320ms" }}>
+              <p className="mb-2 inline-block rounded-full bg-ink/85 px-3 py-1 text-small font-medium text-paper">{heroCards.alertCaption}</p>
+              <HeroAlert />
+            </div>
+            <div className="animate-pop-in mt-6 sm:ml-6 lg:ml-8" style={{ animationDelay: "120ms" }}>
+              <p className="mb-2 inline-block rounded-full bg-ink/85 px-3 py-1 text-small font-medium text-paper">{heroCards.reportCaption}</p>
               <HeroReport />
             </div>
           </div>
