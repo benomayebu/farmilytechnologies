@@ -17,12 +17,11 @@ export default function Eyebrow({
 }) {
   return (
     <Tag
-      className={`inline-flex items-center gap-2.5 text-eyebrow font-semibold uppercase ${
+      className={`block text-eyebrow font-semibold uppercase ${
         tone === "paper" ? "text-paper/70" : "text-teal-deep"
       } ${className}`}
       style={style}
     >
-      <span aria-hidden="true" className="h-px w-6 bg-current opacity-60" />
       {children}
     </Tag>
   );

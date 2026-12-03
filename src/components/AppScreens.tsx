@@ -2,6 +2,7 @@ import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/Reveal";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
+import { FloatingCard, LaptopFrame, PhoneFrame } from "@/components/ui/DeviceFrames";
 import { appScreens } from "@/lib/content/solution";
 
 /**
@@ -30,6 +31,20 @@ export default function AppScreens() {
           {appScreens.items.map((item, i) => {
             const flip = i % 2 === 1;
             const isPhone = "phone" in item && item.phone;
+            const screen = (
+              <Image
+                src={item.image}
+                width={item.width}
+                height={item.height}
+                alt={item.alt}
+                sizes={
+                  isPhone
+                    ? "16rem"
+                    : "(min-width: 1280px) 650px, (min-width: 768px) 55vw, 90vw"
+                }
+                className="block h-auto w-full"
+              />
+            );
             return (
               <div
                 key={item.key}
@@ -50,28 +65,31 @@ export default function AppScreens() {
                 >
                   <figure
                     className={
-                      isPhone ? "mx-auto w-full max-w-[17rem]" : "w-full"
+                      isPhone ? "mx-auto w-full max-w-[17rem]" : "relative w-full"
                     }
                   >
-                    <div
-                      className={`overflow-hidden border border-line bg-paper shadow-xl shadow-ink/10 ${
-                        isPhone ? "rounded-[2rem] border-4 border-ink" : "rounded-xl"
-                      }`}
-                    >
-                      <Image
-                        src={item.image}
-                        width={item.width}
-                        height={item.height}
-                        alt={item.alt}
-                        sizes={
-                          isPhone
-                            ? "17rem"
-                            : "(min-width: 1280px) 720px, (min-width: 768px) 60vw, 100vw"
-                        }
-                        className="h-auto w-full"
-                      />
-                    </div>
-                    <figcaption className="mt-3 text-small text-ink/70">
+                    {isPhone ? (
+                      <PhoneFrame>{screen}</PhoneFrame>
+                    ) : (
+                      <>
+                        <LaptopFrame>{screen}</LaptopFrame>
+                        {"callouts" in item &&
+                          item.callouts.map((c) => (
+                            <FloatingCard
+                              key={c.label}
+                              tone={c.tone}
+                              label={c.label}
+                              value={c.value}
+                              className={
+                                c.place === "left"
+                                  ? "-left-6 bottom-[22%]"
+                                  : "-right-4 top-[10%]"
+                              }
+                            />
+                          ))}
+                      </>
+                    )}
+                    <figcaption className="mt-4 text-small text-ink/70">
                       Screen from a FARMILY development build.
                     </figcaption>
                   </figure>

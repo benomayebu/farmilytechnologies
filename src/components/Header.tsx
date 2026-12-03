@@ -7,13 +7,22 @@ import { useEffect, useRef, useState } from "react";
 import Container from "@/components/ui/Container";
 import { CloseIcon, MenuIcon } from "@/components/icons";
 
+// "How it works" keeps the /solution address so existing links still work.
+// "Try the demo" jumps to the demo on that page; it is never marked current.
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/solution", label: "Solution" },
+  { href: "/solution", label: "How it works" },
+  { href: "/solution#demo", label: "Try the demo" },
   { href: "/about", label: "About" },
   { href: "/research", label: "Research" },
-  { href: "/contact", label: "Contact" },
 ];
+
+const PILOT = { href: "/contact", label: "Discuss a pilot" };
+
+function isActive(href: string, pathname: string | null) {
+  if (href.includes("#")) return false;
+  return href === "/" ? pathname === "/" : !!pathname?.startsWith(href);
+}
 
 const MENU_ID = "mobile-menu";
 
@@ -76,12 +85,9 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav leaves out "Home": the logo already links there. */}
-        <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {NAV.filter((item) => item.href !== "/").map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname?.startsWith(item.href);
+            const active = isActive(item.href, pathname);
             return (
               <Link
                 key={item.href}
@@ -101,10 +107,11 @@ export default function Header() {
         </nav>
 
         <Link
-          href="/contact"
-          className="hidden rounded-full border border-ink/25 px-5 py-2.5 text-body font-medium text-ink transition-[background-color,color,border-color,transform] duration-200 ease-out hover:border-ink hover:bg-ink/5 active:scale-[0.97] md:inline-flex"
+          href={PILOT.href}
+          aria-current={isActive(PILOT.href, pathname) ? "page" : undefined}
+          className="hidden rounded-full border border-ink/25 px-5 py-2.5 text-body font-medium text-ink transition-[background-color,color,border-color,transform] duration-200 ease-out hover:border-ink hover:bg-ink/5 active:scale-[0.97] aria-[current=page]:border-ink lg:inline-flex"
         >
-          Talk to us
+          {PILOT.label}
         </Link>
 
         <button
@@ -114,9 +121,10 @@ export default function Header() {
           aria-expanded={open}
           aria-controls={MENU_ID}
           onClick={() => setOpen((v) => !v)}
-          className="-mr-2 p-2 text-ink transition-transform duration-150 active:scale-90 md:hidden"
+          className="-mr-2 flex min-h-11 items-center gap-2 rounded-lg px-2 text-body font-medium text-ink transition-transform duration-150 active:scale-95 lg:hidden"
         >
-          {open ? <CloseIcon className="h-7 w-7" /> : <MenuIcon className="h-7 w-7" />}
+          <span aria-hidden="true">{open ? "Close" : "Menu"}</span>
+          {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
         </button>
       </Container>
 
@@ -125,18 +133,15 @@ export default function Header() {
       <div
         id={MENU_ID}
         inert={!open}
-        className={`grid border-line bg-paper transition-[grid-template-rows] duration-300 ease-[var(--ease-out)] md:hidden ${
+        className={`grid border-line bg-paper transition-[grid-template-rows] duration-300 ease-[var(--ease-out)] lg:hidden ${
           open ? "grid-rows-[1fr] border-t" : "grid-rows-[0fr]"
         }`}
       >
         <div className="overflow-hidden">
           <nav aria-label="Main">
             <Container className="flex flex-col gap-1 py-4">
-              {NAV.map((item) => {
-                const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname?.startsWith(item.href);
+              {[...NAV, PILOT].map((item) => {
+                const active = isActive(item.href, pathname);
                 return (
                   <Link
                     key={item.href}

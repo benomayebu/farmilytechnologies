@@ -1,39 +1,42 @@
 export const hero = {
-  headline: "Prove your cold chain stayed cold.",
+  audience: "For refrigerated food importers and distributors",
+  headline: "Know when a refrigerated shipment gets too warm.",
   subLine:
-    "Track temperatures during refrigerated shipments, get warned about breaches, and share a verifiable record after delivery. Built for food importers and distributors.",
+    "FARMILY helps you spot temperature problems in transit and share a verifiable temperature record with your buyer at delivery.",
   primaryCta: { label: "Try a simulated shipment", href: "/solution#demo" },
-  secondaryCta: { label: "Talk to us about piloting", href: "/contact" },
+  secondaryCta: { label: "Discuss a pilot", href: "/contact" },
   status:
     "Working prototype tested with simulated sensor data. We're preparing for our first real-sensor pilot.",
 };
 
-export const pillars = [
-  {
-    key: "sense",
-    name: "Sense",
-    description:
-      "Links sensor readings to a specific shipment, so every reading belongs to a load. Tested with simulated sensors so far.",
-  },
-  {
-    key: "detect",
-    name: "Detect",
-    description:
-      "Flags when readings go outside the shipment's limit or stop arriving, and warns while the temperature is still rising.",
-  },
-  {
-    key: "prove",
-    name: "Prove",
-    description:
-      "Shares a sealed record that shows what was recorded, and whether the record has changed since it was sealed.",
-  },
-] as const;
-
-export const videoSection = {
-  eyebrow: "How it works",
-  headline: "One shipment, from dock to proof.",
-  body: "A sensor goes in with the cargo. FARMILY watches the whole route, catches problems early, and hands over a record anyone downstream can check.",
-};
+// The four steps of one delivery, shown on the S2-DEMO trip. Each card has
+// one action, one detail from the demo, and one sentence.
+export const journey = {
+  headline: "Follow one refrigerated delivery.",
+  body: "One simulated chilled seafood shipment, S2-DEMO, from dispatch to delivery. The full demo lets you try each step.",
+  steps: [
+    {
+      key: "link",
+      title: "Link a sensor",
+      body: "At dispatch, link the sensor travelling with the load to its shipment record.",
+    },
+    {
+      key: "monitor",
+      title: "Monitor the trip",
+      body: "The operations team sees readings as they arrive, checked against the shipment's agreed limit.",
+    },
+    {
+      key: "warn",
+      title: "Review a warning",
+      body: "In the simulated trip, the warning arrived while the temperature was still rising.",
+    },
+    {
+      key: "report",
+      title: "Share the delivery report",
+      body: "At delivery, the buyer can review what the sensor recorded, alongside their own receiving checks.",
+    },
+  ],
+} as const;
 
 export const demoTeaser = {
   eyebrow: "Simulated demo",
@@ -44,7 +47,7 @@ export const demoTeaser = {
 
 export const closingCta = {
   line: "Built and tested with simulated data. We're looking for our first pilot partners.",
-  cta: "Talk to us about piloting",
+  cta: "Discuss a pilot",
 };
 
 // Hero report card. Every number is worked out from the shared S2-DEMO
