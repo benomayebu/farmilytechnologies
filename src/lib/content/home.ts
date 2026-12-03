@@ -50,6 +50,17 @@ export const closingCta = {
   cta: "Discuss a pilot",
 };
 
+// Captions and alert copy for the two hero cards. The alert keeps the
+// projection out: the demo explains it, and "in about 14 minutes" next to
+// "4 minutes before" read like a contradiction.
+export const heroCards = {
+  alertCaption: "During transit · Distributor warning",
+  reportCaption: "At delivery · Buyer report",
+  alertBody: "Temperature is rising. Check the refrigeration unit.",
+  alertLead: (minutes: number) =>
+    `In this simulation, the warning arrived ${minutes} minutes before the example limit was crossed.`,
+};
+
 // Hero report card. Every number is worked out from the shared S2-DEMO
 // readings in src/lib/demoShipment.ts. Always labelled as simulated.
 export const heroReport = {

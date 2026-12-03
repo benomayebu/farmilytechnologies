@@ -1,16 +1,16 @@
 import type { CSSProperties } from "react";
+import { heroCards } from "@/lib/content/home";
 import { warning } from "@/lib/content/howItWorksDemo";
-import { OUTCOME, SHIPMENT, clock, formatTemp } from "@/lib/demoShipment";
+import { OUTCOME, SHIPMENT } from "@/lib/demoShipment";
 
 /**
  * The early warning from the S2-DEMO trip, drawn as a phone notification.
  * It sits above the sealed report in the home hero: the warning is what the
  * distributor sees in transit, the report is what the buyer gets on
- * delivery. Same copy and numbers as step 3 of the demo.
+ * delivery. The title and timing match step 3 of the demo.
  */
 
 const W = OUTCOME.warning;
-const LIMIT = formatTemp(SHIPMENT.limit).replace(".0", "");
 const LEAD = W && OUTCOME.firstAbove !== null ? OUTCOME.firstAbove - W.at : 0;
 
 export default function HeroAlert({
@@ -39,10 +39,10 @@ export default function HeroAlert({
         {warning.alertTitle(SHIPMENT.id)}
       </p>
       <p className="mt-1.5 text-small text-ink/80">
-        {warning.alertBody(LIMIT, Math.round(W.minutesToLimit))}
+        {heroCards.alertBody}
       </p>
       <p className="mt-2 text-xs font-medium text-wheat-deep">
-        Sent at {clock(W.at)}, {LEAD} min before the limit was crossed.
+        {heroCards.alertLead(LEAD)}
       </p>
     </figure>
   );
