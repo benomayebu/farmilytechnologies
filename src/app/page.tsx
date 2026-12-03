@@ -6,20 +6,14 @@ import SectionBackdrop from "@/components/ui/SectionBackdrop";
 import HeroReport from "@/components/HeroReport";
 import HeroAlert from "@/components/HeroAlert";
 import LazyLoopVideo from "@/components/LazyLoopVideo";
-import { DetectIcon, ProveIcon, SenseIcon } from "@/components/icons";
+import JourneySteps from "@/components/JourneySteps";
+import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import {
   closingCta,
   demoTeaser,
   hero,
-  pillars,
-  videoSection,
+  journey,
 } from "@/lib/content/home";
-
-const pillarIcons = {
-  sense: SenseIcon,
-  detect: DetectIcon,
-  prove: ProveIcon,
-};
 
 export default function Home() {
   return (
@@ -100,41 +94,18 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* How it works: the three parts, then one shipment end to end */}
+      {/* How it works: one delivery in four steps, then the walkthrough film */}
       <section aria-labelledby="how-heading" className="border-t border-line bg-paper-deep">
         <Container className="section-spacious">
-          <Reveal className="max-w-2xl">
-            <Eyebrow>{videoSection.eyebrow}</Eyebrow>
-            <h2
-              id="how-heading"
-              className="mt-4 font-display text-h2 text-ink"
-            >
-              {videoSection.headline}
+          <Reveal className="flex max-w-3xl flex-col items-start gap-4">
+            <SimulatedBadge />
+            <h2 id="how-heading" className="font-display text-h2 text-ink">
+              {journey.headline}
             </h2>
-            <p className="mt-4 max-w-xl text-body-lg text-ink/65">
-              {videoSection.body}
-            </p>
+            <p className="max-w-xl text-body-lg text-ink/70">{journey.body}</p>
           </Reveal>
 
-          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-3">
-            {pillars.map((pillar, i) => {
-              const Icon = pillarIcons[pillar.key];
-              return (
-                <Reveal key={pillar.key} delay={i * 90}>
-                  <span aria-hidden="true" className="font-display text-small text-ink/55">
-                    0{i + 1}
-                  </span>
-                  <Icon className="mt-4 h-11 w-11 text-teal-deep" />
-                  <h3 className="mt-5 font-display text-2xl text-ink">
-                    {pillar.name}
-                  </h3>
-                  <p className="mt-2.5 text-body text-ink/65">
-                    {pillar.description}
-                  </p>
-                </Reveal>
-              );
-            })}
-          </div>
+          <JourneySteps />
 
           <Reveal delay={120} variant="materialize" className="mt-14">
             <div className="overflow-hidden rounded-2xl border border-line shadow-lg shadow-ink/5">
