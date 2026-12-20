@@ -121,37 +121,43 @@ export const chart = {
     `Above the ${limit} example limit for ${minutes} minutes, from ${from} until ${to}. Peak ${peak}.`,
 };
 
-export const faqLabel = "The questions we actually get";
+export const faqLabel = "Questions";
 
 export const faqs = [
   {
-    key: "tive",
-    question: "Why not just use Tive or another sensor company directly?",
+    key: "connect",
+    question: "Does it connect to my sensor today?",
     answer:
-      "A sensor provides the readings. FARMILY is designed to link those readings to a shipment, flag a temperature issue, and produce a record the buyer can review at delivery. We're testing that workflow with simulated sensor data ahead of our first real-device pilot.",
+      "Not yet. The demo uses simulated readings. We're preparing a first trial with a real sensor, and we'd like to hear which loggers you use now.",
   },
   {
-    key: "buys",
-    question: "Who actually buys the sensor?",
+    key: "signal",
+    question: "What if there is no signal?",
     answer:
-      "Most likely the distributor. It could come with a FARMILY subscription that includes the hardware, or they could connect sensors they already own. Pricing isn't set yet.",
+      "Some devices store readings and upload them when they reconnect. How much they store varies by model. A delayed upload can't give a timely warning while the device is out of signal.",
   },
   {
-    key: "offline",
-    question: "What happens with no internet connection?",
+    key: "inside",
+    question: "Does this show the temperature inside the food?",
     answer:
-      "Most shipment sensors keep recording without a signal and send everything once they reconnect, like a fitness tracker that keeps counting steps when your phone is at home. FARMILY is built to take those late readings and put them in the right place on the timeline.",
+      "No. The demo sensor measures the air beside the pallet. A product temperature needs a probe reading, and the demo shows it as missing.",
   },
   {
-    key: "chain",
-    question: "Is this blockchain?",
+    key: "provider",
+    question: "Why use this if my provider already sends reports?",
     answer:
-      "It borrows one idea from it: records linked together so none can be quietly changed. No cryptocurrency, no tokens, nothing to buy.",
+      "That's what we're trying to learn. We'd like to see what your current report answers and what your buyer asks for next.",
   },
   {
-    key: "real",
-    question: "Is this a real product today?",
+    key: "decides",
+    question: "Who decides whether to accept the delivery?",
     answer:
-      "It's a working prototype tested with simulated sensor data. We're preparing for our first real-sensor pilot. There are no deployed pilots and no customers yet, and every shipment on this page is simulated.",
+      "The buyer's authorised receiving team. FARMILY shows what was measured and what is missing. It doesn't make the decision.",
+  },
+  {
+    key: "next",
+    question: "What are you testing next?",
+    answer:
+      "Whether a buyer can review a questioned delivery with fewer follow-up calls. We're speaking to people who send and receive chilled food first, then planning a real-sensor trial.",
   },
 ] as const;

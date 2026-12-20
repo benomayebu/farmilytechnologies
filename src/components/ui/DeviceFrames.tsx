@@ -60,30 +60,3 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
     </div>
   );
 }
-
-/** A small card that floats off the edge of a laptop screen. */
-export function FloatingCard({
-  tone,
-  label,
-  value,
-  className = "",
-}: {
-  tone: "alert" | "ok" | "neutral";
-  label: string;
-  value: string;
-  className?: string;
-}) {
-  const dot = tone === "alert" ? "bg-alert-mark" : tone === "ok" ? "bg-teal" : "bg-ink/40";
-  return (
-    <div
-      aria-hidden="true"
-      className={`absolute z-10 hidden rounded-xl border border-line bg-paper px-4 py-3 shadow-xl shadow-ink/15 lg:block ${className}`}
-    >
-      <p className="flex items-center gap-2 text-xs text-ink/70">
-        <span className={`h-2 w-2 rounded-full ${dot}`} />
-        {label}
-      </p>
-      <p className="mt-1 font-display text-lg leading-tight text-ink">{value}</p>
-    </div>
-  );
-}

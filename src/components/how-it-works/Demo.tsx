@@ -170,10 +170,31 @@ export default function HowItWorksDemo() {
         setStep(4);
       }
       titleRef.current?.focus({ preventScroll: true });
+      // If the browser didn't scroll there (the hash was already set),
+      // bring the anchor into view below the sticky header.
+      const top = titleRef.current?.getBoundingClientRect().top ?? 0;
+      if (top < 64 || top > window.innerHeight * 0.6) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+    // Next's Link changes the hash without a hashchange event, so also
+    // catch same-page clicks to these two anchors (the header's demo link).
+    function onClick(e: MouseEvent) {
+      const a = (e.target as Element | null)?.closest?.("a");
+      if (!a) return;
+      const url = new URL(a.href, window.location.href);
+      if (url.pathname === window.location.pathname && (url.hash === "#demo" || url.hash === "#buyer-report")) {
+        window.setTimeout(onHash, 50);
+      }
     }
     onHash();
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
+    };
   }, [stopPlaying]);
 
   // After an explicit step change, focus the new step's heading.

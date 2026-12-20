@@ -2,12 +2,13 @@ import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/Reveal";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
-import { FloatingCard, LaptopFrame, PhoneFrame } from "@/components/ui/DeviceFrames";
+import { LaptopFrame, PhoneFrame } from "@/components/ui/DeviceFrames";
 import { appScreens } from "@/lib/content/solution";
 
 /**
- * Real screenshots from a FARMILY development build, each with a short caption and a
- * "Simulated data" badge. Rows alternate sides on wide screens and stack
+ * Real screenshots from a FARMILY development build, each with its lot ID, a
+ * short caption and a "Simulated data" badge. They are other examples, kept
+ * apart from the S2-DEMO story. Rows alternate sides on wide screens and stack
  * (text first) on narrow ones.
  */
 export default function AppScreens() {
@@ -15,12 +16,9 @@ export default function AppScreens() {
     <section aria-labelledby="app-screens-heading">
       <Container className="section-standard">
         <Reveal className="max-w-2xl">
-          <p className="text-eyebrow font-semibold uppercase text-teal-deep">
-            {appScreens.eyebrow}
-          </p>
           <h2
             id="app-screens-heading"
-            className="mt-4 font-display text-h2 text-ink"
+            className="font-display text-h2 text-ink"
           >
             {appScreens.headline}
           </h2>
@@ -53,7 +51,8 @@ export default function AppScreens() {
                 }`}
               >
                 <Reveal className={`min-w-0 ${flip ? "md:order-2" : ""}`}>
-                  <h3 className="font-display text-h3 text-ink">{item.title}</h3>
+                  <p className="text-eyebrow font-semibold uppercase text-teal-deep">{item.lot}</p>
+                  <h3 className="mt-2 font-display text-h3 text-ink">{item.title}</h3>
                   <p className="mt-3 max-w-md text-body text-ink/70">{item.body}</p>
                   <SimulatedBadge className="mt-5" />
                 </Reveal>
@@ -71,26 +70,10 @@ export default function AppScreens() {
                     {isPhone ? (
                       <PhoneFrame>{screen}</PhoneFrame>
                     ) : (
-                      <>
-                        <LaptopFrame>{screen}</LaptopFrame>
-                        {"callouts" in item &&
-                          item.callouts.map((c) => (
-                            <FloatingCard
-                              key={c.label}
-                              tone={c.tone}
-                              label={c.label}
-                              value={c.value}
-                              className={
-                                c.place === "left"
-                                  ? "-left-6 bottom-[22%]"
-                                  : "-right-4 top-[10%]"
-                              }
-                            />
-                          ))}
-                      </>
+                      <LaptopFrame>{screen}</LaptopFrame>
                     )}
                     <figcaption className="mt-4 text-small text-ink/70">
-                      Screen from a FARMILY development build.
+                      {item.lot}. {appScreens.caption}
                     </figcaption>
                   </figure>
                 </Reveal>
