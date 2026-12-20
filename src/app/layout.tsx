@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 const NO_SCRIPT_CSS =
-  ".reveal,.reveal-materialize,.animate-hero-line{opacity:1!important;transform:none!important;animation:none!important}";
+  ".reveal,.reveal-materialize,.animate-hero-card{opacity:1!important;transform:none!important;animation:none!important}";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

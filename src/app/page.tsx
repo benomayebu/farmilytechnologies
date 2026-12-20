@@ -1,10 +1,10 @@
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/Reveal";
 import SectionBackdrop from "@/components/ui/SectionBackdrop";
 import HeroReport from "@/components/HeroReport";
-import HeroAlert from "@/components/HeroAlert";
 import LazyLoopVideo from "@/components/LazyLoopVideo";
 import JourneySteps from "@/components/JourneySteps";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
@@ -12,7 +12,6 @@ import {
   closingCta,
   demoTeaser,
   hero,
-  heroCards,
   journey,
 } from "@/lib/content/home";
 
@@ -38,58 +37,40 @@ export default function Home() {
         />
 
         <Container className="relative grid gap-x-14 section-standard max-lg:pt-[11rem] lg:grid-cols-[minmax(0,1fr)_27rem] xl:grid-cols-[minmax(0,1fr)_30rem] lg:gap-x-12 lg:py-16">
-          {/* Claim. On large screens the report card sits beside the text; on
-              small screens the buttons come straight after the sub-line. */}
+          {/* The question. On large screens the report card sits beside the
+              text; on small screens the actions come straight after it. */}
           <div className="max-w-3xl lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p
-              className="animate-hero-line text-body font-medium text-paper/80"
-              style={{ animationDelay: "0ms" }}
-            >
+            <p className="text-body font-medium text-paper/80">
               {hero.audience}
             </p>
-            <h1
-              className="animate-hero-line mt-6 font-display text-display text-paper"
-              style={{ animationDelay: "60ms" }}
-            >
+            <h1 className="mt-6 font-display text-display text-paper">
               {hero.headline}
             </h1>
-            <p
-              className="animate-hero-line mt-7 max-w-xl text-body-lg text-paper/80 sm:text-xl"
-              style={{ animationDelay: "120ms" }}
-            >
+            <p className="mt-7 max-w-xl text-body-lg text-paper/80 sm:text-xl">
               {hero.subLine}
             </p>
           </div>
 
-          {/* Product proof, simulated and labelled as such: the warning the
-              distributor gets in transit, then the report the buyer gets on
-              delivery, each captioned with who sees it and when. The alert
-              arrives last so the eye lands on it. On
-              small screens both come after the buttons, so the buttons stay
-              in the first screen. */}
+          {/* One buyer report, simulated and labelled as such. On small
+              screens it comes after the actions and status line. */}
           <div className="order-last mt-10 w-full max-w-md lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center">
-            <div className="animate-pop-in sm:mr-10 lg:-ml-8 lg:mr-12" style={{ animationDelay: "320ms" }}>
-              <p className="mb-2 inline-block rounded-full bg-ink/85 px-3 py-1 text-small font-medium text-paper">{heroCards.alertCaption}</p>
-              <HeroAlert />
-            </div>
-            <div className="animate-pop-in mt-6 sm:ml-6 lg:ml-8" style={{ animationDelay: "120ms" }}>
-              <p className="mb-2 inline-block rounded-full bg-ink/85 px-3 py-1 text-small font-medium text-paper">{heroCards.reportCaption}</p>
+            <div className="animate-hero-card">
               <HeroReport />
             </div>
           </div>
 
           <div className="max-w-3xl lg:col-start-1 lg:row-start-2 lg:self-start">
-            <div
-              className="animate-hero-line mt-10 lg:mt-8"
-              style={{ animationDelay: "180ms" }}
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <Button href={hero.primaryCta.href} variant="primary">
+            <div className="mt-10 lg:mt-8">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button href={hero.primaryCta.href} variant="onDark">
                   {hero.primaryCta.label}
                 </Button>
-                <Button href={hero.secondaryCta.href} variant="ghostOnDark">
+                <Link
+                  href={hero.secondaryCta.href}
+                  className="inline-flex min-h-11 items-center text-body font-medium text-paper underline decoration-paper/40 underline-offset-4 transition-colors duration-150 hover:decoration-paper"
+                >
                   {hero.secondaryCta.label}
-                </Button>
+                </Link>
               </div>
               <p className="mt-5 text-small text-paper/70">{hero.status}</p>
             </div>

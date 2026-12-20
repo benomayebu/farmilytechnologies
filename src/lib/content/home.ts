@@ -1,12 +1,11 @@
 export const hero = {
-  audience: "For refrigerated food importers and distributors",
-  headline: "Know when a refrigerated shipment gets too warm.",
+  audience: "For refrigerated food distributors",
+  headline: "A chilled delivery is on hold. What happened?",
   subLine:
-    "FARMILY helps you spot temperature problems in transit and share a verifiable temperature record with your buyer at delivery.",
+    "See how a distributor could show a buyer which load was affected, where the sensor was placed and how long it was above the agreed limit.",
   primaryCta: { label: "Try a simulated shipment", href: "/solution#demo" },
-  secondaryCta: { label: "Discuss a pilot", href: "/contact" },
-  status:
-    "Working prototype tested with simulated sensor data. We're preparing for our first real-sensor pilot.",
+  secondaryCta: { label: "Tell us about a delivery", href: "/contact" },
+  status: "Working demo with simulated data. Our first real-sensor trial is still ahead.",
 };
 
 // The four steps of one delivery, shown on the S2-DEMO trip. Each card has
@@ -50,28 +49,23 @@ export const closingCta = {
   cta: "Discuss a pilot",
 };
 
-// Captions and alert copy for the two hero cards. The alert keeps the
-// projection out: the demo explains it, and "in about 14 minutes" next to
-// "4 minutes before" read like a contradiction.
-export const heroCards = {
-  alertCaption: "During transit · Distributor warning",
-  reportCaption: "At delivery · Buyer report",
-  alertBody: "Temperature is rising. Check the refrigeration unit.",
-  alertLead: (minutes: number) =>
-    `In this simulation, the warning arrived ${minutes} minutes before the example limit was crossed.`,
-};
-
 // Hero report card. Every number is worked out from the shared S2-DEMO
-// readings in src/lib/demoShipment.ts. Always labelled as simulated.
+// readings in src/lib/demoShipment.ts. Always labelled as simulated. It shows
+// air temperature beside the pallet, never the food's own temperature.
 export const heroReport = {
-  title: "Sealed shipment report",
-  lot: "Example trip · Lot S2-DEMO · Chilled seafood",
-  simulatedLabel: "Simulated data",
-  chartLabel: "Temperature over 2 hours",
-  limitLabel: (limit: string) => `Example limit ${limit}`,
-  excursionNote: (powerMinutes: number, peak: string) =>
-    `Reefer power lost for ${powerMinutes} minutes. Peak ${peak}.`,
-  statLabels: { peak: "Peak", above: "Above limit", within: "Within limit" },
+  lot: (id: string, cargo: string) => `${id} / ${cargo}`,
+  simulatedLabel: "Simulated",
+  title: "Delivery on hold",
+  chartLabel: "Air temperature beside the pallet",
+  limitLabel: (limit: string) => `${limit} example limit`,
+  axis: ["Start", "1 hour", "2 hours"],
+  rows: {
+    above: (limit: string) => `Time above ${limit}`,
+    aboveValue: (minutes: number) => `${minutes} minutes`,
+    location: "Sensor location",
+    locationValue: "Air beside pallet",
+  },
+  missing: "Product temperature unknown",
   // What was measured, and what is still missing. No integrity or
   // "verified" claim: the website cannot prove one.
   airOutcome: {
