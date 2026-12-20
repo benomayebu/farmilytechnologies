@@ -65,7 +65,7 @@ function Row({ label, value, muted = false }: { label: string; value: string; mu
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line py-3">
       <dt className="text-ink/75">{label}</dt>
-      <dd className={`font-semibold tabular-nums ${muted ? "text-ink/60" : "text-ink"}`}>{value}</dd>
+      <dd className={`font-semibold tabular-nums ${muted ? "text-ink/75" : "text-ink"}`}>{value}</dd>
     </div>
   );
 }
