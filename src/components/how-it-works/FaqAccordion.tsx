@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { faqLabel, faqs } from "@/lib/content/howItWorksDemo";
 
-export default function FaqAccordion({ hint }: { hint: string }) {
+export default function FaqAccordion() {
   const [openKey, setOpenKey] = useState<string | null>(null);
 
   return (
     <div className="mt-16 border-t border-line pt-10 sm:mt-20 sm:pt-12">
       <p className="text-eyebrow font-semibold uppercase text-teal-deep">{faqLabel}</p>
-      <p className="mt-2 text-base text-ink/70">{hint}</p>
 
       <div className="mt-6 border-t border-line">
         {faqs.map((faq) => {

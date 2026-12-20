@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import SectionBackdrop from "@/components/ui/SectionBackdrop";
 import ProductPreview from "@/components/ProductPreview";
 import HowItWorksDemo from "@/components/how-it-works/Demo";
+import FaqAccordion from "@/components/how-it-works/FaqAccordion";
 import AppScreens from "@/components/AppScreens";
 import {
   DetectIcon,
@@ -112,6 +113,12 @@ export default function SolutionPage() {
       <AppScreens />
 
       <HowItWorksDemo />
+
+      <section aria-label="Questions">
+        <Container className="pb-16 sm:pb-20">
+          <FaqAccordion />
+        </Container>
+      </section>
 
       {/* Segments */}
       <section className="border-y border-line bg-ink text-paper">
