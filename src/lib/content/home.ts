@@ -72,14 +72,16 @@ export const heroReport = {
   excursionNote: (powerMinutes: number, peak: string) =>
     `Reefer power lost for ${powerMinutes} minutes. Peak ${peak}.`,
   statLabels: { peak: "Peak", above: "Above limit", within: "Within limit" },
-  temperatureOutcome: {
-    label: "Temperature outcome",
-    value: "Temperature breach recorded",
-    detail: (minutes: number, limit: string) => `${minutes} min above the ${limit} example limit`,
+  // What was measured, and what is still missing. No integrity or
+  // "verified" claim: the website cannot prove one.
+  airOutcome: {
+    label: (limit: string) => `Air above the ${limit} example limit`,
+    value: (minutes: number) => `${minutes} minutes`,
+    within: "Air stayed within the example limit",
   },
-  integrity: {
-    label: "Record integrity",
-    value: "Record unchanged since sealing",
-    detail: "The integrity check ran and passed.",
+  productReading: {
+    label: "Product temperature",
+    value: "Unknown",
+    detail: "No product probe reading is attached.",
   },
 } as const;
