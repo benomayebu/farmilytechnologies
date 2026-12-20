@@ -15,6 +15,9 @@
   --alert-mark: #b3453a; /* chart marks, tints and fills, not text */
   --wheat-deep: #7d5816; /* wheat text on a wheat tint: 4.86:1 */
   --neutral-on-ink: #8ca0b3; /* neutral chart lines on ink-soft */
+  --mint: #b8f3dd; /* action surface on ink, with ink text: 12.4:1 */
+  --review-bg: #fff4d9; /* missing information, with wheat-deep text: 5.85:1 */
+  --alert-bg: #fcece6; /* measured breach, with alert text: 6.05:1 */
 }
 
 @theme inline {
@@ -31,6 +34,9 @@
   --color-alert-mark: var(--alert-mark);
   --color-wheat-deep: var(--wheat-deep);
   --color-neutral-on-ink: var(--neutral-on-ink);
+  --color-mint: var(--mint);
+  --color-review-bg: var(--review-bg);
+  --color-alert-bg: var(--alert-bg);
   --font-display: var(--font-public-sans);
   --font-body: var(--font-public-sans);
 }
