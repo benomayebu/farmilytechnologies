@@ -2,48 +2,119 @@ import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { bridge, citation, framing, intro } from "@/lib/content/research";
+import Button from "@/components/ui/Button";
+import SimulatedBadge from "@/components/ui/SimulatedBadge";
+import { intro, next, published, simulator } from "@/lib/content/research";
+import { CLEAN_OUTCOME, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
 
 export const metadata: Metadata = {
   title: "Research | FARMILY",
   description:
-    "The peer-reviewed research FARMILY grew out of, and how the product has evolved since.",
+    "What FARMILY has tested so far: earlier published research on food traceability, the simulator behind the demo, and what we'll measure next.",
 };
 
+const LIMIT = formatTemp(SHIPMENT.limit).replace(".0", "");
+const W = OUTCOME.warning;
+const LEAD = W && OUTCOME.firstAbove !== null ? OUTCOME.firstAbove - W.at : 0;
+
 export default function ResearchPage() {
+  const trips = [
+    { label: simulator.normal, outcome: CLEAN_OUTCOME, alert: false },
+    { label: simulator.interrupted, outcome: OUTCOME, alert: true },
+  ];
   return (
     <>
-      <PageHero
-        eyebrow={intro.eyebrow}
-        title={intro.headline}
-        backdrop={{ image: "/images/backgrounds/research-sensor-notebook.webp" }}
-      />
+      <PageHero eyebrow={intro.eyebrow} title={intro.headline}>
+        <p>{intro.body}</p>
+        <Button href={intro.cta.href} variant="ghost" className="mt-7">
+          {intro.cta.label}
+        </Button>
+      </PageHero>
 
-      <section>
+      {/* Published work */}
+      <section id="published" aria-labelledby="published-heading" className="scroll-mt-24">
         <Container className="section-compact">
-          <Reveal>
-            <p className="max-w-3xl text-body-lg text-ink/75">
-              {framing}
-            </p>
-            <p className="mt-5 max-w-3xl text-body-lg text-ink/75">{bridge}</p>
+          <Reveal className="max-w-3xl">
+            <h2 id="published-heading" className="font-display text-h3 text-ink">
+              {published.heading}
+            </h2>
+            <p className="mt-3 text-body-lg text-ink/80">{published.lead}</p>
+            <div className="mt-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+              <p className="text-body-lg italic leading-relaxed text-ink">{published.text}</p>
+              <a
+                href={published.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 text-body font-medium text-teal-deep underline decoration-teal-deep/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+              >
+                {published.linkLabel} →
+              </a>
+            </div>
+            <p className="mt-4 text-body text-ink/75">{published.scope}</p>
           </Reveal>
+        </Container>
+      </section>
 
-          <Reveal
-            delay={120}
-            className="mt-12 max-w-3xl rounded-2xl border border-line bg-paper-deep p-8 sm:p-10"
-          >
-            <p className="text-eyebrow font-semibold uppercase text-teal-deep">{citation.label}</p>
-            <p className="mt-3 font-display text-lg font-normal italic leading-relaxed text-ink">
-              {citation.text}
-            </p>
-            <a
-              href={citation.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 py-3 text-body font-medium text-teal-deep underline decoration-teal-deep/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-            >
-              {citation.linkLabel} →
-            </a>
+      {/* The simulator, two trips side by side */}
+      <section aria-labelledby="simulator-heading" className="border-t border-line bg-paper-deep">
+        <Container className="section-compact">
+          <Reveal className="max-w-3xl">
+            <h2 id="simulator-heading" className="font-display text-h3 text-ink">
+              {simulator.heading}
+            </h2>
+            <p className="mt-3 text-body-lg text-ink/80">{simulator.lead}</p>
+          </Reveal>
+          <Reveal delay={80} className="mt-8 max-w-3xl rounded-2xl border border-line bg-white p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-eyebrow font-semibold uppercase text-teal-deep">{simulator.method}</p>
+              <SimulatedBadge />
+            </div>
+            <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+              {trips.map((t) => (
+                <div key={t.label} className={`rounded-xl p-5 ${t.alert ? "bg-alert-bg" : "bg-teal-deep/[0.08]"}`}>
+                  <dt className="text-body font-medium text-ink">{t.label}</dt>
+                  <dd className={`mt-1 font-display text-title tabular-nums ${t.alert ? "text-alert" : "text-teal-deep"}`}>
+                    {simulator.above(t.outcome.minutesAbove, LIMIT)}
+                  </dd>
+                  <dd className="mt-1 text-small text-ink/75">{simulator.peak(formatTemp(t.outcome.peak))}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-4 flex flex-wrap justify-between gap-x-4 border-t border-line pt-4 text-body">
+              <span className="text-ink/75">{simulator.source}</span>
+              <span className="font-semibold text-ink">{simulator.sourceValue}</span>
+            </div>
+          </Reveal>
+          {W && (
+            <ul className="mt-8 flex max-w-3xl flex-col gap-3 text-body text-ink/80">
+              {simulator.limits(LIMIT, W.at, W.minutesToLimit.toFixed(1), LEAD).map((line) => (
+                <li key={line} className="flex gap-3">
+                  <span aria-hidden="true" className="text-teal-deep">•</span>
+                  {line}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Container>
+      </section>
+
+      {/* What comes next */}
+      <section aria-labelledby="next-heading" className="border-t border-line">
+        <Container className="section-compact">
+          <Reveal className="max-w-3xl">
+            <h2 id="next-heading" className="font-display text-h3 text-ink">
+              {next.heading}
+            </h2>
+            <p className="mt-3 text-body-lg text-ink/80">{next.lead}</p>
+            <ul className="mt-4 flex flex-col gap-3 text-body-lg text-ink/80">
+              {next.items.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span aria-hidden="true" className="text-teal-deep">•</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-body text-ink/70">{next.note}</p>
           </Reveal>
         </Container>
       </section>
