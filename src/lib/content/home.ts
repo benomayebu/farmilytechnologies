@@ -8,41 +8,42 @@ export const hero = {
   status: "Working demo with simulated data. Our first real-sensor trial is still ahead.",
 };
 
-// The four steps of one delivery, shown on the S2-DEMO trip. Each card has
-// one action, one detail from the demo, and one sentence.
+// Three tasks on one delivery, S2-DEMO. Each has one picture, a short
+// heading and one sentence. The demo splits transit into two steps, so it
+// has four.
 export const journey = {
-  headline: "Follow one refrigerated delivery.",
-  body: "One simulated chilled seafood shipment, S2-DEMO, from dispatch to delivery. The full demo lets you try each step.",
+  eyebrow: "One simulated shipment / S2-DEMO",
+  headline: "Follow one delivery from loading to review.",
   steps: [
     {
-      key: "link",
-      title: "Link a sensor",
-      body: "At dispatch, link the sensor travelling with the load to its shipment record.",
+      key: "dispatch",
+      title: "Dispatch",
+      body: "Match a sensor to the load. Record where the loader placed it.",
+      image: "/images/backgrounds/about-approach-logger.webp",
+      position: "left center",
+      alt: "Gloved hands fixing a small sensor to the side of a chilled container.",
     },
     {
-      key: "monitor",
-      title: "Monitor the trip",
-      body: "The operations team sees readings as they arrive, checked against the shipment's agreed limit.",
+      key: "transit",
+      title: "In transit",
+      body: "The air warms up. Dispatch sees a warning before the example limit is crossed.",
+      image: "/images/backgrounds/solution-reefer-trailer.webp",
+      position: "right center",
+      alt: "An open refrigerated trailer at a loading bay, stacked with crates of produce.",
     },
     {
-      key: "warn",
-      title: "Review a warning",
-      body: "In the simulated trip, the warning arrived while the temperature was still rising.",
-    },
-    {
-      key: "report",
-      title: "Share the delivery report",
-      body: "At delivery, the buyer can review what the sensor recorded, alongside their own receiving checks.",
+      key: "receiving",
+      title: "Receiving",
+      body: "The buyer checks what was measured and asks for the missing reading.",
+      image: "/images/backgrounds/about-crate-handover.webp",
+      position: "right center",
+      alt: "A crate of fresh greens being handed over.",
     },
   ],
-} as const;
-
-export const demoTeaser = {
-  eyebrow: "Simulated demo",
-  headline: "See what happens when refrigeration fails.",
-  body: "Take one chilled seafood shipment, cut the reefer power, and follow it to the sealed report. Four short steps, no sign-up.",
+  demoNote:
+    "In the demo, transit is split into the temperature rise and the warning, so it has four short steps.",
   cta: { label: "Try a simulated shipment", href: "/solution#demo" },
-};
+} as const;
 
 export const closingCta = {
   line: "Built and tested with simulated data. We're looking for our first pilot partners.",

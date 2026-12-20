@@ -5,12 +5,9 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/Reveal";
 import SectionBackdrop from "@/components/ui/SectionBackdrop";
 import HeroReport from "@/components/HeroReport";
-import LazyLoopVideo from "@/components/LazyLoopVideo";
 import JourneySteps from "@/components/JourneySteps";
-import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import {
   closingCta,
-  demoTeaser,
   hero,
   journey,
 } from "@/lib/content/home";
@@ -78,52 +75,22 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* How it works: one delivery in four steps, then the walkthrough film */}
+      {/* Follow one delivery: three tasks, then one way into the demo */}
       <section aria-labelledby="how-heading" className="border-t border-line bg-paper-deep">
         <Container className="section-spacious">
-          <Reveal className="flex max-w-3xl flex-col items-start gap-4">
-            <SimulatedBadge />
-            <h2 id="how-heading" className="font-display text-h2 text-ink">
+          <Reveal className="max-w-3xl">
+            <Eyebrow>{journey.eyebrow}</Eyebrow>
+            <h2 id="how-heading" className="mt-4 font-display text-h2 text-ink">
               {journey.headline}
             </h2>
-            <p className="max-w-xl text-body-lg text-ink/70">{journey.body}</p>
           </Reveal>
 
           <JourneySteps />
 
-          <Reveal delay={120} variant="materialize" className="mt-14">
-            <div className="overflow-hidden rounded-2xl border border-line shadow-lg shadow-ink/5">
-              <LazyLoopVideo
-                src="/videos/shipment-journey.mp4"
-                poster="/videos/shipment-journey-poster.jpg"
-                width={1280}
-                height={720}
-                className="h-auto w-full"
-                ariaLabel="Animated walkthrough of a FARMILY-monitored shipment: loaded, in transit, an exception caught early, proof delivered on arrival, and trust carried downstream."
-              />
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* Try it: a pointer to the interactive demo, not a copy of it */}
-      <section aria-labelledby="demo-teaser-heading" className="border-t border-line">
-        <Container className="section-standard">
-          <Reveal className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-xl">
-              <Eyebrow>{demoTeaser.eyebrow}</Eyebrow>
-              <h2
-                id="demo-teaser-heading"
-                className="mt-4 font-display text-h2 text-ink"
-              >
-                {demoTeaser.headline}
-              </h2>
-              <p className="mt-4 text-body-lg text-ink/70">
-                {demoTeaser.body}
-              </p>
-            </div>
-            <Button href={demoTeaser.cta.href} variant="ghost" className="shrink-0">
-              {demoTeaser.cta.label}
+          <Reveal className="mt-12 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+            <p className="max-w-xl text-body text-ink/75">{journey.demoNote}</p>
+            <Button href={journey.cta.href} variant="primary" className="shrink-0">
+              {journey.cta.label}
             </Button>
           </Reveal>
         </Container>
