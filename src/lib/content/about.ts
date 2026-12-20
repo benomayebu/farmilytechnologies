@@ -1,27 +1,29 @@
+// The first-person hero text is the guide's draft. It needs the founder's
+// approval before going live.
 export const intro = {
-  eyebrow: "About us",
-  headline: "Trust, from the farm to the shipment record.",
-  body: "FARMILY exists to close the gap between what a shipment is supposed to experience and what it actually experienced, and to make that difference easy to prove.",
+  eyebrow: "About FARMILY",
+  headline: "Why I'm studying delivery holds.",
+  body: "I'm Benjamin Omayebu. My research began with food traceability. Now I'm asking what a receiving team needs when a chilled delivery is questioned.",
+  cta: { label: "Share your experience", href: "/contact" },
 };
 
-export const mission = {
-  eyebrow: "Our mission",
-  statement:
-    "We believe trust in the food supply chain shouldn't be a luxury only large companies can afford.",
+export const tested = {
+  heading: "What we have tested",
+  body: "FARMILY is a working prototype. So far we've tested it only with simulated two-hour chilled trips, one normal and one with a power cut, like the demo on this site. There is no real-sensor trial and there are no customers yet.",
 };
 
-export const approach = {
-  eyebrow: "Our approach",
-  body: "We're not building FARMILY in a vacuum. Every feature starts from a real problem: what breaks a distributor's week, what an auditor actually asks for, what a rejected shipment actually costs. We'd rather ship something narrow that works than something broad that doesn't.",
+export const toLearn = {
+  heading: "What we still need to learn",
+  items: [
+    "What a receiving team checks first when a chilled delivery is questioned.",
+    "Which temperature records distributors already have, and what they leave out.",
+    "What a buyer still asks for before deciding.",
+  ],
+  cta: { label: "Share your experience", href: "/contact" },
 };
 
 export const founderStory = {
-  eyebrow: "Where it started",
-  paragraphs: [
-    "FARMILY started with a simple, personal frustration: watching food lost, undervalued, or mistrusted somewhere between the farm and the people who needed it.",
-    "Benjamin Omayebu began researching the problem as an undergraduate at the University of Buckingham, and that research became the foundation for FARMILY. Today the focus is cold-chain shipments: giving food importers and distributors a record of what each load went through, which a buyer can check at delivery.",
-    "So far, FARMILY is a working prototype tested with simulated sensor data. We're preparing for our first real-sensor pilot.",
-  ],
+  heading: "Background",
   // Every claim here can be checked: the degree and programme are named
   // exactly, and the publication links to the publisher's page.
   bio: {
