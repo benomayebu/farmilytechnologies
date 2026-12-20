@@ -1,18 +1,15 @@
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/Reveal";
 import SectionBackdrop from "@/components/ui/SectionBackdrop";
 import HeroReport from "@/components/HeroReport";
-import HeroAlert from "@/components/HeroAlert";
-import LazyLoopVideo from "@/components/LazyLoopVideo";
 import JourneySteps from "@/components/JourneySteps";
-import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import {
   closingCta,
-  demoTeaser,
+  existingLogger,
   hero,
-  heroCards,
   journey,
 } from "@/lib/content/home";
 
@@ -38,58 +35,40 @@ export default function Home() {
         />
 
         <Container className="relative grid gap-x-14 section-standard max-lg:pt-[11rem] lg:grid-cols-[minmax(0,1fr)_27rem] xl:grid-cols-[minmax(0,1fr)_30rem] lg:gap-x-12 lg:py-16">
-          {/* Claim. On large screens the report card sits beside the text; on
-              small screens the buttons come straight after the sub-line. */}
+          {/* The question. On large screens the report card sits beside the
+              text; on small screens the actions come straight after it. */}
           <div className="max-w-3xl lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p
-              className="animate-hero-line text-body font-medium text-paper/80"
-              style={{ animationDelay: "0ms" }}
-            >
+            <p className="text-body font-medium text-paper/80">
               {hero.audience}
             </p>
-            <h1
-              className="animate-hero-line mt-6 font-display text-display text-paper"
-              style={{ animationDelay: "60ms" }}
-            >
+            <h1 className="mt-6 font-display text-display text-paper">
               {hero.headline}
             </h1>
-            <p
-              className="animate-hero-line mt-7 max-w-xl text-body-lg text-paper/80 sm:text-xl"
-              style={{ animationDelay: "120ms" }}
-            >
+            <p className="mt-7 max-w-xl text-body-lg text-paper/80 sm:text-xl">
               {hero.subLine}
             </p>
           </div>
 
-          {/* Product proof, simulated and labelled as such: the warning the
-              distributor gets in transit, then the report the buyer gets on
-              delivery, each captioned with who sees it and when. The alert
-              arrives last so the eye lands on it. On
-              small screens both come after the buttons, so the buttons stay
-              in the first screen. */}
+          {/* One buyer report, simulated and labelled as such. On small
+              screens it comes after the actions and status line. */}
           <div className="order-last mt-10 w-full max-w-md lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center">
-            <div className="animate-pop-in sm:mr-10 lg:-ml-8 lg:mr-12" style={{ animationDelay: "320ms" }}>
-              <p className="mb-2 inline-block rounded-full bg-ink/85 px-3 py-1 text-small font-medium text-paper">{heroCards.alertCaption}</p>
-              <HeroAlert />
-            </div>
-            <div className="animate-pop-in mt-6 sm:ml-6 lg:ml-8" style={{ animationDelay: "120ms" }}>
-              <p className="mb-2 inline-block rounded-full bg-ink/85 px-3 py-1 text-small font-medium text-paper">{heroCards.reportCaption}</p>
+            <div className="animate-hero-card">
               <HeroReport />
             </div>
           </div>
 
           <div className="max-w-3xl lg:col-start-1 lg:row-start-2 lg:self-start">
-            <div
-              className="animate-hero-line mt-10 lg:mt-8"
-              style={{ animationDelay: "180ms" }}
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <Button href={hero.primaryCta.href} variant="primary">
+            <div className="mt-10 lg:mt-8">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button href={hero.primaryCta.href} variant="onDark">
                   {hero.primaryCta.label}
                 </Button>
-                <Button href={hero.secondaryCta.href} variant="ghostOnDark">
+                <Link
+                  href={hero.secondaryCta.href}
+                  className="inline-flex min-h-11 items-center text-body font-medium text-paper underline decoration-paper/40 underline-offset-4 transition-colors duration-150 hover:decoration-paper"
+                >
                   {hero.secondaryCta.label}
-                </Button>
+                </Link>
               </div>
               <p className="mt-5 text-small text-paper/70">{hero.status}</p>
             </div>
@@ -97,67 +76,63 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* How it works: one delivery in four steps, then the walkthrough film */}
+      {/* Follow one delivery: three tasks, then one way into the demo */}
       <section aria-labelledby="how-heading" className="border-t border-line bg-paper-deep">
         <Container className="section-spacious">
-          <Reveal className="flex max-w-3xl flex-col items-start gap-4">
-            <SimulatedBadge />
-            <h2 id="how-heading" className="font-display text-h2 text-ink">
+          <Reveal className="max-w-3xl">
+            <Eyebrow>{journey.eyebrow}</Eyebrow>
+            <h2 id="how-heading" className="mt-4 font-display text-h2 text-ink">
               {journey.headline}
             </h2>
-            <p className="max-w-xl text-body-lg text-ink/70">{journey.body}</p>
           </Reveal>
 
           <JourneySteps />
 
-          <Reveal delay={120} variant="materialize" className="mt-14">
-            <div className="overflow-hidden rounded-2xl border border-line shadow-lg shadow-ink/5">
-              <LazyLoopVideo
-                src="/videos/shipment-journey.mp4"
-                poster="/videos/shipment-journey-poster.jpg"
-                width={1280}
-                height={720}
-                className="h-auto w-full"
-                ariaLabel="Animated walkthrough of a FARMILY-monitored shipment: loaded, in transit, an exception caught early, proof delivered on arrival, and trust carried downstream."
-              />
-            </div>
+          <Reveal className="mt-12 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+            <p className="max-w-xl text-body text-ink/75">{journey.demoNote}</p>
+            <Button href={journey.cta.href} variant="primary" className="shrink-0">
+              {journey.cta.label}
+            </Button>
           </Reveal>
         </Container>
       </section>
 
-      {/* Try it: a pointer to the interactive demo, not a copy of it */}
-      <section aria-labelledby="demo-teaser-heading" className="border-t border-line">
+      {/* Already using a logger: no compatibility claims, just a question */}
+      <section aria-labelledby="logger-heading" className="border-t border-line">
         <Container className="section-standard">
-          <Reveal className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-xl">
-              <Eyebrow>{demoTeaser.eyebrow}</Eyebrow>
-              <h2
-                id="demo-teaser-heading"
-                className="mt-4 font-display text-h2 text-ink"
-              >
-                {demoTeaser.headline}
+          <Reveal className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <h2 id="logger-heading" className="font-display text-h2 text-ink">
+                {existingLogger.headline}
               </h2>
-              <p className="mt-4 text-body-lg text-ink/70">
-                {demoTeaser.body}
-              </p>
+              <p className="mt-4 text-body-lg text-ink/75">{existingLogger.body}</p>
             </div>
-            <Button href={demoTeaser.cta.href} variant="ghost" className="shrink-0">
-              {demoTeaser.cta.label}
+            <Button href={existingLogger.cta.href} variant="ghost" className="shrink-0">
+              {existingLogger.cta.label}
             </Button>
           </Reveal>
         </Container>
       </section>
 
-      {/* Closing CTA */}
-      <section className="bg-ink text-paper">
+      {/* Closing invitation */}
+      <section aria-labelledby="closing-heading" className="bg-ink text-paper">
         <Container className="section-standard">
-          <Reveal className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-xl font-display text-h3">
-              {closingCta.line}
-            </p>
-            <Button href="/contact" variant="primary" className="shrink-0">
-              {closingCta.cta}
-            </Button>
+          <Reveal className="max-w-2xl">
+            <h2 id="closing-heading" className="font-display text-h2">
+              {closingCta.headline}
+            </h2>
+            <p className="mt-4 text-body-lg text-paper/80">{closingCta.body}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button href={closingCta.primary.href} variant="onDark">
+                {closingCta.primary.label}
+              </Button>
+              <Link
+                href={closingCta.secondary.href}
+                className="inline-flex min-h-11 items-center text-body font-medium text-paper underline decoration-paper/40 underline-offset-4 transition-colors duration-150 hover:decoration-paper"
+              >
+                {closingCta.secondary.label}
+              </Link>
+            </div>
           </Reveal>
         </Container>
       </section>

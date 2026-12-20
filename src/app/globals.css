@@ -15,6 +15,9 @@
   --alert-mark: #b3453a; /* chart marks, tints and fills, not text */
   --wheat-deep: #7d5816; /* wheat text on a wheat tint: 4.86:1 */
   --neutral-on-ink: #8ca0b3; /* neutral chart lines on ink-soft */
+  --mint: #b8f3dd; /* action surface on ink, with ink text: 12.4:1 */
+  --review-bg: #fff4d9; /* missing information, with wheat-deep text: 5.85:1 */
+  --alert-bg: #fcece6; /* measured breach, with alert text: 6.05:1 */
 }
 
 @theme inline {
@@ -31,6 +34,9 @@
   --color-alert-mark: var(--alert-mark);
   --color-wheat-deep: var(--wheat-deep);
   --color-neutral-on-ink: var(--neutral-on-ink);
+  --color-mint: var(--mint);
+  --color-review-bg: var(--review-bg);
+  --color-alert-bg: var(--alert-bg);
   --font-display: var(--font-public-sans);
   --font-body: var(--font-public-sans);
 }
@@ -144,12 +150,12 @@ body {
   animation: illustration-in 600ms var(--ease-out) both;
 }
 
-/* Staggered hero entrance — each line arrives slightly after the last so the
-   block reads as choreographed rather than one flat slab. */
-@keyframes hero-in-up {
+/* Hero card: the headline and main action are readable from first paint;
+   only the report card arrives, 8px over 220ms. */
+@keyframes hero-card-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -157,10 +163,8 @@ body {
   }
 }
 
-.animate-hero-line {
-  opacity: 0;
-  /* 450ms a line, 60ms apart: the last line settles by 690ms. */
-  animation: hero-in-up 450ms var(--ease-out) both;
+.animate-hero-card {
+  animation: hero-card-in 220ms var(--ease-out) both;
 }
 
 /* Reveal: fades/slides content in once as it enters the viewport (see Reveal.tsx) */
@@ -222,7 +226,7 @@ body {
 @keyframes step-in {
   from {
     opacity: 0;
-    transform: translateX(var(--step-enter-x, 12px));
+    transform: translateX(var(--step-enter-x, 8px));
   }
   to {
     opacity: 1;
@@ -231,11 +235,11 @@ body {
 }
 
 .animate-step-in {
-  animation: step-in 300ms var(--ease-out) both;
+  animation: step-in 200ms var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-hero-line,
+  .animate-hero-card,
   .animate-illustration-in,
   .animate-pop-in,
   .animate-fade-in,

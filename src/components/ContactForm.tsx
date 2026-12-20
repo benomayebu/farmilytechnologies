@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
 type FieldName = "name" | "email" | "message";
@@ -15,16 +15,18 @@ function validate(form: HTMLFormElement): FieldErrors {
   const errors: FieldErrors = {};
   const value = (n: string) =>
     (form.elements.namedItem(n) as HTMLInputElement | null)?.value.trim() ?? "";
-  if (!value("name")) errors.name = "Please add your name.";
+  if (!value("name")) errors.name = "Enter your name.";
   const email = value("email");
-  if (!email) errors.email = "Please add your email so we can reply.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-    errors.email = "That email doesn't look right. Check it for typos.";
-  if (!value("message")) errors.message = "Please write a short message.";
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    errors.email = "Enter an email address we can reply to.";
+  if (!value("message")) errors.message = "Write a short description. A few lines is enough.";
   return errors;
 }
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mljrzevr";
+const EMAIL = "benjamin.omayebu@farmilytechnologies.com";
+// Give up after this long, so a stalled request shows the failure message.
+const TIMEOUT_MS = 15000;
 
 const fieldClass = (invalid: boolean) =>
   `w-full rounded-xl border bg-paper px-4 py-3 text-body text-ink placeholder:text-ink/65 transition-colors focus:border-teal-deep ${
@@ -42,8 +44,13 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
-  const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // The form is replaced on success; move focus to the confirmation.
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -60,7 +67,6 @@ export default function ContactForm() {
     }
 
     setStatus("sending");
-    setErrorMessage("");
     const formData = new FormData(form);
 
     // Formspree's own honeypot check, in addition to our hidden field.
@@ -70,37 +76,41 @@ export default function ContactForm() {
       return;
     }
 
+    // Confirm only after the provider accepts the message. A rejection,
+    // a timeout or no connection all show the same failure, and the text
+    // the visitor typed stays in the form.
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         body: formData,
         headers: { Accept: "application/json" },
+        signal: controller.signal,
       });
-
       if (response.ok) {
         setStatus("success");
         form.reset();
       } else {
-        const data = await response.json().catch(() => null);
         setStatus("error");
-        setErrorMessage(
-          data?.errors?.[0]?.message ??
-            "Something went wrong. Please email us directly."
-        );
       }
     } catch {
       setStatus("error");
-      setErrorMessage("Something went wrong. Please email us directly.");
+    } finally {
+      window.clearTimeout(timer);
     }
   }
 
   if (status === "success") {
     return (
-      <div className="animate-pop-in rounded-2xl border border-teal/30 bg-teal/[0.06] p-8">
-        <p className="font-display text-xl text-ink">Message sent.</p>
-        <p className="mt-2 text-body text-ink/70">
-          Thanks for reaching out. We&apos;ll get back to you soon.
-        </p>
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        role="status"
+        className="animate-pop-in rounded-2xl border border-teal/30 bg-teal/[0.06] p-8 outline-none"
+      >
+        <p className="font-display text-xl text-ink">Thanks. Your message has reached FARMILY.</p>
+        <p className="mt-2 text-body text-ink/75">Benjamin will reply by email.</p>
       </div>
     );
   }
@@ -133,7 +143,7 @@ export default function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-small font-medium text-ink/70">
+          <label htmlFor="name" className="mb-1.5 block text-small font-medium text-ink/80">
             Name
           </label>
           <input
@@ -150,8 +160,8 @@ export default function ContactForm() {
           <FieldError id="name-error" message={fieldErrors.name} />
         </div>
         <div>
-          <label htmlFor="company" className="mb-1.5 block text-small font-medium text-ink/70">
-            Company
+          <label htmlFor="company" className="mb-1.5 block text-small font-medium text-ink/80">
+            Company (optional)
           </label>
           <input
             id="company"
@@ -165,7 +175,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="email" className="mb-1.5 block text-small font-medium text-ink/70">
+        <label htmlFor="email" className="mb-1.5 block text-small font-medium text-ink/80">
           Email
         </label>
         <input
@@ -183,16 +193,19 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block text-small font-medium text-ink/70">
-          Message
+        <label htmlFor="message" className="mb-1.5 block text-small font-medium text-ink/80">
+          What would you like to share?
         </label>
+        <p id="message-help" className="mb-2 text-small text-ink/75">
+          Please leave out customer names, shipment IDs and confidential records.
+        </p>
         <textarea
           id="message"
           name="message"
           required
           rows={5}
           aria-invalid={fieldErrors.message ? true : undefined}
-          aria-describedby={fieldErrors.message ? "message-error" : undefined}
+          aria-describedby={fieldErrors.message ? "message-help message-error" : "message-help"}
           maxLength={MAX.message}
           className={`${fieldClass(!!fieldErrors.message)} resize-y`}
         />
@@ -200,15 +213,19 @@ export default function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p role="alert" className="animate-fade-in text-small text-alert">
-          {errorMessage}
+        <p role="alert" className="animate-fade-in text-body text-alert">
+          We couldn&apos;t send this. Your text is still here. Try again or{" "}
+          <a href={`mailto:${EMAIL}`} className="font-medium underline underline-offset-4">
+            email Benjamin
+          </a>
+          .
         </p>
       )}
 
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center gap-2.5 rounded-full bg-teal-deep px-6 py-3.5 text-body font-medium tracking-wide text-paper transition-[background-color,color,border-color,transform] duration-200 ease-out hover:bg-ink active:scale-[0.97] disabled:opacity-60 disabled:active:scale-100"
+        className="inline-flex min-h-11 items-center gap-2.5 rounded-xl bg-teal-deep px-6 py-3.5 text-body font-medium tracking-wide text-paper transition-[background-color,color,border-color,transform] duration-200 ease-out hover:bg-ink active:scale-[0.97] disabled:opacity-60 disabled:active:scale-100"
       >
         {status === "sending" ? "Sending…" : "Send message"}
       </button>

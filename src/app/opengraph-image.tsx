@@ -31,7 +31,7 @@ export default function Image() {
               color: "#c4cdd5",
             }}
           >
-            Compliance software for food supply chains
+            {hero.audience}
           </div>
           <div
             style={{

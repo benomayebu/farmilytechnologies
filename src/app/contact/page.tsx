@@ -7,7 +7,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact | FARMILY",
   description:
-    "Talk to us about a FARMILY pilot. Tell us your role and the kind of shipments you handle.",
+    "Tell us what happened on your last chilled delivery. We'd like to hear from people who send, transport or receive chilled food.",
 };
 
 export default function ContactPage() {
@@ -15,12 +15,12 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Let's talk about a pilot."
+        title="What happened on your last delivery?"
         backdrop={{ image: "/images/backgrounds/contact-symbols.webp" }}
       >
-        Tell us your role and the kind of shipments you handle: what you
-        carry, on which routes, and how you show temperatures today. Investors
-        are welcome too.
+        We&apos;d like to hear from people who send, transport or receive
+        chilled food. A short description is enough. Please leave out customer
+        names and shipment IDs.
       </PageHero>
 
       <section className="bg-paper">
@@ -29,14 +29,22 @@ export default function ContactPage() {
             <ContactForm />
           </Reveal>
 
-          <Reveal delay={100} className="text-small">
-            <h2 className="font-display text-lg text-ink">Prefer email?</h2>
-            <a
-              href="mailto:benjamin.omayebu@farmilytechnologies.com"
-              className="mt-2 inline-block py-3 text-teal-deep underline [overflow-wrap:anywhere] decoration-teal-deep/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-            >
-              benjamin.omayebu@farmilytechnologies.com
-            </a>
+          <Reveal delay={100} className="flex flex-col gap-8 text-body">
+            <div>
+              <h2 className="font-display text-lg text-ink">Prefer email?</h2>
+              <a
+                href="mailto:benjamin.omayebu@farmilytechnologies.com"
+                className="mt-1 inline-block py-3 text-teal-deep underline [overflow-wrap:anywhere] decoration-teal-deep/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+              >
+                benjamin.omayebu@farmilytechnologies.com
+              </a>
+            </div>
+            <div>
+              <h2 className="font-display text-lg text-ink">Interested in a pilot?</h2>
+              <p className="mt-2 text-ink/75">
+                Say so in your message, with the kind of loads you handle.
+              </p>
+            </div>
           </Reveal>
         </Container>
       </section>

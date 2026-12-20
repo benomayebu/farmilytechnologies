@@ -1,106 +1,116 @@
-// Copy for the guided demo on the Solution page. The shipment, its readings
-// and every number come from src/lib/demoShipment.ts.
+// Copy for the guided demo on the How it works page. The shipment, its
+// readings and every number come from src/lib/demoShipment.ts. Nothing in
+// the demo sends a message or talks to a real device.
 
 export const intro = {
   eyebrow: "Simulated demo",
-  headline: "Try a simulated shipment.",
-  body: "One chilled seafood shipment, S2-DEMO. Add the sensor, cut the reefer power, read the warning, then check the sealed report. Every reading is simulated.",
+  headline: "Follow S2-DEMO from loading to review.",
+  body: "One chilled seafood shipment in four short steps. Every reading is simulated, and nothing is sent.",
+  reviewNote: "You're looking at the complete example. Replay the shipment to take each step yourself.",
 };
 
 export const steps = [
-  { key: "sensor", label: "Add the sensor" },
-  { key: "monitor", label: "Monitoring" },
-  { key: "warning", label: "The warning" },
-  { key: "evidence", label: "The evidence" },
+  { key: "loading", label: "Loading" },
+  { key: "transport", label: "Transport" },
+  { key: "warning", label: "Warning" },
+  { key: "receiving", label: "Receiving" },
 ] as const;
 
 export const nav = {
-  stepOf: (n: number, total: number, label: string) => `Step ${n} of ${total} · ${label}`,
+  stepOf: (n: number, total: number, label: string) => `Step ${n} of ${total} / ${label}`,
   back: "Back",
-  restart: "Restart demo",
-  next: ["See shipment monitoring", "Review the warning", "View sealed report"],
-  pilot: "Discuss a pilot",
-  handoff: (lead: number) =>
-    `FARMILY sent a warning ${lead} minutes before the shipment crossed the example limit.`,
+  replay: "Replay shipment",
+  next: ["See the trip", "Review the warning", "Review as the buyer"],
+  feedback: "Tell us about a delivery",
 };
 
-export const sensor = {
-  headline: "Add the sensor to the shipment.",
-  body: "At the loading dock, someone scans the sensor and links it to the load. From then on it reports a reading every minute.",
-  scanCta: "Scan demo sensor",
-  scanned: (sensorId: string, shipmentId: string) =>
-    `Demo sensor ${sensorId} linked to ${shipmentId}.`,
+export const loading = {
+  headline: "Where was the sensor placed?",
+  body: "A loader links the sensor to the shipment. It measures the air beside the pallet.",
+  cta: "Link demo sensor",
+  linked: (sensorId: string, shipmentId: string) => `${sensorId} linked to ${shipmentId}.`,
+  noteTitle: "Dispatch note",
   fields: {
+    lot: "Lot",
     sensor: "Sensor",
-    shipment: "Shipment",
-    cargo: "Cargo",
-    limit: "Example limit for this shipment",
-    interval: "Readings",
+    placement: "Placement",
+    probe: "Product probe",
   },
-  intervalValue: "Every minute",
-  waiting: "Not linked yet",
-  whoseSensor: {
-    toggle: "Whose sensor is it?",
-    body: "FARMILY doesn't make sensors. A sensor provides the readings. FARMILY is designed to link those readings to a shipment, flag a temperature issue, and produce a record the buyer can review at delivery. No real device is connected yet.",
-  },
+  notLinked: "Not linked yet",
+  placementValue: "Air beside the pallet",
+  probeValue: "No reading attached",
+  illustration: "The sensor hangs in the air beside the pallet, not inside the food.",
 };
 
-export const monitor = {
-  headline: "Watch the shipment.",
-  body: "The trip is an hour in and the load is cold. Cut the reefer power and watch what the readings do.",
-  breakCta: "Simulate a power loss",
-  playing: "Playing the rest of the trip…",
-  replay: "Drag the handle, or use the arrow keys, to look at any minute.",
+export const transport = {
+  headline: "The air starts to warm up.",
+  body: "In this example the cooling unit loses power one hour into the trip. Watch what happens to the sensor reading.",
+  cta: "Simulate a power loss",
+  skip: "Show full trip",
+  playing: "Drawing the rest of the trip…",
+  inspect: "Drag the handle, or use the arrow keys, to look at any minute.",
+  peak: "Peak reading",
+  above: "Above the example limit",
+  aboveValue: (minutes: number) => `${minutes} minutes`,
 };
 
 export const warning = {
-  headline: "The warning comes before the limit.",
-  body: "FARMILY draws a straight line through the last 30 minutes of readings. When that line reaches the limit within 40 minutes, it warns. This is a demo preview of the alert.",
-  alertTitle: (id: string) => `Early warning · ${id}`,
-  alertBody: (limit: string, minutes: number) =>
-    `Temperature is rising. At this rate it reaches the ${limit} example limit in about ${minutes} minutes. Check the reefer power.`,
-  sentAt: (time: string) => `Sent at ${time} into the trip (simulated)`,
-  whyLabel: "Why it appeared",
-  whySlope: (slope: string) => `Rising ${slope} a minute over the last 30 minutes`,
-  whyTemp: (temp: string) => `Last reading ${temp}, still under the limit`,
-  whyCross: (minutes: number, lead: number) =>
-    `Projected to cross in about ${minutes} minutes. It crossed ${lead} minutes after the warning.`,
+  headline: "What did dispatch see?",
+  body: (lead: number, limit: string) =>
+    `The first warning appeared ${lead} minutes before the first reading above ${limit} in this simulation. The timing will vary on other trips.`,
+  alertTitle: "Temperature rising",
+  alertBody: "Check the cooling unit and record what you find.",
+  timeline: {
+    warning: (m: number) => `Minute ${m} · warning`,
+    above: (m: number) => `Minute ${m} · above limit`,
+    back: (m: number) => `Minute ${m} · within limit`,
+  },
   ack: "I've seen this",
-  acked: "Marked as seen. In FARMILY this stops the alert going to the next person.",
+  acked: "Seen in this demo. No message was sent.",
+  estimateToggle: "How the estimate worked",
+  estimate: (slope: string, temp: string, minutes: string, lead: number) => [
+    `Over the last 30 minutes the air warmed by about ${slope} a minute.`,
+    `The last reading was ${temp}, still under the limit.`,
+    `A straight line at that rate reaches the limit in about ${minutes} minutes. The real reading crossed it ${lead} minutes later.`,
+    "This is a simple trend, not a guarantee. On another trip the warning could come earlier, later or not at all.",
+  ],
 };
 
-export const proof = {
-  headline: "Check the evidence.",
-  body: "This is the report a buyer or an inspector would look at on delivery. It shows what the sensor recorded, and whether that record has changed since it was sealed.",
-  tamperToggle: "How is it tamper-evident?",
-  tamperBody: "Each reading is linked to the one before it, and the set is sealed at the end of the trip. Changing any reading after sealing breaks that link, and the check shows it.",
-  reportTitle: "Sealed shipment report",
+export const receiving = {
+  headline: "What is still missing?",
+  body: "The buyer can see the air reading. The temperature inside the food is still unknown. The receiving team decides what to check next.",
+  reviewTitle: "Buyer review",
   fields: {
-    peak: "Peak temperature",
-    above: "Above the example limit",
-    within: "Within the example limit",
-    warned: "Early warning",
-    gaps: "Missing readings",
+    lot: "Lot",
+    measured: "Measured",
+    source: "Source",
+    peak: "Peak air reading",
   },
-  warnedValue: (lead: number) => `${lead} min before the limit`,
-  noGaps: "None",
+  measuredValue: "Air beside the pallet",
+  sourceValue: (sensorId: string) => `Demo sensor ${sensorId}`,
+  noteToggle: "Open the dispatch note",
+  askCta: "Preview a question",
+  question: (id: string) =>
+    `Do you have a product temperature reading for ${id}? When and where was it taken?`,
+  questionTitle: "Question for dispatch",
+  previewOnly: "Preview only. Nothing was sent.",
 };
 
 export const chart = {
-  title: (id: string) => `Cargo temperature · ${id}`,
+  title: (id: string) => `Air temperature · ${id}`,
   limitLabel: (limit: string) => `Example limit ${limit}`,
   sliderLabel: "Look at a minute of the trip",
-  axis: ["0h", "1h", "2h"],
+  axis: ["Start", "1 hour", "2 hours"],
   status: {
     inRange: "In range",
     powerLost: "Power lost",
-    warned: "Early warning sent",
+    warned: "Warning shown",
     aboveLimit: "Above example limit",
     backInRange: "Back within limit",
   },
   events: {
-    powerLost: "Reefer power lost",
-    warned: "Early warning sent",
+    powerLost: "Cooling unit loses power",
+    warned: "Warning shown",
     above: (limit: string) => `Above the ${limit} limit`,
     restored: (peak: string) => `Power restored, peak ${peak}`,
     back: "Back within the limit",
@@ -111,44 +121,43 @@ export const chart = {
     `Above the ${limit} example limit for ${minutes} minutes, from ${from} until ${to}. Peak ${peak}.`,
 };
 
-export const faqHints = [
-  "Two worth opening here: whose hardware it is, and who pays for it.",
-  "Fair to ask at this point whether any of this exists yet.",
-  "The offline question is answered in full below.",
-  "Including the one about blockchain.",
-];
-
-export const faqLabel = "The questions we actually get";
+export const faqLabel = "Questions";
 
 export const faqs = [
   {
-    key: "tive",
-    question: "Why not just use Tive or another sensor company directly?",
+    key: "connect",
+    question: "Does it connect to my sensor today?",
     answer:
-      "A sensor provides the readings. FARMILY is designed to link those readings to a shipment, flag a temperature issue, and produce a record the buyer can review at delivery. We're testing that workflow with simulated sensor data ahead of our first real-device pilot.",
+      "Not yet. The demo uses simulated readings. We're preparing a first trial with a real sensor, and we'd like to hear which loggers you use now.",
   },
   {
-    key: "buys",
-    question: "Who actually buys the sensor?",
+    key: "signal",
+    question: "What if there is no signal?",
     answer:
-      "Most likely the distributor. It could come with a FARMILY subscription that includes the hardware, or they could connect sensors they already own. Pricing isn't set yet.",
+      "Some devices store readings and upload them when they reconnect. How much they store varies by model. A delayed upload can't give a timely warning while the device is out of signal.",
   },
   {
-    key: "offline",
-    question: "What happens with no internet connection?",
+    key: "inside",
+    question: "Does this show the temperature inside the food?",
     answer:
-      "Most shipment sensors keep recording without a signal and send everything once they reconnect, like a fitness tracker that keeps counting steps when your phone is at home. FARMILY is built to take those late readings and put them in the right place on the timeline.",
+      "No. The demo sensor measures the air beside the pallet. A product temperature needs a probe reading, and the demo shows it as missing.",
   },
   {
-    key: "chain",
-    question: "Is this blockchain?",
+    key: "provider",
+    question: "Why use this if my provider already sends reports?",
     answer:
-      "It borrows one idea from it: records linked together so none can be quietly changed. No cryptocurrency, no tokens, nothing to buy.",
+      "That's what we're trying to learn. We'd like to see what your current report answers and what your buyer asks for next.",
   },
   {
-    key: "real",
-    question: "Is this a real product today?",
+    key: "decides",
+    question: "Who decides whether to accept the delivery?",
     answer:
-      "It's a working prototype tested with simulated sensor data. We're preparing for our first real-sensor pilot. There are no deployed pilots and no customers yet, and every shipment on this page is simulated.",
+      "The buyer's authorised receiving team. FARMILY shows what was measured and what is missing. It doesn't make the decision.",
+  },
+  {
+    key: "next",
+    question: "What are you testing next?",
+    answer:
+      "Whether a buyer can review a questioned delivery with fewer follow-up calls. We're speaking to people who send and receive chilled food first, then planning a real-sensor trial.",
   },
 ] as const;

@@ -1,6 +1,5 @@
 import Container from "@/components/ui/Container";
-import PageHero, { type PageHeroBackdrop } from "@/components/PageHero";
-import Reveal from "@/components/Reveal";
+import Eyebrow from "@/components/ui/Eyebrow";
 import { lastUpdated } from "@/lib/content/legal";
 
 type Section = {
@@ -8,51 +7,74 @@ type Section = {
   body: readonly string[];
 };
 
+/** "3. Who we share it with" -> "who-we-share-it-with" */
+const slug = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/^\d+\.\s*/, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/**
+ * A plain reading layout for the privacy policy and terms: a light page, a
+ * line length of about 70 characters, the updated date up front, and a list
+ * of contents that links to each heading. No backdrop photo and no entrance
+ * animation. The wording comes unchanged from src/lib/content/legal.ts.
+ */
 export default function LegalPage({
   eyebrow,
   title,
   intro,
   sections,
-  backdrop,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   sections: readonly Section[];
-  /** Decorative photo behind the title and opening paragraph only. */
-  backdrop?: PageHeroBackdrop;
 }) {
   return (
-    <>
-      <PageHero eyebrow={eyebrow} title={title} backdrop={backdrop}>
-        {intro}
-      </PageHero>
+    <article className="bg-paper">
+      <Container className="section-compact">
+        <div className="max-w-[70ch]">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h1 className="mt-4 font-display text-h1 text-ink">{title}</h1>
+          <p className="mt-4 text-small text-ink/75">Last updated {lastUpdated}</p>
+          <p className="mt-6 text-body-lg text-ink/80">{intro}</p>
 
-      <section className="bg-paper">
-        <Container className="max-w-3xl section-compact">
-          <p className="text-small text-ink/70">Last updated {lastUpdated}</p>
+          <nav aria-labelledby="contents-heading" className="mt-10 rounded-2xl border border-line bg-white p-6">
+            <h2 id="contents-heading" className="text-small font-semibold text-ink">
+              Contents
+            </h2>
+            <ol className="mt-3 flex flex-col gap-1 text-body">
+              {sections.map((section) => (
+                <li key={section.heading}>
+                  <a
+                    href={`#${slug(section.heading)}`}
+                    className="inline-flex min-h-11 items-center text-teal-deep underline decoration-teal-deep/30 underline-offset-4 hover:decoration-teal-deep"
+                  >
+                    {section.heading}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-          <div className="mt-8 flex flex-col gap-10">
-            {sections.map((section, i) => (
-              <Reveal key={section.heading} delay={Math.min(i * 60, 300)}>
-                <h2 className="font-display text-title text-ink">
-                  {section.heading}
-                </h2>
+          <div className="mt-12 flex flex-col gap-10">
+            {sections.map((section) => (
+              <section key={section.heading} id={slug(section.heading)} className="scroll-mt-24">
+                <h2 className="font-display text-title text-ink">{section.heading}</h2>
                 <div className="mt-3 flex flex-col gap-3">
                   {section.body.map((paragraph) => (
-                    <p
-                      key={paragraph.slice(0, 30)}
-                      className="text-body text-ink/70 [overflow-wrap:anywhere]"
-                    >
+                    <p key={paragraph.slice(0, 30)} className="text-body text-ink/80 [overflow-wrap:anywhere]">
                       {paragraph}
                     </p>
                   ))}
                 </div>
-              </Reveal>
+              </section>
             ))}
           </div>
-        </Container>
-      </section>
-    </>
+        </div>
+      </Container>
+    </article>
   );
 }
