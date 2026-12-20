@@ -45,9 +45,19 @@ export const journey = {
   cta: { label: "Try a simulated shipment", href: "/solution#demo" },
 } as const;
 
+// Screen 3: people who already have a logger. No compatibility claims.
+export const existingLogger = {
+  headline: "Already using a temperature logger?",
+  body: "We're exploring how to use the records you already have. We'd like to see what your current report answers and what your buyer asks for next.",
+  cta: { label: "Show us your current report", href: "/contact" },
+};
+
+// Screen 4: the closing invitation. Both actions go to the contact form.
 export const closingCta = {
-  line: "Built and tested with simulated data. We're looking for our first pilot partners.",
-  cta: "Discuss a pilot",
+  headline: "Walk us through a delivery.",
+  body: "We're speaking to people who send and receive chilled food. What did you have to check the last time a delivery was questioned?",
+  primary: { label: "Share your experience", href: "/contact" },
+  secondary: { label: "Discuss a pilot", href: "/contact" },
 };
 
 // Hero report card. Every number is worked out from the shared S2-DEMO

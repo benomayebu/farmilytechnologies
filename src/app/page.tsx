@@ -8,6 +8,7 @@ import HeroReport from "@/components/HeroReport";
 import JourneySteps from "@/components/JourneySteps";
 import {
   closingCta,
+  existingLogger,
   hero,
   journey,
 } from "@/lib/content/home";
@@ -96,16 +97,42 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Closing CTA */}
-      <section className="bg-ink text-paper">
+      {/* Already using a logger: no compatibility claims, just a question */}
+      <section aria-labelledby="logger-heading" className="border-t border-line">
         <Container className="section-standard">
-          <Reveal className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-xl font-display text-h3">
-              {closingCta.line}
-            </p>
-            <Button href="/contact" variant="primary" className="shrink-0">
-              {closingCta.cta}
+          <Reveal className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <h2 id="logger-heading" className="font-display text-h2 text-ink">
+                {existingLogger.headline}
+              </h2>
+              <p className="mt-4 text-body-lg text-ink/75">{existingLogger.body}</p>
+            </div>
+            <Button href={existingLogger.cta.href} variant="ghost" className="shrink-0">
+              {existingLogger.cta.label}
             </Button>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* Closing invitation */}
+      <section aria-labelledby="closing-heading" className="bg-ink text-paper">
+        <Container className="section-standard">
+          <Reveal className="max-w-2xl">
+            <h2 id="closing-heading" className="font-display text-h2">
+              {closingCta.headline}
+            </h2>
+            <p className="mt-4 text-body-lg text-paper/80">{closingCta.body}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button href={closingCta.primary.href} variant="onDark">
+                {closingCta.primary.label}
+              </Button>
+              <Link
+                href={closingCta.secondary.href}
+                className="inline-flex min-h-11 items-center text-body font-medium text-paper underline decoration-paper/40 underline-offset-4 transition-colors duration-150 hover:decoration-paper"
+              >
+                {closingCta.secondary.label}
+              </Link>
+            </div>
           </Reveal>
         </Container>
       </section>
