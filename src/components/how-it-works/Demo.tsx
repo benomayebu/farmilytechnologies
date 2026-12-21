@@ -5,7 +5,7 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import ShipmentChart from "@/components/how-it-works/ShipmentChart";
-import { BuyerCard, Card, LIMIT, LoadingRecordCard, Rows, TimelineCard } from "@/components/how-it-works/DemoCards";
+import { BuyerCard, Card, EvidenceCard, LIMIT, LoadingRecordCard, Rows, TimelineCard } from "@/components/how-it-works/DemoCards";
 import {
   buyer,
   cards,
@@ -516,7 +516,12 @@ export default function HowItWorksDemo() {
                 </Card>
               )}
               {s.step === 3 && <TimelineCard normal={normal} />}
-              {s.step === 4 && <BuyerCard normal={normal} />}
+              {s.step === 4 && (
+                <>
+                  <BuyerCard normal={normal} />
+                  <EvidenceCard />
+                </>
+              )}
             </div>
           </div>
 
@@ -532,7 +537,6 @@ export default function HowItWorksDemo() {
           )}
         </div>
 
-        <p className="mt-10 border-t border-line pt-5 text-small text-ink/75">{intro.hint}</p>
       </Container>
     </section>
   );

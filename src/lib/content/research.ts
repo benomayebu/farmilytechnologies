@@ -14,6 +14,10 @@ export const study = {
   heading: "The current question",
   rows: [
     {
+      label: "Status",
+      value: "Simulated trips tested. Conversations under way. The real-sensor trial hasn't started.",
+    },
+    {
       label: "Research question",
       value: "Can a buyer get enough evidence to review a flagged delivery sooner, with fewer follow-up questions?",
     },
@@ -21,9 +25,38 @@ export const study = {
       label: "Method",
       value: "A cold-chain prototype tested first on simulated trips, then conversations with people who send, transport and receive chilled food, then a first trial with a real sensor.",
     },
+  ],
+};
+
+// What a record like S2-DEMO can and can't say. Keep each column to things
+// the demo actually shows; nothing here is a field result.
+export const evidence = {
+  heading: "What the record can and can't tell you",
+  lead: "Using the simulated S2-DEMO shipment as the example.",
+  columns: [
     {
-      label: "Status",
-      value: "Simulated trips tested. Conversations under way. The real-sensor trial hasn't started.",
+      key: "measured",
+      label: "Measured",
+      items: [
+        "Air temperature beside the pallet, once a minute",
+        "Which sensor it was and where it sat, recorded at loading",
+      ],
+    },
+    {
+      key: "worked-out",
+      label: "Worked out from the readings",
+      items: [
+        "Minutes above the example limit, and the peak",
+        "The early warning: a straight-line trend, not a forecast",
+      ],
+    },
+    {
+      key: "unknown",
+      label: "Still unknown",
+      items: [
+        "The temperature inside the food",
+        "What the receiving team found at delivery",
+      ],
     },
   ],
 };

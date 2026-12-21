@@ -7,6 +7,27 @@ export const intro = {
 };
 
 /**
+ * The 18-second silent recap of S2-DEMO from the visual kit. It plays only
+ * when asked. The transcript is the film's full content in words.
+ */
+export const film = {
+  eyebrow: "Recap",
+  headline: "The same shipment in 18 seconds",
+  sub: "A silent recap of the three views. It only plays when you press play.",
+  src: "/media/farmily-handover.mp4",
+  poster: "/media/farmily-handover-poster.webp",
+  note: "Illustrative scenes. Simulated data.",
+  transcriptToggle: "Read the transcript",
+  transcript: [
+    "This is a simulated chilled seafood shipment, S2-DEMO.",
+    "The loading team records that the sensor measures the air beside the pallet.",
+    "In the two-hour trip the air reading peaks at 9.4°C and stays above the example 5°C limit for 22 minutes.",
+    "The food temperature is unknown. The receiving team needs a separate product reading to answer that question.",
+  ],
+  fallback: "Your browser can't play this video. Download the film",
+};
+
+/**
  * Real screens from a FARMILY development build, captured from a local run on
  * simulated trips. Test labels (lot codes, account names) were swapped for
  * plain demo names; every reading, status and banner is as the app shows it.

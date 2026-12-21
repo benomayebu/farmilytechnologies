@@ -118,3 +118,25 @@ export function clock(minute: number): string {
 }
 
 export const formatTemp = (c: number) => `${c.toFixed(1)}°C`;
+
+/**
+ * How much of the trip the readings cover. A missing reading is null; each
+ * reading stands for the minute after it, so a null minute has no evidence.
+ * S2-DEMO has no gaps, but the buyer's evidence panel reports coverage from
+ * the data rather than assuming it.
+ */
+export function coverage(points: readonly (number | null)[]) {
+  const minutes = points.length - 1;
+  const gaps: { from: number; to: number }[] = [];
+  for (let i = 0; i < minutes; i++) {
+    if (points[i] !== null) continue;
+    const last = gaps[gaps.length - 1];
+    if (last && last.to === i) last.to = i + 1;
+    else gaps.push({ from: i, to: i + 1 });
+  }
+  const missing = gaps.reduce((n, g) => n + g.to - g.from, 0);
+  return { minutes, covered: minutes - missing, missing, gaps };
+}
+
+/** Coverage of the S2-DEMO trip. Both versions share the same readings grid. */
+export const COVERAGE = coverage(POWER_LOSS);

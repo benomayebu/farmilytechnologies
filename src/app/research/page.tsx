@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/ui/Button";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
-import { intro, next, published, simulator, study } from "@/lib/content/research";
+import { evidence, intro, next, published, simulator, study } from "@/lib/content/research";
 import { CLEAN_OUTCOME, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
 
 export const metadata: Metadata = {
@@ -24,9 +24,19 @@ export default function ResearchPage() {
   ];
   return (
     <>
-      <PageHero eyebrow={intro.eyebrow} title={intro.headline}>
+      <PageHero
+        eyebrow={intro.eyebrow}
+        title={intro.headline}
+        tone="dark"
+        backdrop={{
+          image: "/images/backgrounds/research-workbench.webp",
+          mobileImage: "/images/backgrounds/research-workbench-mobile.webp",
+          mobilePosition: "center",
+          bandHeight: "11rem",
+        }}
+      >
         <p>{intro.body}</p>
-        <Button href={intro.cta.href} variant="ghost" className="mt-7">
+        <Button href={intro.cta.href} variant="ghostOnDark" className="mt-7">
           {intro.cta.label}
         </Button>
       </PageHero>
@@ -46,6 +56,50 @@ export default function ResearchPage() {
                 </div>
               ))}
             </dl>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* Measured, worked out, unknown */}
+      <section aria-labelledby="evidence-heading" className="border-t border-line bg-paper-deep">
+        <Container className="section-compact">
+          <Reveal>
+            <h2 id="evidence-heading" className="font-display text-h3 text-ink">
+              {evidence.heading}
+            </h2>
+            <p className="mt-3 text-body text-ink/75">{evidence.lead}</p>
+            <ol className="mt-8 grid gap-4 md:grid-cols-3 md:gap-0">
+              {evidence.columns.map((col, i) => (
+                <li key={col.key} className="relative flex md:pr-8">
+                  <div
+                    className={`w-full rounded-2xl p-6 ring-1 ${
+                      col.key === "unknown" ? "bg-review-bg ring-wheat-deep/20" : "bg-white ring-line"
+                    }`}
+                  >
+                    <p
+                      className={`text-eyebrow font-semibold uppercase ${
+                        col.key === "unknown" ? "text-wheat-deep" : "text-teal-deep"
+                      }`}
+                    >
+                      {col.label}
+                    </p>
+                    <ul className="mt-4 flex flex-col gap-3 text-body text-ink">
+                      {col.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  {i < evidence.columns.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1/2 right-1.5 hidden -translate-y-1/2 text-h3 text-ink/40 md:block"
+                    >
+                      →
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
           </Reveal>
         </Container>
       </section>

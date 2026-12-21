@@ -7,7 +7,6 @@ export const intro = {
   headline: "One delivery. Three perspectives.",
   body: "Follow one chilled seafood shipment as the loading team, the distributor and the buyer. Every reading is simulated, and nothing is sent.",
   completedNote: "You're viewing the completed example. Replay the shipment to take each step yourself.",
-  hint: "Select a role or use the green button to continue.",
   tablistLabel: "Choose a view of the shipment",
   noscript:
     "This walkthrough needs JavaScript. In short: sensor FM-DEMO-1 measured the air beside the pallet of S2-DEMO. After a simulated power loss the air was above the 5°C example limit for 22 minutes and peaked at 9.4°C. The product temperature is unknown, so the buyer still needs the receiving team's check.",
@@ -70,15 +69,32 @@ export const cards = {
   unknown: "Product temperature unknown",
   askCheck: "Ask for the receiving temperature check.",
   airOnly: "The sensor measured air, not the food.",
+  evidence: {
+    title: "How complete is this evidence?",
+    journey: "Journey",
+    journeyValue: (m: number) => `${m} minutes from loading`,
+    frequency: "Readings",
+    frequencyValue: "One a minute",
+    source: "Measured by",
+    sourceValue: (id: string) => `Air sensor ${id}`,
+    coverage: "Coverage",
+    coverageValue: (covered: number, total: number) =>
+      covered === total ? `Readings for all ${total} minutes` : `Readings for ${covered} of ${total} minutes`,
+    gap: (m: number) => `No readings for ${m} minutes`,
+    receiving: "Receiving check",
+    receivingValue: "Not recorded",
+    outstandingTitle: "Still needed",
+    outstanding: "The product temperature at receiving, from the buyer's own check.",
+  },
 };
 
 export const loading = {
-  stage: "Loading / Link the sensor",
-  headline: "Link the sensor.",
+  stage: "Loading team / Link the sensor",
+  headline: "Where is the sensor?",
   body: "A worker links the sensor to the seafood shipment and records where it sits. That detail matters at delivery.",
   measures: "This sensor measures the air around the load.",
-  link: "Link demo sensor",
-  next: "See the trip",
+  link: "Link the demo sensor",
+  next: "Follow the shipment",
   offline: "Try without signal",
   probeToggle: "What would a probe measure?",
   probeAnswer:
@@ -92,14 +108,14 @@ export const offline = {
   label: "Simulated connection",
   restore: "Restore connection",
   sending: "Sending…",
-  skip: "Skip to the trip",
-  next: "See the trip",
+  skip: "Skip to the shipment",
+  next: "Follow the shipment",
   note: "An illustration only. This website hasn't saved a real loading.",
 };
 
 export const transport = {
-  stage: "Distributor / 1 of 2",
-  headline: "Watch the air warm up.",
+  stage: "Distributor / Follow the shipment",
+  headline: "What changed?",
   body: "The refrigeration unit loses power in this simulation. Watch the reading rise, cross the example limit and recover.",
   normalHeadline: "The same trip, power on.",
   normalBody: "The same trip with the power left on. The reading stays under the example limit.",
@@ -113,7 +129,7 @@ export const transport = {
 };
 
 export const warning = {
-  stage: "Distributor / 2 of 2",
+  stage: "Distributor / Review the warning",
   headline: "Review the warning.",
   body: "In this simulation, the warning came four minutes before the first reading above the example limit. Acknowledging it leaves the incident on record.",
   caveat: "The timing will vary on other trips. This is not a promise of four minutes' notice.",
@@ -123,7 +139,7 @@ export const warning = {
   alertBody: "Check the cooling unit and record what you find.",
   ack: "I've seen this",
   acked: "Seen in this demo. The incident stays on record. No message was sent.",
-  next: "Review as the buyer",
+  next: "See the buyer's report",
   estimateToggle: "How the estimate worked",
   estimate: (slope: string, temp: string, minutes: string, lead: number) => [
     `Over the last 30 minutes the air warmed by about ${slope} a minute.`,
@@ -134,12 +150,12 @@ export const warning = {
 };
 
 export const buyer = {
-  stage: "Buyer / Review",
-  headline: "What did we learn?",
+  stage: "Buyer / The report",
+  headline: "What does the buyer still need?",
   body: "The air beside the pallet was above the agreed limit. The buyer still needs to know whether anyone checked the food itself.",
   normalBody: "The air beside the pallet stayed within the example limit. The sensor still measured air, not the food.",
-  question: "Does this tell us how warm the food got?",
-  answer: "No. The sensor measured the air beside the pallet. Ask whether the receiving team checked the product temperature.",
+  question: "What would you still ask the distributor?",
+  answer: "Whether anyone checked the food itself. The sensor measured the air beside the pallet, so it can't tell you how warm the product got. Ask for the receiving team's product temperature check.",
 };
 
 export const chart = {
