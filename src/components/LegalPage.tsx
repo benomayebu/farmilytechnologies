@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -19,28 +20,51 @@ const slug = (heading: string) =>
 /**
  * A plain reading layout for the privacy policy and terms: a light page, a
  * line length of about 70 characters, the updated date up front, and a list
- * of contents that links to each heading. No backdrop photo and no entrance
- * animation. The wording comes unchanged from src/lib/content/legal.ts.
+ * of contents that links to each heading. The only decoration is a small
+ * line drawing in the title strip, hidden on phones; nothing sits behind the
+ * text and nothing animates. The wording comes unchanged from
+ * src/lib/content/legal.ts.
  */
 export default function LegalPage({
   eyebrow,
   title,
   intro,
   sections,
+  illustration,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   sections: readonly Section[];
+  /** Decorative line drawing for the title strip, e.g. a padlock. */
+  illustration?: string;
 }) {
   return (
     <article className="bg-paper">
-      <Container className="section-compact">
+      <header className="border-b border-line bg-paper-deep">
+        <Container className="relative py-12 sm:py-16">
+          <div className="max-w-[70ch] md:pr-64">
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <h1 className="mt-4 font-display text-h1 text-ink">{title}</h1>
+            <p className="mt-4 text-small text-ink/75">Last updated {lastUpdated}</p>
+          </div>
+          {illustration && (
+            <Image
+              src={illustration}
+              alt=""
+              aria-hidden="true"
+              width={360}
+              height={200}
+              unoptimized
+              loading="eager"
+              className="section-backdrop pointer-events-none absolute top-1/2 right-6 hidden h-auto w-56 -translate-y-1/2 md:block lg:w-72"
+            />
+          )}
+        </Container>
+      </header>
+      <Container className="pt-10 pb-16 sm:pb-20">
         <div className="max-w-[70ch]">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="mt-4 font-display text-h1 text-ink">{title}</h1>
-          <p className="mt-4 text-small text-ink/75">Last updated {lastUpdated}</p>
-          <p className="mt-6 text-body-lg text-ink/80">{intro}</p>
+          <p className="text-body-lg text-ink/80">{intro}</p>
 
           <nav aria-labelledby="contents-heading" className="mt-10 rounded-2xl border border-line bg-white p-6">
             <h2 id="contents-heading" className="scroll-mt-24 text-small font-semibold text-ink">

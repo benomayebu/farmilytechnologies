@@ -14,6 +14,7 @@ export default function TermsPage() {
       title={termsOfUse.title}
       intro={termsOfUse.intro}
       sections={termsOfUse.sections}
+      illustration="/images/legal/terms.svg"
     />
   );
 }
