@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { lastUpdated } from "@/lib/content/legal";
@@ -42,7 +43,7 @@ export default function LegalPage({
           <p className="mt-6 text-body-lg text-ink/80">{intro}</p>
 
           <nav aria-labelledby="contents-heading" className="mt-10 rounded-2xl border border-line bg-white p-6">
-            <h2 id="contents-heading" className="text-small font-semibold text-ink">
+            <h2 id="contents-heading" className="scroll-mt-24 text-small font-semibold text-ink">
               Contents
             </h2>
             <ol className="mt-3 flex flex-col gap-1 text-body">
@@ -73,6 +74,15 @@ export default function LegalPage({
               </section>
             ))}
           </div>
+
+          <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-body">
+            <a href="#contents-heading" className="inline-flex min-h-11 items-center text-teal-deep underline decoration-teal-deep/30 underline-offset-4 hover:decoration-teal-deep">
+              Back to contents
+            </a>
+            <Link href="/" className="inline-flex min-h-11 items-center text-teal-deep underline decoration-teal-deep/30 underline-offset-4 hover:decoration-teal-deep">
+              Return to the home page
+            </Link>
+          </p>
         </div>
       </Container>
     </article>
