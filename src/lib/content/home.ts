@@ -2,7 +2,7 @@ export const hero = {
   audience: "For refrigerated food distributors",
   headline: "A chilled delivery is on hold. What happened?",
   subLine:
-    "See how a distributor could show a buyer which load was affected, where the sensor was placed and how long it was above the agreed limit.",
+    "FARMILY brings the shipment record, sensor location and temperature history together so buyers can see what happened and what's still missing.",
   primaryCta: { label: "Try a simulated shipment", href: "/solution#demo" },
   secondaryCta: { label: "Tell us about a delivery", href: "/contact" },
   status: "Working demo with simulated data. Our first real-sensor trial is still ahead.",
@@ -70,11 +70,11 @@ export const heroReport = {
   chartLabel: "Air temperature beside the pallet",
   limitLabel: (limit: string) => `${limit} example limit`,
   axis: ["Start", "1 hour", "2 hours"],
-  rows: {
-    above: (limit: string) => `Time above ${limit}`,
-    aboveValue: (minutes: number) => `${minutes} minutes`,
-    location: "Sensor location",
-    locationValue: "Air beside pallet",
+  subtitle: "Simulated report · Air beside the pallet",
+  stats: {
+    peak: "Peak air reading",
+    above: "Above the limit",
+    aboveValue: (minutes: number) => `${minutes} min`,
   },
   missing: "Product temperature unknown",
   // What was measured, and what is still missing. No integrity or
