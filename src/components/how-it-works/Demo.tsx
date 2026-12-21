@@ -532,7 +532,6 @@ export default function HowItWorksDemo() {
           )}
         </div>
 
-        <p className="mt-10 border-t border-line pt-5 text-small text-ink/75">{intro.hint}</p>
       </Container>
     </section>
   );
