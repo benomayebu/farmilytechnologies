@@ -5,7 +5,7 @@ import HowItWorksDemo from "@/components/how-it-works/Demo";
 import FaqAccordion from "@/components/how-it-works/FaqAccordion";
 import AppScreens from "@/components/AppScreens";
 import Button from "@/components/ui/Button";
-import { intro, status } from "@/lib/content/solution";
+import { film, intro, status } from "@/lib/content/solution";
 
 export const metadata: Metadata = {
   title: "How it works | FARMILY",
@@ -48,6 +48,43 @@ export default function SolutionPage() {
       <section aria-label="Questions">
         <Container className="pb-16 sm:pb-20">
           <FaqAccordion />
+        </Container>
+      </section>
+
+      {/* Optional recap film: no autoplay, nothing loads until play. */}
+      <section aria-labelledby="film-heading" className="border-t border-line">
+        <Container className="section-compact">
+          <p className="text-eyebrow font-semibold uppercase text-teal-deep">{film.eyebrow}</p>
+          <h2 id="film-heading" className="mt-4 font-display text-h3 text-ink">
+            {film.headline}
+          </h2>
+          <p className="mt-3 max-w-2xl text-body text-ink/75">{film.sub}</p>
+          <figure className="mt-8 max-w-4xl">
+            <video
+              controls
+              preload="none"
+              playsInline
+              poster={film.poster}
+              width={1440}
+              height={900}
+              aria-describedby="film-transcript"
+              className="aspect-[8/5] h-auto w-full rounded-2xl bg-ink"
+            >
+              <source src={film.src} type="video/mp4" />
+              <a href={film.src}>{film.fallback}</a>
+            </video>
+            <figcaption className="mt-3 text-small text-ink/75">{film.note}</figcaption>
+          </figure>
+          <details className="group mt-4 max-w-2xl">
+            <summary className="inline-flex min-h-11 cursor-pointer items-center text-body font-medium text-teal-deep underline decoration-teal-deep/40 underline-offset-4 hover:decoration-teal-deep">
+              {film.transcriptToggle}
+            </summary>
+            <div id="film-transcript" className="mt-2 flex flex-col gap-2 text-body text-ink/80">
+              {film.transcript.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          </details>
         </Container>
       </section>
 
