@@ -1,4 +1,6 @@
 export const lastUpdated = "20 August 2026";
+/** Terms changed separately, to correct the image credit. */
+export const termsUpdated = "21 December 2026";
 
 export const privacyPolicy = {
   eyebrow: "Legal",
@@ -83,7 +85,7 @@ export const termsOfUse = {
     {
       heading: "3. Intellectual property",
       body: [
-        "The FARMILY name, logo, and the content on this site (copy, design, illustrations) belong to Farmily Technologies unless otherwise credited. Photography is licensed under the Unsplash License; the cited academic chapter belongs to its publisher and authors under its own copyright terms.",
+        "The FARMILY name, logo, and the content on this site (copy, design, illustrations) belong to Farmily Technologies unless otherwise credited. Some images on this site, including the page banners and the role scenes, are AI-generated illustrations of fictional scenes. They do not show real people, customers, sites or products, and they do not imply any endorsement. The cited academic chapter belongs to its publisher and authors under its own copyright terms.",
       ],
     },
     {

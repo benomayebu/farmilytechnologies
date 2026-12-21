@@ -31,6 +31,7 @@ export default function LegalPage({
   intro,
   sections,
   illustration,
+  updated = lastUpdated,
 }: {
   eyebrow: string;
   title: string;
@@ -38,6 +39,8 @@ export default function LegalPage({
   sections: readonly Section[];
   /** Decorative line drawing for the title strip, e.g. a padlock. */
   illustration?: string;
+  /** "Last updated" date, if this page changed apart from the other. */
+  updated?: string;
 }) {
   return (
     <article className="bg-paper">
@@ -46,7 +49,7 @@ export default function LegalPage({
           <div className="max-w-[70ch] md:pr-64">
             <Eyebrow>{eyebrow}</Eyebrow>
             <h1 className="mt-4 font-display text-h1 text-ink">{title}</h1>
-            <p className="mt-4 text-small text-ink/75">Last updated {lastUpdated}</p>
+            <p className="mt-4 text-small text-ink/75">Last updated {updated}</p>
           </div>
           {illustration && (
             <Image
