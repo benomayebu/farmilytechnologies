@@ -178,38 +178,38 @@ export const faqLabel = "Questions";
 export const faqs = [
   {
     key: "connect",
-    question: "Does it connect to my sensor today?",
+    question: "How does a sensor connect to FARMILY?",
     answer:
-      "Not yet. The demo uses simulated readings. We're preparing a first trial with a real sensor, and we'd like to hear which loggers you use now.",
+      "In the demo it doesn't: every reading is simulated. The plan is for the loading team to link a sensor to a shipment by its ID, as the demo shows. We haven't connected a real sensor yet. Our first device trial will test that.",
   },
   {
     key: "signal",
-    question: "What if there is no signal?",
+    question: "What happens without signal?",
     answer:
-      "Some devices store readings and upload them when they reconnect. How much they store varies by model. A delayed upload can't give a timely warning while the device is out of signal.",
+      "The demo illustrates the idea: the loading entry stays on the phone and is sent once a connection returns. Some sensors also store readings and upload them later, and how much they keep varies by model. A delayed upload can't warn anyone while the device is out of signal. We still need to test this on a real phone and sensor.",
   },
   {
-    key: "inside",
-    question: "Does this show the temperature inside the food?",
+    key: "air",
+    question: "What does an air reading tell you?",
     answer:
-      "No. The demo sensor measures the air beside the pallet. A product temperature needs a probe reading, and the demo shows it as missing.",
+      "How warm the air near the sensor was. It doesn't tell you the temperature inside the food. That needs a product probe or a receiving check, which the demo shows as missing.",
   },
   {
-    key: "provider",
-    question: "Why use this if my provider already sends reports?",
+    key: "buyer",
+    question: "What would a buyer receive?",
     answer:
-      "That's what we're trying to learn. We'd like to see what your current report answers and what your buyer asks for next.",
+      "In the demo, a review card: the batch, where the sensor was, the example limit, how long the air was above it, the peak, and what's still unknown. How and when a real buyer would get it isn't decided yet.",
+  },
+  {
+    key: "simulated",
+    question: "Which parts are simulated?",
+    answer:
+      "All of it: the readings, the power loss, the warning, the connection and the buyer review. The other screens on this page come from a development build running simulated trips.",
   },
   {
     key: "decides",
     question: "Who decides whether to accept the delivery?",
     answer:
       "The buyer's authorised receiving team. FARMILY shows what was measured and what is missing. It doesn't make the decision.",
-  },
-  {
-    key: "next",
-    question: "What are you testing next?",
-    answer:
-      "Whether a buyer can review a questioned delivery with fewer follow-up calls. We're speaking to people who send and receive chilled food first, then planning a real-sensor trial.",
   },
 ] as const;
