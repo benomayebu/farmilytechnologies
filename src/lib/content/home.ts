@@ -77,16 +77,4 @@ export const heroReport = {
     aboveValue: (minutes: number) => `${minutes} min`,
   },
   missing: "Product temperature unknown",
-  // What was measured, and what is still missing. No integrity or
-  // "verified" claim: the website cannot prove one.
-  airOutcome: {
-    label: (limit: string) => `Air above the ${limit} example limit`,
-    value: (minutes: number) => `${minutes} minutes`,
-    within: "Air stayed within the example limit",
-  },
-  productReading: {
-    label: "Product temperature",
-    value: "Unknown",
-    detail: "No product probe reading is attached.",
-  },
 } as const;
