@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { BuyerCard, LoadingRecordCard, TimelineCard } from "@/components/how-it-works/DemoCards";
 import { perspectives } from "@/lib/content/home";
@@ -58,7 +59,7 @@ export default function RolePreview() {
         role="tabpanel"
         aria-labelledby={`preview-tab-${role.key}`}
         key={role.key}
-        className="animate-step-in mt-8 grid items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14"
+        className="animate-step-in mt-8 grid items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-x-14 md:gap-y-8"
         style={{ "--step-enter-x": "6px" } as CSSProperties}
       >
         <div>
@@ -72,9 +73,28 @@ export default function RolePreview() {
             <span aria-hidden="true">→</span>
           </Link>
         </div>
-        {role.key === "loading" && <LoadingRecordCard linked connection="online" />}
-        {role.key === "distributor" && <TimelineCard />}
-        {role.key === "buyer" && <BuyerCard />}
+        {/* The card spans both rows on wide screens; on phones it comes
+            straight after the action and the photo goes last. */}
+        <div className="md:col-start-2 md:row-span-2 md:row-start-1">
+          {role.key === "loading" && <LoadingRecordCard linked connection="online" />}
+          {role.key === "distributor" && <TimelineCard />}
+          {role.key === "buyer" && <BuyerCard />}
+        </div>
+        <figure className="md:col-start-1 md:row-start-2">
+          {/* Same 4:3 box for every role, so switching never moves the layout. */}
+          <Image
+            src={role.photo}
+            alt=""
+            width={720}
+            height={540}
+            sizes="(min-width: 768px) 40vw, 100vw"
+            className="aspect-[4/3] w-full rounded-2xl bg-paper-deep object-cover"
+          />
+          <figcaption className="mt-3">
+            <span className="block text-body text-ink">&ldquo;{role.quote}&rdquo;</span>
+            <span className="mt-1 block text-small text-ink/75">{role.note}</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   );

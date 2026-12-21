@@ -33,6 +33,9 @@ export const perspectives = {
       body: "Link the sensor to the shipment and record where it sits, even without signal.",
       action: "Link the sensor",
       href: "/solution?role=loading#demo",
+      photo: "/images/roles/loading.webp",
+      quote: "The sensor is beside the pallet. It measures the surrounding air.",
+      note: "Illustration. The sensor shown is not a specific product.",
     },
     {
       key: "distributor",
@@ -40,6 +43,9 @@ export const perspectives = {
       body: "Watch the air warm up after a simulated power loss, and see when the warning came.",
       action: "Follow the shipment",
       href: "/solution?role=distributor#demo",
+      photo: "/images/roles/distributor.webp",
+      quote: "The air was above 5°C for 22 minutes. The highest reading was 9.4°C.",
+      note: "Illustration. A fictional scene with models.",
     },
     {
       key: "buyer",
@@ -47,6 +53,9 @@ export const perspectives = {
       body: "See what the record shows about the held delivery, and what is still unknown.",
       action: "See the buyer's report",
       href: "/solution?role=buyer#demo",
+      photo: "/images/roles/buyer.webp",
+      quote: "We still need the receiving check. The temperature of the food is unknown.",
+      note: "Illustration. A fictional scene with models.",
     },
   ],
 } as const;
