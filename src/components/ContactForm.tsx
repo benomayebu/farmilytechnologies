@@ -197,7 +197,7 @@ export default function ContactForm() {
           What would you like to share?
         </label>
         <p id="message-help" className="mb-2 text-small text-ink/75">
-          Please leave out customer names, shipment IDs and confidential records.
+          Please leave out customer names, shipment IDs and private records.
         </p>
         <textarea
           id="message"
