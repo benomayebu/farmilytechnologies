@@ -69,6 +69,23 @@ export const cards = {
   unknown: "Product temperature unknown",
   askCheck: "Ask for the receiving temperature check.",
   airOnly: "The sensor measured air, not the food.",
+  evidence: {
+    title: "How complete is this evidence?",
+    journey: "Journey",
+    journeyValue: (m: number) => `${m} minutes from loading`,
+    frequency: "Readings",
+    frequencyValue: "One a minute",
+    source: "Measured by",
+    sourceValue: (id: string) => `Air sensor ${id}`,
+    coverage: "Coverage",
+    coverageValue: (covered: number, total: number) =>
+      covered === total ? `Readings for all ${total} minutes` : `Readings for ${covered} of ${total} minutes`,
+    gap: (m: number) => `No readings for ${m} minutes`,
+    receiving: "Receiving check",
+    receivingValue: "Not recorded",
+    outstandingTitle: "Still needed",
+    outstanding: "The product temperature at receiving, from the buyer's own check.",
+  },
 };
 
 export const loading = {

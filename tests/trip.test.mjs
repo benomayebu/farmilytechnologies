@@ -62,3 +62,16 @@ test("times and temperatures are formatted consistently", () => {
   assert.equal(formatTemp(9.4), "9.4°C");
   assert.equal(formatTemp(4.25), "4.3°C");
 });
+
+test("coverage reports every minute of S2-DEMO and finds gaps", async () => {
+  const { COVERAGE, coverage } = await import("../src/lib/demoShipment.ts");
+  assert.deepEqual(COVERAGE, { minutes: 120, covered: 120, missing: 0, gaps: [] });
+  // Five readings over a two-hour trip: 115 minutes have no evidence.
+  const sparse = Array.from({ length: 121 }, (_, i) => (i < 5 ? 250 : null));
+  const c = coverage(sparse);
+  assert.equal(c.covered, 5);
+  assert.equal(c.missing, 115);
+  assert.deepEqual(c.gaps, [{ from: 5, to: 120 }]);
+  const holes = coverage([1, null, null, 1, null, 1]);
+  assert.deepEqual(holes.gaps, [{ from: 1, to: 3 }, { from: 4, to: 5 }]);
+});

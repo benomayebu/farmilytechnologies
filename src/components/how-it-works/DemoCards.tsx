@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cards } from "@/lib/content/howItWorksDemo";
-import { CLEAN_OUTCOME, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
+import { CLEAN_OUTCOME, COVERAGE, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
 import type { Connection } from "@/lib/demoState";
 
 /**
@@ -143,5 +143,34 @@ export function BuyerCard({ normal = false }: { normal?: boolean }) {
       />
       <Callout tone="caution" title={cards.unknown} body={normal ? cards.airOnly : cards.askCheck} />
     </Card>
+  );
+}
+
+/**
+ * What the buyer's report rests on: the journey, how often the sensor read,
+ * what it measured, how much of the trip has readings and what is still
+ * missing. Coverage comes from the readings, so a gap would show here.
+ */
+export function EvidenceCard() {
+  const e = cards.evidence;
+  const c = COVERAGE;
+  return (
+    <section aria-labelledby="evidence-heading" className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-line sm:p-8">
+      <h4 id="evidence-heading" className="font-display text-title text-ink">
+        {e.title}
+      </h4>
+      <Rows
+        rows={[
+          { label: e.journey, value: e.journeyValue(c.minutes) },
+          { label: e.frequency, value: e.frequencyValue },
+          { label: e.source, value: e.sourceValue(SHIPMENT.sensor) },
+          { label: cards.rows.placement, value: cards.placement },
+          { label: e.coverage, value: e.coverageValue(c.covered, c.minutes) },
+          ...c.gaps.map((g) => ({ label: `${g.from}–${g.to} min`, value: e.gap(g.to - g.from) })),
+          { label: e.receiving, value: e.receivingValue, muted: true },
+        ]}
+      />
+      <Callout tone="neutral" title={e.outstandingTitle} body={e.outstanding} />
+    </section>
   );
 }
