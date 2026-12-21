@@ -32,6 +32,7 @@ const BAND_CLASSES = {
 
 export default function SectionBackdrop({
   image,
+  mobileImage,
   position = "right center",
   mobilePosition,
   overlay = "",
@@ -39,6 +40,8 @@ export default function SectionBackdrop({
   band,
 }: {
   image: string;
+  /** A separate crop for screens under 768px. Only one of the two loads. */
+  mobileImage?: string;
   /** CSS background-position on wide screens. */
   position?: string;
   /** CSS background-position on narrow screens. Defaults to `position`. */
@@ -57,7 +60,8 @@ export default function SectionBackdrop({
   };
 }) {
   const style = {
-    backgroundImage: `url(${image})`,
+    "--backdrop-img": `url(${image})`,
+    "--backdrop-img-sm": `url(${mobileImage ?? image})`,
     "--backdrop-pos": position,
     "--backdrop-pos-sm": mobilePosition ?? position,
     ...(band ? { "--band": band.height, "--fade": band.fade } : {}),
@@ -68,7 +72,7 @@ export default function SectionBackdrop({
     <>
       <div
         aria-hidden="true"
-        className={`section-backdrop pointer-events-none absolute inset-0 -z-20 bg-cover bg-no-repeat [background-position:var(--backdrop-pos-sm)] md:[background-position:var(--backdrop-pos)] ${bandClasses.image} ${imageClassName}`}
+        className={`section-backdrop pointer-events-none absolute inset-0 -z-20 bg-cover bg-no-repeat [background-image:var(--backdrop-img-sm)] md:[background-image:var(--backdrop-img)] [background-position:var(--backdrop-pos-sm)] md:[background-position:var(--backdrop-pos)] ${bandClasses.image} ${imageClassName}`}
         style={style}
       />
       <div

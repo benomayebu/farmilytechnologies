@@ -17,14 +17,26 @@ export default function SolutionPage() {
   return (
     <>
       {/* A short intro, then straight into the demo. */}
-      <PageHero eyebrow={intro.eyebrow} title={intro.headline}>
+      <PageHero
+        eyebrow={intro.eyebrow}
+        title={intro.headline}
+        tone="dark"
+        backdrop={{
+          image: "/images/backgrounds/solution-loading-dock.webp",
+          mobileImage: "/images/backgrounds/solution-loading-dock-mobile.webp",
+          mobilePosition: "center",
+          bandHeight: "11rem",
+        }}
+      >
         <p>{intro.sub}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button href={intro.start.href}>{intro.start.label}</Button>
+          <Button href={intro.start.href} variant="onDark">
+            {intro.start.label}
+          </Button>
           {/* A plain anchor; the demo handles same-page links itself. */}
           <a
             href={intro.review.href}
-            className="inline-flex min-h-11 items-center text-body font-medium text-teal-deep underline decoration-teal-deep/40 underline-offset-4 transition-colors duration-150 hover:decoration-teal-deep"
+            className="inline-flex min-h-11 items-center text-body font-medium text-mint underline decoration-mint/50 underline-offset-4 transition-colors duration-150 hover:decoration-mint"
           >
             {intro.review.label}
           </a>

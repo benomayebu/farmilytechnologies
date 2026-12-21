@@ -24,9 +24,19 @@ export default function ResearchPage() {
   ];
   return (
     <>
-      <PageHero eyebrow={intro.eyebrow} title={intro.headline}>
+      <PageHero
+        eyebrow={intro.eyebrow}
+        title={intro.headline}
+        tone="dark"
+        backdrop={{
+          image: "/images/backgrounds/research-workbench.webp",
+          mobileImage: "/images/backgrounds/research-workbench-mobile.webp",
+          mobilePosition: "center",
+          bandHeight: "11rem",
+        }}
+      >
         <p>{intro.body}</p>
-        <Button href={intro.cta.href} variant="ghost" className="mt-7">
+        <Button href={intro.cta.href} variant="ghostOnDark" className="mt-7">
           {intro.cta.label}
         </Button>
       </PageHero>
