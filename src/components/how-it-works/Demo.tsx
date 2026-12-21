@@ -1,48 +1,66 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import Eyebrow from "@/components/ui/Eyebrow";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
-import ReportOutcomes from "@/components/ReportOutcomes";
-import ShipmentChart, { EVENTS } from "@/components/how-it-works/ShipmentChart";
+import ShipmentChart from "@/components/how-it-works/ShipmentChart";
+import { BuyerCard, Card, LIMIT, LoadingRecordCard, Rows, TimelineCard } from "@/components/how-it-works/DemoCards";
 import {
+  buyer,
+  cards,
   intro,
   loading,
   nav,
-  receiving,
-  steps,
+  offline,
+  roles,
   transport,
   warning,
 } from "@/lib/content/howItWorksDemo";
-import { OUTCOME, SHIPMENT, TRIP_MINUTES, clock, formatTemp, readings } from "@/lib/demoShipment";
+import { OUTCOME, SHIPMENT, TRIP_MINUTES, formatTemp, readings } from "@/lib/demoShipment";
+import {
+  START,
+  demoReducer,
+  initialState,
+  nextTab,
+  parseRole,
+  roleOf,
+  tripDone,
+  withRole,
+  type DemoAction,
+  type Role,
+  type Step,
+} from "@/lib/demoState";
 
 /**
- * The guided demo: one simulated shipment, S2-DEMO, in four steps. Each step
- * waits for the visitor; nothing plays on its own and nothing is sent.
+ * The walkthrough: one simulated shipment, S2-DEMO, seen by the loading
+ * team, the distributor and the buyer. The four chronological steps stay
+ * (link, trip, warning, review); the role tabs are other ways into the same
+ * shipment. State lives in demoState.ts and only in memory. Nothing is sent.
  *
- * /solution#demo starts at loading. /solution#buyer-report opens the
- * complete example at the buyer's review, and says so. Replay clears every
- * local state: the link, the playback, "seen", the question and any open
- * disclosure.
+ * /solution#demo starts at loading. /solution?role=distributor#demo and
+ * ?role=buyer open those views; buyer opens the completed incident and says
+ * so. #buyer-report still works and means ?role=buyer.
  */
 
-const PLAY_MS = 1500;
-const LIMIT = formatTemp(SHIPMENT.limit).replace(".0", "");
+const PLAY_MS = 2400;
+const SEND_MS = 900;
 const W = OUTCOME.warning;
 const LEAD = W && OUTCOME.firstAbove !== null ? OUTCOME.firstAbove - W.at : 0;
-const TEMPS = readings(true);
-const START = SHIPMENT.powerLostAt - 1;
+const ANCHORS = ["#demo", "#buyer-report"];
 
 const primaryBtn =
-  "group inline-flex min-h-11 items-center gap-2.5 rounded-xl bg-teal-deep px-6 py-3 text-body font-semibold text-paper transition-[background-color,transform] duration-150 ease-out hover:bg-ink active:scale-[0.98]";
+  "group inline-flex min-h-11 items-center gap-2.5 rounded-xl bg-teal-deep px-6 py-3 text-body font-semibold text-white transition-[background-color,transform] duration-[140ms] ease-out hover:bg-ink active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
 const quietBtn =
-  "inline-flex min-h-11 items-center rounded-xl border border-ink/20 px-5 py-3 text-body font-medium text-ink transition-colors duration-150 hover:border-ink/50";
-const disclosure =
-  "group mt-6 rounded-xl border border-line bg-white [&_summary::-webkit-details-marker]:hidden";
+  "inline-flex min-h-11 items-center rounded-xl border border-ink/20 bg-white px-5 py-3 text-body font-medium text-ink transition-colors duration-[140ms] hover:border-ink/50";
+const textBtn =
+  "inline-flex min-h-11 items-center px-1 text-body font-medium text-teal-deep underline decoration-teal-deep/40 underline-offset-4 hover:decoration-teal-deep";
+const disclosure = "group mt-6 max-w-md rounded-xl border border-line bg-white [&_summary::-webkit-details-marker]:hidden";
 const summaryCls =
   "flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-body font-medium text-teal-deep";
+
+const reduceMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function Chevron() {
   return (
@@ -52,512 +70,469 @@ function Chevron() {
   );
 }
 
-function Tick() {
+function Disclosure({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="13" cy="13" r="13" fill="var(--teal-deep)" />
-      <path d="M7.5 13.5l3.8 3.8L18.5 9" stroke="var(--paper)" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <details className={disclosure}>
+      <summary className={summaryCls}>
+        {title}
+        <Chevron />
+      </summary>
+      <div className="px-5 pb-5 text-body text-ink/80">{children}</div>
+    </details>
   );
 }
 
-function Row({ label, value, muted = false }: { label: string; value: string; muted?: boolean }) {
-  return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line py-3">
-      <dt className="text-ink/75">{label}</dt>
-      <dd className={`font-semibold tabular-nums ${muted ? "text-ink/75" : "text-ink"}`}>{value}</dd>
-    </div>
-  );
-}
-
-/** The loader's note: lot, sensor, where it was placed, and the missing probe. */
-function DispatchNote({ linked }: { linked: boolean }) {
-  return (
-    <dl className="text-body">
-      <Row label={loading.fields.lot} value={SHIPMENT.id} />
-      <Row label={loading.fields.sensor} value={linked ? SHIPMENT.sensor : loading.notLinked} muted={!linked} />
-      {linked && (
-        <div className="animate-fade-in my-3 flex items-center gap-3 rounded-xl bg-teal-deep/[0.08] px-4 py-3">
-          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-teal-deep" />
-          <dt className="sr-only">{loading.fields.placement}</dt>
-          <dd className="font-medium text-teal-deep">{loading.placementValue}</dd>
-        </div>
-      )}
-      <Row label={loading.fields.probe} value={loading.probeValue} />
-    </dl>
-  );
-}
-
-/** A pallet with the sensor in the air beside it, not in the food. */
-function Placement({ linked }: { linked: boolean }) {
-  return (
-    <figure className="mt-6">
-      <svg viewBox="0 0 240 120" className="h-auto w-full max-w-xs" aria-hidden="true">
-        <rect x={20} y={104} width={130} height={8} rx={1} fill="var(--ink)" fillOpacity={0.35} />
-        {[0, 1, 2].map((r) =>
-          [0, 1, 2].map((c) => (
-            <rect key={`${r}${c}`} x={22 + c * 43} y={20 + r * 28} width={40} height={25} rx={2} fill="var(--paper-deep)" stroke="var(--ink)" strokeOpacity={0.3} />
-          )),
-        )}
-        <line x1={178} y1={8} x2={178} y2={44} stroke="var(--ink)" strokeOpacity={0.3} strokeDasharray="3 3" />
-        <rect
-          x={166}
-          y={44}
-          width={24}
-          height={30}
-          rx={5}
-          fill={linked ? "var(--teal-deep)" : "white"}
-          stroke="var(--teal-deep)"
-          strokeWidth={2}
-          className="transition-[fill] duration-150"
-        />
-        <circle cx={178} cy={66} r={2.5} fill={linked ? "white" : "var(--teal-deep)"} />
-      </svg>
-      <figcaption className="mt-2 text-small text-ink/75">{loading.illustration}</figcaption>
-    </figure>
-  );
+/** Peak and minutes above the limit for the part of the trip drawn so far. */
+function soFar(normal: boolean, shown: number) {
+  const temps = readings(!normal).slice(0, shown + 1);
+  // Each reading stands for the minute after it, as in demoShipment.ts, so
+  // the last reading of a finished trip doesn't add a minute.
+  const counted = shown >= TRIP_MINUTES ? temps.slice(0, -1) : temps;
+  return { peak: Math.max(...temps), minutes: counted.filter((t) => t > SHIPMENT.limit).length };
 }
 
 export default function HowItWorksDemo() {
-  const [step, setStep] = useState(1);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const [linked, setLinked] = useState(false);
-  const [fault, setFault] = useState(false);
-  const [shown, setShown] = useState(START);
-  const [pos, setPos] = useState(START);
-  const [playing, setPlaying] = useState(false);
-  const [acked, setAcked] = useState(false);
-  const [asked, setAsked] = useState(false);
-  const [review, setReview] = useState(false);
-  const [run, setRun] = useState(0);
+  const [s, dispatch] = useReducer(demoReducer, initialState);
   const [announcement, setAnnouncement] = useState("");
+  const role = roleOf(s.step);
+  const normal = s.scenario === "normal";
 
   const titleRef = useRef<HTMLHeadingElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const moved = useRef(false);
-  const raf = useRef<number | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const focusHeading = useRef(false);
+  const syncUrl = useRef(false);
 
-  const stopPlaying = useCallback(() => {
-    if (raf.current !== null) cancelAnimationFrame(raf.current);
-    raf.current = null;
-    setPlaying(false);
+  /** Do something and, if it matters, say it once to screen readers. */
+  const act = useCallback((action: DemoAction, message?: string, moveFocus = false) => {
+    focusHeading.current = moveFocus;
+    dispatch(action);
+    if (message) setAnnouncement(message);
   }, []);
 
-  const showFullTrip = useCallback(() => {
-    stopPlaying();
-    setFault(true);
-    setShown(TRIP_MINUTES);
-    setPos(TRIP_MINUTES);
-    setAnnouncement(
-      `Trip finished. The air was above the ${LIMIT} example limit for ${OUTCOME.minutesAbove} minutes. Peak ${formatTemp(OUTCOME.peak)}.`,
-    );
-  }, [stopPlaying]);
-
-  // Arriving from "Try the demo" or "See the buyer report": land on the
-  // demo's title, and open the complete example for the buyer report.
+  // Playback: draw the trip over PLAY_MS from wherever it is, so pause and
+  // resume carry on. Reduced motion jumps straight to the end.
   useEffect(() => {
-    function onHash() {
-      const hash = window.location.hash;
-      if (hash !== "#demo" && hash !== "#buyer-report") return;
-      if (hash === "#buyer-report") {
-        stopPlaying();
-        setLinked(true);
-        setFault(true);
-        setShown(TRIP_MINUTES);
-        setPos(TRIP_MINUTES);
-        setReview(true);
-        setDirection(1);
-        setStep(4);
+    if (s.playback !== "playing") return;
+    if (reduceMotion()) {
+      dispatch({ type: "fullTrip" });
+      return;
+    }
+    const token = s.token;
+    const total = TRIP_MINUTES - START;
+    const t0 = performance.now() - ((s.shown - START) / total) * PLAY_MS;
+    let raf = 0;
+    const tick = (now: number) => {
+      const m = START + Math.min(1, (now - t0) / PLAY_MS) * total;
+      dispatch({ type: "tick", token, minute: m });
+      if (m < TRIP_MINUTES) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // Restart only when playback starts or resumes, not on every frame.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.playback, s.token]);
+
+  // The simulated send: confirmed only after a pretend reply.
+  useEffect(() => {
+    if (s.connection !== "sending") return;
+    const token = s.token;
+    const timer = window.setTimeout(() => {
+      dispatch({ type: "sent", token });
+      setAnnouncement(`${cards.sent.title}. ${cards.sent.body}`);
+    }, SEND_MS);
+    return () => window.clearTimeout(timer);
+  }, [s.connection, s.token]);
+
+  // Keep the address bar in step with the role, without adding history.
+  useEffect(() => {
+    if (!syncUrl.current) return;
+    const next = withRole(window.location.href, role);
+    if (next !== window.location.href) history.replaceState(history.state, "", next);
+  }, [role]);
+
+  // After Next, Back or Replay, focus the new heading. If a pressed button
+  // disappeared and left focus nowhere, do the same so keyboard users keep
+  // their place. The page doesn't scroll.
+  useEffect(() => {
+    if (focusHeading.current || document.activeElement === document.body) {
+      headingRef.current?.focus({ preventScroll: true });
+    }
+    focusHeading.current = false;
+  }, [s]);
+
+  // Arriving from a link: read ?role= and the hash, land on the title.
+  useEffect(() => {
+    function apply() {
+      const url = new URL(window.location.href);
+      const param = url.searchParams.get("role");
+      const wanted = url.hash === "#buyer-report" ? "buyer" : param !== null ? parseRole(param) : null;
+      if (wanted) {
+        syncUrl.current = param !== null;
+        dispatch({ type: "direct", role: wanted });
       }
+      if (!wanted && !ANCHORS.includes(url.hash)) return;
       titleRef.current?.focus({ preventScroll: true });
-      // If the browser didn't scroll there (the hash was already set),
-      // bring the anchor into view below the sticky header.
       const top = titleRef.current?.getBoundingClientRect().top ?? 0;
       if (top < 64 || top > window.innerHeight * 0.6) {
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+        document.getElementById("demo")?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
       }
     }
-    // Next's Link changes the hash without a hashchange event, so also
-    // catch same-page clicks to these two anchors (the header's demo link).
+    // Same-page links to the demo: Next's Link fires no hashchange, and a
+    // new ?role= would reload the page. Handle them here instead.
     function onClick(e: MouseEvent) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a) return;
       const url = new URL(a.href, window.location.href);
-      if (url.pathname === window.location.pathname && (url.hash === "#demo" || url.hash === "#buyer-report")) {
-        window.setTimeout(onHash, 50);
-      }
+      if (url.pathname !== window.location.pathname || !ANCHORS.includes(url.hash)) return;
+      e.preventDefault();
+      history.pushState(null, "", url.toString());
+      apply();
     }
-    onHash();
-    window.addEventListener("hashchange", onHash);
+    // Back and forward land on a coherent role.
+    function onPop() {
+      const param = new URL(window.location.href).searchParams.get("role");
+      dispatch({ type: "role", role: parseRole(param) });
+    }
+    apply();
+    window.addEventListener("hashchange", apply);
+    window.addEventListener("popstate", onPop);
     document.addEventListener("click", onClick);
     return () => {
-      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("hashchange", apply);
+      window.removeEventListener("popstate", onPop);
       document.removeEventListener("click", onClick);
     };
-  }, [stopPlaying]);
-
-  // After an explicit step change, focus the new step's heading.
-  useEffect(() => {
-    if (moved.current) headingRef.current?.focus({ preventScroll: true });
-  }, [step, run]);
-
-  useEffect(() => () => {
-    if (raf.current !== null) cancelAnimationFrame(raf.current);
   }, []);
 
-  // Link, power loss, "seen" and the question each replace the button that
-  // was pressed. If that leaves focus nowhere, put it on the step heading
-  // so keyboard users keep their place. The page doesn't scroll.
-  const firstRun = useRef(true);
-  useEffect(() => {
-    if (firstRun.current) {
-      firstRun.current = false;
-      return;
-    }
-    if (document.activeElement === document.body) {
-      headingRef.current?.focus({ preventScroll: true });
-    }
-  }, [linked, fault, playing, acked, asked]);
+  function goTo(step: Step) {
+    syncUrl.current = true;
+    act({ type: "goto", step }, undefined, true);
+  }
 
-  function goTo(n: number) {
-    if (playing) showFullTrip();
-    moved.current = true;
-    setDirection(n >= step ? 1 : -1);
-    setStep(n);
-    if (n === 3 && W) setPos(W.at);
-    if (n === 2 && fault) setPos(TRIP_MINUTES);
-    setAnnouncement(nav.stepOf(n, steps.length, steps[n - 1].label));
+  function chooseRole(r: Role, index: number) {
+    syncUrl.current = true;
+    focusHeading.current = false;
+    dispatch({ type: "role", role: r });
+    setAnnouncement(`${roles[index].label} view`);
+    tabRefs.current[index]?.focus();
   }
 
   function replay() {
-    stopPlaying();
-    setLinked(false);
-    setFault(false);
-    setShown(START);
-    setPos(START);
-    setAcked(false);
-    setAsked(false);
-    setReview(false);
-    setRun((r) => r + 1);
-    if (window.location.hash === "#buyer-report") {
-      history.replaceState(null, "", "#demo");
-    }
-    goTo(1);
+    act({ type: "reset" }, `${nav.replay}. ${roles[0].label} view.`, true);
+    syncUrl.current = false;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("role");
+    if (url.hash === "#buyer-report") url.hash = "#demo";
+    history.replaceState(history.state, "", url.toString());
   }
 
-  function powerLoss() {
-    setFault(true);
-    setAnnouncement(`${transport.cta}. ${EVENTS[0].text} at ${clock(EVENTS[0].at)}.`);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      showFullTrip();
-      return;
-    }
-    setPlaying(true);
-    let start: number | null = null;
-    const tick = (now: number) => {
-      start ??= now;
-      const t = Math.min(1, (now - start) / PLAY_MS);
-      const m = Math.round(START + (TRIP_MINUTES - START) * t);
-      setShown(m);
-      setPos(m);
-      if (t < 1) raf.current = requestAnimationFrame(tick);
-      else showFullTrip();
-    };
-    raf.current = requestAnimationFrame(tick);
-  }
+  const roleIndex = roles.findIndex((r) => r.key === role);
+  const offlineBranch = s.connection !== "online";
+  const done = tripDone(s);
+  const stats = soFar(normal, s.shown);
+  const whole = soFar(normal, TRIP_MINUTES);
+  const tripMessage = normal
+    ? `Normal trip shown. The air stayed under the ${LIMIT} example limit.`
+    : `Trip finished. The air was above the ${LIMIT} example limit for ${whole.minutes} minutes. Peak ${formatTemp(whole.peak)}.`;
 
-  // Dragging during playback stops it and shows the whole trip.
-  function inspect(m: number) {
-    if (playing) showFullTrip();
-    setPos(m);
-  }
+  const stage =
+    s.step === 1 ? (offlineBranch ? offline.stage : loading.stage)
+    : s.step === 2 ? transport.stage
+    : s.step === 3 ? warning.stage
+    : buyer.stage;
 
-  const tripDone = fault && !playing && shown >= TRIP_MINUTES;
-  const canNext = [linked, tripDone, true];
-  const current = steps[step - 1];
+  const heading = (text: string) => (
+    <h3 ref={headingRef} tabIndex={-1} className="mt-3 font-display text-h2 text-ink outline-none">
+      {text}
+    </h3>
+  );
+  const body = (text: string) => <p className="mt-4 max-w-md text-body-lg text-ink/75">{text}</p>;
 
   return (
-    <section id="demo" aria-labelledby="demo-heading" className="relative scroll-mt-24 border-t border-line bg-paper">
+    <section id="demo" aria-labelledby="demo-heading" className="relative scroll-mt-24 border-t border-line bg-paper-deep">
       <span id="buyer-report" aria-hidden="true" className="absolute top-0 scroll-mt-24" />
-      <Container className="section-spacious">
-        <div className="max-w-2xl">
-          <Eyebrow>{intro.eyebrow}</Eyebrow>
-          <h2 id="demo-heading" ref={titleRef} tabIndex={-1} className="mt-4 font-display text-h2 text-ink outline-none">
-            {intro.headline}
-          </h2>
-          <p className="mt-4 text-body-lg text-ink/75">{intro.body}</p>
+      <Container className="section-standard">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-eyebrow font-semibold uppercase text-teal-deep">{intro.eyebrow}</p>
+          <SimulatedBadge />
+        </div>
+        <h2 id="demo-heading" ref={titleRef} tabIndex={-1} className="mt-4 font-display text-h2 text-ink outline-none">
+          {intro.headline}
+        </h2>
+        <p className="mt-4 max-w-2xl text-body-lg text-ink/75">{intro.body}</p>
+
+        <noscript>
+          <p className="mt-6 max-w-2xl rounded-xl bg-review-bg px-5 py-4 text-body text-ink">{intro.noscript}</p>
+        </noscript>
+
+        {/* The three views. Native buttons; arrow keys move between them. */}
+        <div role="tablist" aria-label={intro.tablistLabel} className="mt-8 flex flex-wrap gap-2">
+          {roles.map((r, i) => {
+            const selected = i === roleIndex;
+            return (
+              <button
+                key={r.key}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`demo-tab-${r.key}`}
+                aria-selected={selected}
+                aria-controls="demo-panel"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => chooseRole(r.key, i)}
+                onKeyDown={(e) => {
+                  const n = nextTab(e.key, i, roles.length);
+                  if (n === null) return;
+                  e.preventDefault();
+                  chooseRole(roles[n].key, n);
+                }}
+                className={`min-h-11 rounded-full px-5 py-2.5 text-body font-medium transition-colors duration-[140ms] ${
+                  selected ? "bg-teal-deep text-white" : "bg-white text-ink ring-1 ring-line hover:ring-ink/40"
+                }`}
+              >
+                {r.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Where you are */}
-        <div className="mt-10 sm:mt-12">
-          <div className="grid max-w-xs grid-cols-4 gap-2" aria-hidden="true">
-            {steps.map((s, i) => (
-              <span
-                key={s.key}
-                className={`h-1 rounded-full transition-colors duration-200 ${i < step ? "bg-teal-deep" : "bg-line"}`}
-              />
-            ))}
-          </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-eyebrow font-semibold uppercase text-teal-deep">
-              {nav.stepOf(step, steps.length, current.label)}
-            </p>
-            <SimulatedBadge />
-          </div>
-          {review && (
-            <p className="mt-4 rounded-xl bg-review-bg px-4 py-3 text-small font-medium text-wheat-deep">
-              {intro.reviewNote}
-            </p>
-          )}
-        </div>
+        {s.completedExample && (
+          <p className="mt-5 rounded-xl bg-review-bg px-4 py-3 text-body font-medium text-wheat-deep">
+            {intro.completedNote}
+          </p>
+        )}
 
         <p className="sr-only" aria-live="polite">
           {announcement}
         </p>
+        {/* Said once, when a whole trip is on screen. */}
+        <p className="sr-only" aria-live="polite">
+          {s.step === 2 && done ? tripMessage : ""}
+        </p>
 
-        {/* Step content */}
-        <div
-          key={`${step}-${run}`}
-          className="animate-step-in mt-8 grid grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-14"
-          style={{ "--step-enter-x": direction > 0 ? "8px" : "-8px" } as CSSProperties}
-        >
-          {step === 1 && (
-            <>
-              <div>
-                <h3 ref={headingRef} tabIndex={-1} className="font-display text-h3 text-ink outline-none">
-                  {loading.headline}
-                </h3>
-                <p className="mt-4 text-body-lg text-ink/75">{loading.body}</p>
-                <Placement linked={linked} />
-              </div>
+        <div id="demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${role}`} className="mt-8">
+          <div
+            key={`${s.step}-${offlineBranch}-${s.token}`}
+            className="animate-step-in grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14"
+            style={{ "--step-enter-x": "6px" } as CSSProperties}
+          >
+            <div className="md:min-h-[22rem]">
+              <p className="text-eyebrow font-semibold uppercase text-teal-deep">{stage}</p>
 
-              <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
-                <p className="font-display text-title text-ink">{loading.noteTitle}</p>
-                <div className="mt-3">
-                  <DispatchNote linked={linked} />
-                </div>
-                {!linked ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLinked(true);
-                      setAnnouncement(loading.linked(SHIPMENT.sensor, SHIPMENT.id));
-                    }}
-                    className={`${primaryBtn} mt-6 w-full justify-center`}
-                  >
-                    {loading.cta}
-                  </button>
-                ) : (
-                  <p className="animate-fade-in mt-6 flex items-center gap-3 text-body font-medium text-ink">
-                    <Tick />
-                    {loading.linked(SHIPMENT.sensor, SHIPMENT.id)}
-                  </p>
-                )}
-              </div>
-            </>
-          )}
-
-          {step === 2 && (
-            <>
-              <div>
-                <h3 ref={headingRef} tabIndex={-1} className="font-display text-h3 text-ink outline-none">
-                  {transport.headline}
-                </h3>
-                <p className="mt-4 text-body-lg text-ink/75">{transport.body}</p>
-                {!fault ? (
-                  <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <button type="button" onClick={powerLoss} className={primaryBtn}>
-                      {transport.cta}
-                    </button>
-                    <button type="button" onClick={showFullTrip} className={quietBtn}>
-                      {transport.skip}
-                    </button>
+              {s.step === 1 && !offlineBranch && (
+                <>
+                  {heading(loading.headline)}
+                  {body(loading.body)}
+                  {s.linked && <p className="animate-fade-in mt-3 max-w-md text-body font-medium text-ink">{loading.measures}</p>}
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    {!s.linked ? (
+                      <button
+                        type="button"
+                        className={primaryBtn}
+                        onClick={() => act({ type: "link" }, `${SHIPMENT.sensor} linked to ${SHIPMENT.id}. ${loading.measures}`)}
+                      >
+                        {loading.link}
+                      </button>
+                    ) : (
+                      <>
+                        <button type="button" className={primaryBtn} onClick={() => goTo(2)}>
+                          {loading.next}
+                          <span aria-hidden="true">→</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={quietBtn}
+                          onClick={() => act({ type: "goOffline" }, `${offline.label}: offline. ${cards.saved.title}. ${cards.saved.body}`, true)}
+                        >
+                          {loading.offline}
+                        </button>
+                      </>
+                    )}
                   </div>
-                ) : playing ? (
-                  <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <p className="text-body text-ink/75">{transport.playing}</p>
-                    <button type="button" onClick={showFullTrip} className={quietBtn}>
-                      {transport.skip}
-                    </button>
-                  </div>
-                ) : (
-                  <p className="mt-7 text-body text-ink/75">{transport.inspect}</p>
-                )}
-              </div>
-              {tripDone && (
-                <dl className="animate-fade-in grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-line bg-white p-5">
-                    <dt className="text-small text-ink/75">{transport.peak}</dt>
-                    <dd className="mt-1 font-display text-h3 tabular-nums text-alert">{formatTemp(OUTCOME.peak)}</dd>
-                  </div>
-                  <div className="rounded-2xl bg-alert-bg p-5">
-                    <dt className="text-small text-ink/75">{transport.above}</dt>
-                    <dd className="mt-1 font-display text-h3 tabular-nums text-alert">
-                      {transport.aboveValue(OUTCOME.minutesAbove)}
-                    </dd>
-                  </div>
-                </dl>
+                  <Disclosure title={loading.probeToggle}>{loading.probeAnswer}</Disclosure>
+                </>
               )}
-            </>
-          )}
 
-          {step === 3 && W && (
-            <>
-              <div>
-                <h3 ref={headingRef} tabIndex={-1} className="font-display text-h3 text-ink outline-none">
-                  {warning.headline}
-                </h3>
-                <p className="mt-4 text-body-lg text-ink/75">{warning.body(LEAD, LIMIT)}</p>
-                <details className={disclosure}>
-                  <summary className={summaryCls}>
-                    {warning.estimateToggle}
-                    <Chevron />
-                  </summary>
-                  <ul className="flex flex-col gap-2 px-5 pb-5 text-body text-ink/80">
-                    {warning
-                      .estimate(`${W.slope.toFixed(2)}°C`, `${W.temp.toFixed(2)}°C`, W.minutesToLimit.toFixed(1), LEAD)
-                      .map((line) => (
-                        <li key={line} className="flex gap-3">
-                          <span aria-hidden="true" className="text-teal-deep">•</span>
-                          {line}
-                        </li>
-                      ))}
-                  </ul>
-                </details>
-              </div>
-
-              <div className="rounded-2xl border-l-4 border-wheat bg-white p-6 shadow-sm sm:p-7">
-                <p className="flex items-center gap-2.5 font-display text-title text-ink">
-                  <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-wheat-deep" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
-                    <path d="M10 3 17.5 16.5h-15z" strokeLinejoin="round" />
-                    <path d="M10 8.5v3.5" strokeLinecap="round" />
-                    <circle cx="10" cy="14.2" r="0.6" fill="currentColor" />
-                  </svg>
-                  {warning.alertTitle}
-                </p>
-                <p className="mt-2 text-body text-ink/80">{warning.alertBody}</p>
-                <dl className="mt-4 text-body">
-                  <Row label={warning.timeline.warning(W.at)} value={`${W.temp.toFixed(2)}°C`} />
-                  {OUTCOME.firstAbove !== null && (
-                    <Row label={warning.timeline.above(OUTCOME.firstAbove)} value={formatTemp(TEMPS[OUTCOME.firstAbove])} />
-                  )}
-                  {OUTCOME.backInRange !== null && (
-                    <Row label={warning.timeline.back(OUTCOME.backInRange)} value={formatTemp(TEMPS[OUTCOME.backInRange])} />
-                  )}
-                </dl>
-                {!acked ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAcked(true);
-                      setAnnouncement(warning.acked);
-                    }}
-                    className={`${quietBtn} mt-5 w-full justify-center`}
-                  >
-                    {warning.ack}
-                  </button>
-                ) : (
-                  <p className="animate-fade-in mt-5 flex items-center gap-3 text-body font-medium text-ink">
-                    <Tick />
-                    {warning.acked}
+              {s.step === 1 && offlineBranch && (
+                <>
+                  {heading(offline.headline)}
+                  {body(offline.body)}
+                  <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-small font-medium text-ink ring-1 ring-line">
+                    <span aria-hidden="true" className={`h-2 w-2 rounded-full ${s.connection === "sent" ? "bg-teal-deep" : "bg-wheat-deep"}`} />
+                    {offline.label}: {cards.connection[s.connection]}
                   </p>
-                )}
-              </div>
-            </>
-          )}
-
-          {step === 4 && (
-            <>
-              <div>
-                <h3 ref={headingRef} tabIndex={-1} className="font-display text-h3 text-ink outline-none">
-                  {receiving.headline}
-                </h3>
-                <p className="mt-4 text-body-lg text-ink/75">{receiving.body}</p>
-                <details className={disclosure}>
-                  <summary className={summaryCls}>
-                    {receiving.noteToggle}
-                    <Chevron />
-                  </summary>
-                  <div className="px-5 pb-4">
-                    <DispatchNote linked />
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    {s.connection === "sent" ? (
+                      <button type="button" className={primaryBtn} onClick={() => goTo(2)}>
+                        {offline.next}
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          className={primaryBtn}
+                          disabled={s.connection === "sending"}
+                          onClick={() => act({ type: "restore" }, `${cards.sending.title}.`)}
+                        >
+                          {s.connection === "sending" ? offline.sending : offline.restore}
+                        </button>
+                        <button type="button" className={textBtn} onClick={() => goTo(2)}>
+                          {offline.skip}
+                        </button>
+                      </>
+                    )}
                   </div>
-                </details>
-              </div>
+                  <p className="mt-5 max-w-md text-small text-ink/75">{offline.note}</p>
+                </>
+              )}
 
-              <div className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-7">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <p className="font-display text-title text-ink">{receiving.reviewTitle}</p>
-                  <SimulatedBadge />
-                </div>
-                <dl className="mt-3 text-body">
-                  <Row label={receiving.fields.lot} value={`${SHIPMENT.id} · ${SHIPMENT.cargo}`} />
-                  <Row label={receiving.fields.measured} value={receiving.measuredValue} />
-                  <Row label={receiving.fields.source} value={receiving.sourceValue(SHIPMENT.sensor)} />
-                  <Row label={receiving.fields.peak} value={formatTemp(OUTCOME.peak)} />
-                </dl>
-                <ReportOutcomes className="mt-4" />
-                {!asked ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAsked(true);
-                      setAnnouncement(`${receiving.question(SHIPMENT.id)} ${receiving.previewOnly}`);
-                    }}
-                    className={`${quietBtn} mt-5 w-full justify-center`}
-                  >
-                    {receiving.askCta}
-                  </button>
-                ) : (
-                  <div className="animate-fade-in mt-5 rounded-xl bg-teal-deep/[0.08] px-4 py-4">
-                    <p className="text-small font-semibold text-teal-deep">{receiving.questionTitle}</p>
-                    <p className="mt-1 text-body text-ink">&ldquo;{receiving.question(SHIPMENT.id)}&rdquo;</p>
-                    <p className="mt-2 text-small text-ink/75">{receiving.previewOnly}</p>
+              {s.step === 2 && (
+                <>
+                  {heading(normal ? transport.normalHeadline : transport.headline)}
+                  {body(normal ? transport.normalBody : transport.body)}
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    {s.playback === "idle" && (
+                      <>
+                        <button type="button" className={primaryBtn} onClick={() => act({ type: "startIncident" }, `${transport.incident}.`)}>
+                          {transport.incident}
+                        </button>
+                        <button type="button" className={quietBtn} onClick={() => act({ type: "normalTrip" })}>
+                          {transport.normal}
+                        </button>
+                        <button type="button" className={textBtn} onClick={() => act({ type: "fullTrip" })}>
+                          {transport.full}
+                        </button>
+                      </>
+                    )}
+                    {(s.playback === "playing" || s.playback === "paused") && (
+                      <>
+                        <button
+                          type="button"
+                          className={quietBtn}
+                          onClick={() => act({ type: s.playback === "playing" ? "pause" : "resume" })}
+                        >
+                          {s.playback === "playing" ? transport.pause : transport.resume}
+                        </button>
+                        <button type="button" className={textBtn} onClick={() => act({ type: "fullTrip" })}>
+                          {transport.full}
+                        </button>
+                      </>
+                    )}
+                    {done && (
+                      <>
+                        <button type="button" className={primaryBtn} onClick={() => goTo(3)}>
+                          {normal ? transport.nextNormal : transport.next}
+                          <span aria-hidden="true">→</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={quietBtn}
+                          onClick={() => act(normal ? { type: "startIncident" } : { type: "normalTrip" })}
+                        >
+                          {normal ? transport.incident : transport.normal}
+                        </button>
+                      </>
+                    )}
                   </div>
-                )}
-              </div>
-            </>
-          )}
-        </div>
+                </>
+              )}
 
-        {(step === 2 || step === 3) && (
-          <div className="mt-10">
-            <ShipmentChart fault={fault} shown={shown} pos={pos} onPosChange={inspect} />
+              {s.step === 3 && (
+                <>
+                  {heading(normal ? warning.normalHeadline : warning.headline)}
+                  {body(normal ? warning.normalBody : warning.body)}
+                  {!normal && <p className="mt-3 max-w-md text-small text-ink/75">{warning.caveat}</p>}
+                  {!normal && (
+                    <div className="mt-6 max-w-md rounded-xl border-l-4 border-wheat bg-white p-5 ring-1 ring-line">
+                      <p className="font-display text-title text-ink">{warning.alertTitle}</p>
+                      <p className="mt-1 text-body text-ink/80">{warning.alertBody}</p>
+                      {!s.acked ? (
+                        <button type="button" className={`${quietBtn} mt-4`} onClick={() => act({ type: "ack" }, warning.acked)}>
+                          {warning.ack}
+                        </button>
+                      ) : (
+                        <p className="animate-fade-in mt-4 text-body font-medium text-teal-deep">{warning.acked}</p>
+                      )}
+                    </div>
+                  )}
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <button type="button" className={primaryBtn} onClick={() => goTo(4)}>
+                      {warning.next}
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                  {!normal && W && (
+                    <Disclosure title={warning.estimateToggle}>
+                      <ul className="flex flex-col gap-2">
+                        {warning
+                          .estimate(`${W.slope.toFixed(2)}°C`, `${W.temp.toFixed(2)}°C`, W.minutesToLimit.toFixed(1), LEAD)
+                          .map((line) => (
+                            <li key={line}>{line}</li>
+                          ))}
+                      </ul>
+                    </Disclosure>
+                  )}
+                </>
+              )}
+
+              {s.step === 4 && (
+                <>
+                  {heading(buyer.headline)}
+                  {body(normal ? buyer.normalBody : buyer.body)}
+                  <Disclosure title={buyer.question}>{buyer.answer}</Disclosure>
+                  <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <button type="button" className={primaryBtn} onClick={replay}>
+                      {nav.replay}
+                    </button>
+                    <Link href="/contact" className={textBtn}>
+                      {nav.feedback}
+                    </Link>
+                  </div>
+                </>
+              )}
+
+              {s.step > 1 && s.step < 4 && (
+                <button type="button" className={`${textBtn} mt-4`} onClick={() => goTo((s.step - 1) as Step)}>
+                  {nav.back}
+                </button>
+              )}
+            </div>
+
+            <div>
+              {s.step === 1 && <LoadingRecordCard linked={s.linked} connection={s.connection} />}
+              {s.step === 2 && (
+                <Card title={cards.tripTitle}>
+                  <Rows
+                    rows={[
+                      { label: cards.peakSoFar, value: formatTemp(stats.peak) },
+                      { label: cards.aboveSoFar(LIMIT), value: cards.minutes(stats.minutes) },
+                    ]}
+                  />
+                </Card>
+              )}
+              {s.step === 3 && <TimelineCard normal={normal} />}
+              {s.step === 4 && <BuyerCard normal={normal} />}
+            </div>
           </div>
-        )}
 
-        {/* Back, next, replay */}
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          {step > 1 && (
-            <button type="button" onClick={() => goTo(step - 1)} className={quietBtn}>
-              {nav.back}
-            </button>
-          )}
-          {step < 4 && canNext[step - 1] && (
-            <button type="button" onClick={() => goTo(step + 1)} className={primaryBtn}>
-              {nav.next[step - 1]}
-              <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
-            </button>
-          )}
-          {step === 4 && (
-            <>
-              <button type="button" onClick={replay} className={primaryBtn}>
-                {nav.replay}
-              </button>
-              <Link
-                href="/contact"
-                className="inline-flex min-h-11 items-center text-body font-medium text-teal-deep underline decoration-teal-deep/40 underline-offset-4 hover:decoration-teal-deep"
-              >
-                {nav.feedback}
-              </Link>
-            </>
-          )}
-          {step > 1 && step < 4 && (
-            <button type="button" onClick={replay} className={`${quietBtn} sm:ml-auto`}>
-              {nav.replay}
-            </button>
+          {(s.step === 2 || s.step === 3) && (
+            <div className="mt-10">
+              <ShipmentChart
+                fault={!normal}
+                shown={s.shown}
+                pos={s.step === 3 && !normal && W && s.pos === TRIP_MINUTES ? W.at : s.pos}
+                onPosChange={(m) => dispatch({ type: "inspect", minute: m })}
+              />
+            </div>
           )}
         </div>
+
+        <p className="mt-10 border-t border-line pt-5 text-small text-ink/75">{intro.hint}</p>
       </Container>
     </section>
   );

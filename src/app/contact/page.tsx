@@ -7,7 +7,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact | FARMILY",
   description:
-    "Tell us what happened on your last chilled delivery. We'd like to hear from people who send, transport or receive chilled food.",
+    "Tell us what happened at your last chilled handover. We'd like to hear from people who send, transport or receive chilled food.",
 };
 
 export default function ContactPage() {
@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="What happened on your last delivery?"
+        title="What happened at your last handover?"
         backdrop={{ image: "/images/backgrounds/contact-symbols.webp" }}
       >
         We&apos;d like to hear from people who send, transport or receive

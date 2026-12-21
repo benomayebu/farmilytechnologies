@@ -1,9 +1,9 @@
 export const intro = {
   eyebrow: "How it works",
-  headline: "What did the sensor actually measure?",
-  sub: "A sensor beside a pallet measures the air around the load. A probe reading measures the inside of the food. The example below keeps the two apart, so a buyer can see what was measured and what is still missing.",
-  start: { label: "Start at loading", href: "#demo" },
-  review: { label: "See the buyer report", href: "#buyer-report" },
+  headline: "Follow a refrigerated delivery",
+  sub: "One simulated chilled seafood shipment, from loading to the buyer's review. Start at the beginning or jump to the view you need.",
+  start: { label: "Start the walkthrough", href: "#demo" },
+  review: { label: "Go to the buyer's review", href: "/solution?role=buyer#demo" },
 };
 
 /**

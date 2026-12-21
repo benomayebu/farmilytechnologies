@@ -3,70 +3,127 @@
 // the demo sends a message or talks to a real device.
 
 export const intro = {
-  eyebrow: "Simulated demo",
-  headline: "Follow S2-DEMO from loading to review.",
-  body: "One chilled seafood shipment in four short steps. Every reading is simulated, and nothing is sent.",
-  reviewNote: "You're looking at the complete example. Replay the shipment to take each step yourself.",
+  eyebrow: "Shipment walkthrough",
+  headline: "One delivery. Three perspectives.",
+  body: "Follow one chilled seafood shipment as the loading team, the distributor and the buyer. Every reading is simulated, and nothing is sent.",
+  completedNote: "You're viewing the completed example. Replay the shipment to take each step yourself.",
+  hint: "Select a role or use the green button to continue.",
+  tablistLabel: "Choose a view of the shipment",
+  noscript:
+    "This walkthrough needs JavaScript. In short: sensor FM-DEMO-1 measured the air beside the pallet of S2-DEMO. After a simulated power loss the air was above the 5°C example limit for 22 minutes and peaked at 9.4°C. The product temperature is unknown, so the buyer still needs the receiving team's check.",
 };
 
-export const steps = [
-  { key: "loading", label: "Loading" },
-  { key: "transport", label: "Transport" },
-  { key: "warning", label: "Warning" },
-  { key: "receiving", label: "Receiving" },
+export const roles = [
+  { key: "loading", label: "Loading team" },
+  { key: "distributor", label: "Distributor" },
+  { key: "buyer", label: "Buyer" },
 ] as const;
 
 export const nav = {
-  stepOf: (n: number, total: number, label: string) => `Step ${n} of ${total} / ${label}`,
   back: "Back",
   replay: "Replay shipment",
-  next: ["See the trip", "Review the warning", "Review as the buyer"],
   feedback: "Tell us about a delivery",
 };
 
-export const loading = {
-  headline: "Where was the sensor placed?",
-  body: "A loader links the sensor to the shipment. It measures the air beside the pallet.",
-  cta: "Link demo sensor",
-  linked: (sensorId: string, shipmentId: string) => `${sensorId} linked to ${shipmentId}.`,
-  noteTitle: "Dispatch note",
-  fields: {
-    lot: "Lot",
-    sensor: "Sensor",
-    placement: "Placement",
-    probe: "Product probe",
+export const cards = {
+  lot: (cargo: string, id: string) => `${cargo} / ${id}`,
+  rows: {
+    sensor: "Sensor ID",
+    location: "Location",
+    connection: "Connection",
+    batch: "Batch",
+    cargo: "Cargo",
+    placement: "Sensor location",
+    limit: "Example limit",
+    above: (limit: string) => `Above ${limit}`,
+    peak: "Peak air reading",
   },
   notLinked: "Not linked yet",
-  placementValue: "Air beside the pallet",
-  probeValue: "No reading attached",
-  illustration: "The sensor hangs in the air beside the pallet, not inside the food.",
+  placement: "Air beside the pallet",
+  connection: {
+    online: "Online",
+    offline: "Offline",
+    sending: "Sending",
+    sent: "Online",
+  },
+  loadingTitle: "Loading record",
+  saved: { title: "Saved on this phone", body: "Waiting for a connection to send." },
+  sending: { title: "Sending to FARMILY", body: "Waiting for the server to confirm." },
+  sent: { title: "Sent to FARMILY", body: "One loading confirmed." },
+  timelineTitle: "Trip timeline",
+  timeline: {
+    power: "Cooling unit loses power (simulated event)",
+    warning: "Early warning",
+    above: (limit: string) => `First reading above ${limit}`,
+    peak: (peak: string) => `Peak air reading of ${peak}`,
+    back: "Back within the limit",
+    minutes: (m: number) => `${m} min`,
+    note: "Times are measured from loading.",
+    normal: (limit: string) => `No warning. The air stayed under the ${limit} example limit for the whole trip.`,
+  },
+  tripTitle: "Air beside the pallet",
+  peakSoFar: "Peak so far",
+  aboveSoFar: (limit: string) => `Above ${limit}`,
+  minutes: (m: number) => `${m} min`,
+  onHold: "Delivery on hold",
+  withinLimit: "Air within the example limit",
+  unknown: "Product temperature unknown",
+  askCheck: "Ask for the receiving temperature check.",
+  airOnly: "The sensor measured air, not the food.",
+};
+
+export const loading = {
+  stage: "Loading / Link the sensor",
+  headline: "Link the sensor.",
+  body: "A worker links the sensor to the seafood shipment and records where it sits. That detail matters at delivery.",
+  measures: "This sensor measures the air around the load.",
+  link: "Link demo sensor",
+  next: "See the trip",
+  offline: "Try without signal",
+  probeToggle: "What would a probe measure?",
+  probeAnswer:
+    "A probe goes into the food and measures the product itself. This example only has an air sensor, so the product temperature stays unknown.",
+};
+
+export const offline = {
+  stage: "Loading / Without signal",
+  headline: "Save without signal.",
+  body: "The phone keeps the loading entry until it can reach FARMILY. The office can see it once the server confirms receipt.",
+  label: "Simulated connection",
+  restore: "Restore connection",
+  sending: "Sending…",
+  skip: "Skip to the trip",
+  next: "See the trip",
+  note: "An illustration only. This website hasn't saved a real loading.",
 };
 
 export const transport = {
-  headline: "The air starts to warm up.",
-  body: "In this example the cooling unit loses power one hour into the trip. Watch what happens to the sensor reading.",
-  cta: "Simulate a power loss",
-  skip: "Show full trip",
-  playing: "Drawing the rest of the trip…",
-  inspect: "Drag the handle, or use the arrow keys, to look at any minute.",
-  peak: "Peak reading",
-  above: "Above the example limit",
-  aboveValue: (minutes: number) => `${minutes} minutes`,
+  stage: "Distributor / 1 of 2",
+  headline: "Watch the air warm up.",
+  body: "The refrigeration unit loses power in this simulation. Watch the reading rise, cross the example limit and recover.",
+  normalHeadline: "The same trip, power on.",
+  normalBody: "The same trip with the power left on. The reading stays under the example limit.",
+  incident: "Simulate a power loss",
+  normal: "Show a normal trip",
+  full: "Show full trip",
+  pause: "Pause",
+  resume: "Resume",
+  next: "Review the warning",
+  nextNormal: "See the timeline",
 };
 
 export const warning = {
-  headline: "What did dispatch see?",
-  body: (lead: number, limit: string) =>
-    `The first warning appeared ${lead} minutes before the first reading above ${limit} in this simulation. The timing will vary on other trips.`,
-  alertTitle: "Temperature rising",
+  stage: "Distributor / 2 of 2",
+  headline: "Review the warning.",
+  body: "In this simulation, the warning came four minutes before the first reading above the example limit. Acknowledging it leaves the incident on record.",
+  caveat: "The timing will vary on other trips. This is not a promise of four minutes' notice.",
+  normalHeadline: "No warning on this trip.",
+  normalBody: "The air stayed under the example limit, so no warning appeared.",
+  alertTitle: "The air temperature is rising.",
   alertBody: "Check the cooling unit and record what you find.",
-  timeline: {
-    warning: (m: number) => `Minute ${m} · warning`,
-    above: (m: number) => `Minute ${m} · above limit`,
-    back: (m: number) => `Minute ${m} · within limit`,
-  },
   ack: "I've seen this",
-  acked: "Seen in this demo. No message was sent.",
+  acked: "Seen in this demo. The incident stays on record. No message was sent.",
+  next: "Review as the buyer",
   estimateToggle: "How the estimate worked",
   estimate: (slope: string, temp: string, minutes: string, lead: number) => [
     `Over the last 30 minutes the air warmed by about ${slope} a minute.`,
@@ -76,24 +133,13 @@ export const warning = {
   ],
 };
 
-export const receiving = {
-  headline: "What is still missing?",
-  body: "The buyer can see the air reading. The temperature inside the food is still unknown. The receiving team decides what to check next.",
-  reviewTitle: "Buyer review",
-  fields: {
-    lot: "Lot",
-    measured: "Measured",
-    source: "Source",
-    peak: "Peak air reading",
-  },
-  measuredValue: "Air beside the pallet",
-  sourceValue: (sensorId: string) => `Demo sensor ${sensorId}`,
-  noteToggle: "Open the dispatch note",
-  askCta: "Preview a question",
-  question: (id: string) =>
-    `Do you have a product temperature reading for ${id}? When and where was it taken?`,
-  questionTitle: "Question for dispatch",
-  previewOnly: "Preview only. Nothing was sent.",
+export const buyer = {
+  stage: "Buyer / Review",
+  headline: "What did we learn?",
+  body: "The air beside the pallet was above the agreed limit. The buyer still needs to know whether anyone checked the food itself.",
+  normalBody: "The air beside the pallet stayed within the example limit. The sensor still measured air, not the food.",
+  question: "Does this tell us how warm the food got?",
+  answer: "No. The sensor measured the air beside the pallet. Ask whether the receiving team checked the product temperature.",
 };
 
 export const chart = {
@@ -119,6 +165,12 @@ export const chart = {
     `First hour: readings between ${lo} and ${hi}, under the ${limit} example limit.`,
   summaryAfter: (limit: string, peak: string, minutes: number, from: string, to: string) =>
     `Above the ${limit} example limit for ${minutes} minutes, from ${from} until ${to}. Peak ${peak}.`,
+  summaryNormal: (lo: string, hi: string, limit: string) =>
+    `Whole trip: readings between ${lo} and ${hi}, under the ${limit} example limit throughout.`,
+  tableToggle: "Show the readings as a table",
+  tableCaption: "Air temperature beside the pallet, every five minutes, simulated",
+  tableTime: "Time from loading",
+  tableTemp: "Air temperature",
 };
 
 export const faqLabel = "Questions";
@@ -126,38 +178,38 @@ export const faqLabel = "Questions";
 export const faqs = [
   {
     key: "connect",
-    question: "Does it connect to my sensor today?",
+    question: "How does a sensor connect to FARMILY?",
     answer:
-      "Not yet. The demo uses simulated readings. We're preparing a first trial with a real sensor, and we'd like to hear which loggers you use now.",
+      "In the demo it doesn't: every reading is simulated. The plan is for the loading team to link a sensor to a shipment by its ID, as the demo shows. We haven't connected a real sensor yet. Our first device trial will test that.",
   },
   {
     key: "signal",
-    question: "What if there is no signal?",
+    question: "What happens without signal?",
     answer:
-      "Some devices store readings and upload them when they reconnect. How much they store varies by model. A delayed upload can't give a timely warning while the device is out of signal.",
+      "The demo illustrates the idea: the loading entry stays on the phone and is sent once a connection returns. Some sensors also store readings and upload them later, and how much they keep varies by model. A delayed upload can't warn anyone while the device is out of signal. We still need to test this on a real phone and sensor.",
   },
   {
-    key: "inside",
-    question: "Does this show the temperature inside the food?",
+    key: "air",
+    question: "What does an air reading tell you?",
     answer:
-      "No. The demo sensor measures the air beside the pallet. A product temperature needs a probe reading, and the demo shows it as missing.",
+      "How warm the air near the sensor was. It doesn't tell you the temperature inside the food. That needs a product probe or a receiving check, which the demo shows as missing.",
   },
   {
-    key: "provider",
-    question: "Why use this if my provider already sends reports?",
+    key: "buyer",
+    question: "What would a buyer receive?",
     answer:
-      "That's what we're trying to learn. We'd like to see what your current report answers and what your buyer asks for next.",
+      "In the demo, a review card: the batch, where the sensor was, the example limit, how long the air was above it, the peak, and what's still unknown. How and when a real buyer would get it isn't decided yet.",
+  },
+  {
+    key: "simulated",
+    question: "Which parts are simulated?",
+    answer:
+      "All of it: the readings, the power loss, the warning, the connection and the buyer review. The other screens on this page come from a development build running simulated trips.",
   },
   {
     key: "decides",
     question: "Who decides whether to accept the delivery?",
     answer:
       "The buyer's authorised receiving team. FARMILY shows what was measured and what is missing. It doesn't make the decision.",
-  },
-  {
-    key: "next",
-    question: "What are you testing next?",
-    answer:
-      "Whether a buyer can review a questioned delivery with fewer follow-up calls. We're speaking to people who send and receive chilled food first, then planning a real-sensor trial.",
   },
 ] as const;

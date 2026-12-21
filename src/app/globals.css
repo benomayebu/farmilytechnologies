@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #10263a;
-  --ink-soft: #1c3c56;
+  --ink: #092638;
+  --ink-soft: #133650;
   --paper: #f8fafb;
-  --paper-deep: #ecf1f4;
+  --paper-deep: #f0f6f4; /* canvas */
   --teal: #1f8a7a;
-  --teal-deep: #13574c;
+  --teal-deep: #006955; /* action: white on it 6.66:1 */
   --wheat: #c69a4e;
   --wheat-light: #d4ad68; /* wheat text on --ink-soft panels: 5.45:1 */
-  --line: rgba(16, 38, 58, 0.14);
+  --line: rgba(9, 38, 56, 0.14);
   /* Status colours, used for excursions, alerts and form errors. */
   --alert: #9a3a30; /* text: 6.45:1 on paper */
   --alert-mark: #b3453a; /* chart marks, tints and fills, not text */
-  --wheat-deep: #7d5816; /* wheat text on a wheat tint: 4.86:1 */
+  --wheat-deep: #944112; /* caution text: 6.2:1 on review-bg */
   --neutral-on-ink: #8ca0b3; /* neutral chart lines on ink-soft */
-  --mint: #b8f3dd; /* action surface on ink, with ink text: 12.4:1 */
-  --review-bg: #fff4d9; /* missing information, with wheat-deep text: 5.85:1 */
+  --mint: #98f2cd; /* highlight, with ink text: 11.8:1 */
+  --review-bg: #fff0db; /* caution background, with wheat-deep text: 6.2:1 */
   --alert-bg: #fcece6; /* measured breach, with alert text: 6.05:1 */
 }
 
@@ -266,7 +266,7 @@ body {
 }
 
 .material-header.is-scrolled {
-  box-shadow: 0 1px 0 var(--line), 0 8px 24px -16px rgba(16, 38, 58, 0.25);
+  box-shadow: 0 1px 0 var(--line), 0 8px 24px -16px rgba(9, 38, 56, 0.25);
 }
 
 @media (prefers-reduced-transparency: reduce) {

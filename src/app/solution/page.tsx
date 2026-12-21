@@ -10,18 +10,18 @@ import { intro, status } from "@/lib/content/solution";
 export const metadata: Metadata = {
   title: "How it works | FARMILY",
   description:
-    "Follow one simulated chilled shipment from loading to the buyer's review: what the sensor measured, when dispatch saw a warning, and what is still missing.",
+    "Follow one simulated refrigerated delivery as the loading team, the distributor and the buyer: what the sensor measured, when a warning appeared, and what is still missing.",
 };
 
 export default function SolutionPage() {
   return (
     <>
-      {/* A short intro, then two ways into the same example. */}
+      {/* A short intro, then straight into the demo. */}
       <PageHero eyebrow={intro.eyebrow} title={intro.headline}>
         <p>{intro.sub}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button href={intro.start.href}>{intro.start.label}</Button>
-          {/* A plain anchor, so the browser fires hashchange on this page. */}
+          {/* A plain anchor; the demo handles same-page links itself. */}
           <a
             href={intro.review.href}
             className="inline-flex min-h-11 items-center text-body font-medium text-teal-deep underline decoration-teal-deep/40 underline-offset-4 transition-colors duration-150 hover:decoration-teal-deep"

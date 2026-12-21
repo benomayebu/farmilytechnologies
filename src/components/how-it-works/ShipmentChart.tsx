@@ -104,7 +104,7 @@ export default function ShipmentChart({
   const temp = temps[minute];
   const status = statusAt(minute, fault);
   const color = STATUS_COLOR[status];
-  const finished = fault && shown >= TRIP_MINUTES;
+  const finished = shown >= TRIP_MINUTES;
 
   function fromClientX(clientX: number) {
     const el = svgRef.current;
@@ -116,7 +116,7 @@ export default function ShipmentChart({
     onPosChange(Math.max(0, Math.min(shown, m)));
   }
 
-  const summary = finished
+  const summary = finished && fault
     ? chart.summaryAfter(
         limitText,
         formatTemp(OUTCOME.peak),
@@ -124,6 +124,8 @@ export default function ShipmentChart({
         clock(OUTCOME.firstAbove ?? 0),
         clock(OUTCOME.backInRange ?? 0),
       )
+    : finished
+    ? chart.summaryNormal(formatTemp(Math.min(...temps)), formatTemp(Math.max(...temps)), limitText)
     : chart.summaryBefore(
         formatTemp(Math.min(...FIRST_HOUR)),
         formatTemp(Math.max(...FIRST_HOUR)),
@@ -226,6 +228,35 @@ export default function ShipmentChart({
           ))}
         </ol>
       )}
+
+      {/* The same readings as text, for anyone who can't use the chart. */}
+      <details className="group mt-5 border-t border-paper/15 pt-3 [&_summary::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center text-body font-medium text-paper underline decoration-paper/40 underline-offset-4">
+          {chart.tableToggle}
+        </summary>
+        <div className="mt-2 max-h-72 overflow-y-auto rounded-lg">
+          <table className="w-full text-left text-small tabular-nums">
+            <caption className="sr-only">{chart.tableCaption}</caption>
+            <thead>
+              <tr className="text-paper/70">
+                <th scope="col" className="py-2 pr-4 font-medium">{chart.tableTime}</th>
+                <th scope="col" className="py-2 font-medium">{chart.tableTemp}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {temps
+                .map((t, m) => ({ t, m }))
+                .filter(({ m }) => m <= shown && (m % 5 === 0 || m === shown))
+                .map(({ t, m }) => (
+                  <tr key={m} className="border-t border-paper/10">
+                    <td className="py-1.5 pr-4">{clock(m)}</td>
+                    <td className="py-1.5">{formatTemp(t)}{t > SHIPMENT.limit ? ` (above ${limitText})` : ""}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
     </div>
   );
 }

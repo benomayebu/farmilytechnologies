@@ -2,62 +2,74 @@ export const hero = {
   audience: "For refrigerated food distributors",
   headline: "A chilled delivery is on hold. What happened?",
   subLine:
-    "See how a distributor could show a buyer which load was affected, where the sensor was placed and how long it was above the agreed limit.",
+    "FARMILY brings the shipment record, sensor location and temperature history together so buyers can see what happened and what's still missing.",
   primaryCta: { label: "Try a simulated shipment", href: "/solution#demo" },
   secondaryCta: { label: "Tell us about a delivery", href: "/contact" },
   status: "Working demo with simulated data. Our first real-sensor trial is still ahead.",
 };
 
-// Three tasks on one delivery, S2-DEMO. Each has one picture, a short
-// heading and one sentence. The demo splits transit into two steps, so it
-// has four.
-export const journey = {
-  eyebrow: "One simulated shipment / S2-DEMO",
-  headline: "Follow one delivery from loading to review.",
-  steps: [
-    {
-      key: "dispatch",
-      title: "Dispatch",
-      body: "Match a sensor to the load. Record where the loader placed it.",
-      image: "/images/backgrounds/about-approach-logger.webp",
-      position: "left center",
-      alt: "Gloved hands fixing a small sensor to the side of a chilled container.",
-    },
-    {
-      key: "transit",
-      title: "In transit",
-      body: "The air warms up. Dispatch sees a warning before the example limit is crossed.",
-      image: "/images/backgrounds/solution-reefer-trailer.webp",
-      position: "right center",
-      alt: "An open refrigerated trailer at a loading bay, stacked with crates of produce.",
-    },
-    {
-      key: "receiving",
-      title: "Receiving",
-      body: "The buyer checks what was measured and asks for the missing reading.",
-      image: "/images/backgrounds/about-crate-handover.webp",
-      position: "right center",
-      alt: "A crate of fresh greens being handed over.",
-    },
+// Screen 2: people who already have sensors. Paired questions, no claims
+// about other loggers.
+export const sensors = {
+  headline: "Already using temperature sensors?",
+  body: "If a buyer questions a delivery, the temperature graph is only one part of the conversation.",
+  pairs: [
+    { question: "Which shipment?", answer: "The loading record connects the device to the batch." },
+    { question: "What got warm?", answer: "The sensor position tells you whether it measured air or the product." },
+    { question: "What's missing?", answer: "In this example the buyer still needs a receiving temperature check." },
   ],
-  demoNote:
-    "In the demo, transit is split into the temperature rise and the warning, so it has four short steps.",
-  cta: { label: "Try a simulated shipment", href: "/solution#demo" },
 } as const;
 
-// Screen 3: people who already have a logger. No compatibility claims.
-export const existingLogger = {
-  headline: "Already using a temperature logger?",
-  body: "We're exploring how to use the records you already have. We'd like to see what your current report answers and what your buyer asks for next.",
-  cta: { label: "Show us your current report", href: "/contact" },
-};
+// Screen 3: the three views of the demo, previewed with the demo's own
+// cards. Each opens the demo at that view.
+export const perspectives = {
+  eyebrow: "S2-DEMO / Simulated data",
+  headline: "One delivery. Three perspectives.",
+  tablistLabel: "Preview a view of the shipment",
+  roles: [
+    {
+      key: "loading",
+      label: "Loading team",
+      body: "Link the sensor to the shipment and record where it sits, even without signal.",
+      action: "Start at loading",
+      href: "/solution?role=loading#demo",
+    },
+    {
+      key: "distributor",
+      label: "Distributor",
+      body: "Watch the air warm up after a simulated power loss, and see when the warning came.",
+      action: "Watch the trip",
+      href: "/solution?role=distributor#demo",
+    },
+    {
+      key: "buyer",
+      label: "Buyer",
+      body: "See what the record shows about the held delivery, and what is still unknown.",
+      action: "Review as the buyer",
+      href: "/solution?role=buyer#demo",
+    },
+  ],
+} as const;
 
-// Screen 4: the closing invitation. Both actions go to the contact form.
+// Screen 4: what we're testing. Simulated results, the first device trial
+// and the business benefit are kept apart.
+export const testing = {
+  headline: "What we're testing",
+  question: "Can a buyer get enough evidence to review a flagged delivery sooner, with fewer follow-up questions?",
+  items: [
+    { title: "Tested in simulation", body: "The demo's readings, warning and report come from our simulator. They show how the pieces fit, not how a real trip behaves." },
+    { title: "Next: a first device trial", body: "We're preparing a trial with a real sensor. It hasn't started yet." },
+    { title: "Not yet shown", body: "Whether this saves buyers time or questions. That's what the trial and our conversations are for." },
+  ],
+  examples: "Seafood is just the example. We're also interested in dairy, produce and poultry.",
+  cta: { label: "Read about our research", href: "/research" },
+} as const;
+
+// Screen 5: the closing invitation. One action.
 export const closingCta = {
-  headline: "Walk us through a delivery.",
-  body: "We're speaking to people who send and receive chilled food. What did you have to check the last time a delivery was questioned?",
-  primary: { label: "Share your experience", href: "/contact" },
-  secondary: { label: "Discuss a pilot", href: "/contact" },
+  headline: "What happened the last time a delivery was held?",
+  body: "We're speaking to people who send, transport and receive chilled food. Tell us how the conversation went and what you had to check. Please don't send confidential documents.",
+  primary: { label: "Talk through your reporting process", href: "/contact" },
 };
 
 // Hero report card. Every number is worked out from the shared S2-DEMO
@@ -70,23 +82,11 @@ export const heroReport = {
   chartLabel: "Air temperature beside the pallet",
   limitLabel: (limit: string) => `${limit} example limit`,
   axis: ["Start", "1 hour", "2 hours"],
-  rows: {
-    above: (limit: string) => `Time above ${limit}`,
-    aboveValue: (minutes: number) => `${minutes} minutes`,
-    location: "Sensor location",
-    locationValue: "Air beside pallet",
+  subtitle: "Simulated report · Air beside the pallet",
+  stats: {
+    peak: "Peak air reading",
+    above: "Above the limit",
+    aboveValue: (minutes: number) => `${minutes} min`,
   },
   missing: "Product temperature unknown",
-  // What was measured, and what is still missing. No integrity or
-  // "verified" claim: the website cannot prove one.
-  airOutcome: {
-    label: (limit: string) => `Air above the ${limit} example limit`,
-    value: (minutes: number) => `${minutes} minutes`,
-    within: "Air stayed within the example limit",
-  },
-  productReading: {
-    label: "Product temperature",
-    value: "Unknown",
-    detail: "No product probe reading is attached.",
-  },
 } as const;

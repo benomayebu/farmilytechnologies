@@ -28,9 +28,9 @@ const ariaLabel =
 
 export default function HeroReport({ className = "" }: { className?: string }) {
   const r = heroReport;
-  const rows = [
-    { label: r.rows.above(limit), value: r.rows.aboveValue(OUTCOME.minutesAbove) },
-    { label: r.rows.location, value: r.rows.locationValue },
+  const stats = [
+    { label: r.stats.peak, value: peak },
+    { label: r.stats.above, value: r.stats.aboveValue(OUTCOME.minutesAbove) },
   ];
   return (
     <figure
@@ -46,6 +46,7 @@ export default function HeroReport({ className = "" }: { className?: string }) {
         </span>
       </div>
       <p className="mt-3 font-display text-title font-bold">{r.title}</p>
+      <p className="mt-1 text-small text-ink/75">{r.subtitle}</p>
 
       <div className="mt-4" aria-hidden="true">
         <p className="text-xs text-ink/70">{r.chartLabel}</p>
@@ -77,11 +78,11 @@ export default function HeroReport({ className = "" }: { className?: string }) {
         </div>
       </div>
 
-      <dl className="mt-4">
-        {rows.map((row) => (
-          <div key={row.label} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
-            <dt className="text-small text-ink/80">{row.label}</dt>
-            <dd className="text-small font-semibold tabular-nums">{row.value}</dd>
+      <dl className="mt-5 grid grid-cols-2 gap-4">
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <dt className="text-small text-ink/75">{stat.label}</dt>
+            <dd className="mt-0.5 font-display text-2xl font-semibold tabular-nums sm:text-3xl">{stat.value}</dd>
           </div>
         ))}
       </dl>
