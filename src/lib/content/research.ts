@@ -36,7 +36,7 @@ export const evidence = {
   columns: [
     {
       key: "measured",
-      label: "Measured",
+      label: "Measured and recorded",
       items: [
         "Air temperature beside the pallet, once a minute",
         "Which sensor it was and where it sat, recorded at loading",
