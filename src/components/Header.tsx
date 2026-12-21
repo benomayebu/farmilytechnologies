@@ -10,14 +10,13 @@ import { CloseIcon, MenuIcon } from "@/components/icons";
 // "How it works" keeps the /solution address so shared links still work.
 // The demo gets the strongest button; only the current page is marked.
 const NAV = [
-  { href: "/", label: "Home" },
   { href: "/solution", label: "How it works" },
   { href: "/research", label: "Research" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
-const DEMO = { href: "/solution#demo", label: "Try the demo" };
+const DEMO = { href: "/solution#demo", label: "Try demo" };
 
 function isActive(href: string, pathname: string | null) {
   if (href.includes("#")) return false;
