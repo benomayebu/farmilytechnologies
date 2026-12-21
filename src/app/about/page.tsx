@@ -43,6 +43,7 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 max-w-xl text-body text-ink/80">{toLearn.trial}</p>
               <Button href={toLearn.cta.href} variant="ghost" className="mt-7">
                 {toLearn.cta.label}
               </Button>

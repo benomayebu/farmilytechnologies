@@ -1,9 +1,9 @@
-// The first-person hero text is the guide's draft. It needs the founder's
-// approval before going live.
+// The problem is framed as a research question: there is no customer
+// evidence yet. Founder details only, no implied partnerships.
 export const intro = {
   eyebrow: "About FARMILY",
-  headline: "Why I'm studying delivery holds.",
-  body: "I'm Benjamin Omayebu. My research began with food traceability. Now I'm asking what a receiving team needs when a chilled delivery is questioned.",
+  headline: "Why we started with a held delivery",
+  body: "When a buyer puts a chilled delivery on hold, what does the receiving team need to see before deciding? That's the question behind FARMILY. It's led by Benjamin Omayebu, whose earlier research looked at food traceability.",
   cta: { label: "Share your experience", href: "/contact" },
 };
 
@@ -19,6 +19,7 @@ export const toLearn = {
     "Which temperature records distributors already have, and what they leave out.",
     "What a buyer still asks for before deciding.",
   ],
+  trial: "Next is a first field trial with a real sensor. It hasn't started yet, and we'll share what we learn here.",
   cta: { label: "Share your experience", href: "/contact" },
 };
 
