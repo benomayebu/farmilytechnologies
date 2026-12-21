@@ -3,9 +3,29 @@
 
 export const intro = {
   eyebrow: "Research",
-  headline: "What have we tested?",
-  body: "Our earlier work explored food traceability. The current demo asks a narrower question about temperature records at delivery.",
+  headline: "What we know and what we're testing",
+  body: "Our earlier published work explored food traceability. The current cold-chain prototype asks a narrower question about temperature records at delivery.",
   cta: { label: "Read the chapter", href: "#published" },
+};
+
+// The current study. Keep the status honest and dated by milestone, not by
+// guesses.
+export const study = {
+  heading: "The current question",
+  rows: [
+    {
+      label: "Research question",
+      value: "Can a buyer get enough evidence to review a flagged delivery sooner, with fewer follow-up questions?",
+    },
+    {
+      label: "Method",
+      value: "A cold-chain prototype tested first on simulated trips, then conversations with people who send, transport and receive chilled food, then a first trial with a real sensor.",
+    },
+    {
+      label: "Status",
+      value: "Simulated trips tested. Conversations under way. The real-sensor trial hasn't started.",
+    },
+  ],
 };
 
 export const published = {

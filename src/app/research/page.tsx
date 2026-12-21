@@ -4,13 +4,13 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/ui/Button";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
-import { intro, next, published, simulator } from "@/lib/content/research";
+import { intro, next, published, simulator, study } from "@/lib/content/research";
 import { CLEAN_OUTCOME, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
 
 export const metadata: Metadata = {
   title: "Research | FARMILY",
   description:
-    "What FARMILY has tested so far: earlier published research on food traceability, the simulator behind the demo, and what we'll measure next.",
+    "What FARMILY knows and is testing: the current research question and its status, earlier published work on food traceability, and the simulator behind the demo.",
 };
 
 const LIMIT = formatTemp(SHIPMENT.limit).replace(".0", "");
@@ -31,8 +31,27 @@ export default function ResearchPage() {
         </Button>
       </PageHero>
 
+      {/* The current study: question, method, status */}
+      <section aria-labelledby="study-heading" className="border-t border-line">
+        <Container className="section-compact">
+          <Reveal className="max-w-3xl">
+            <h2 id="study-heading" className="font-display text-h3 text-ink">
+              {study.heading}
+            </h2>
+            <dl className="mt-6">
+              {study.rows.map((row) => (
+                <div key={row.label} className="grid gap-1 border-t border-line py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
+                  <dt className="text-body font-semibold text-ink">{row.label}</dt>
+                  <dd className="text-body text-ink/80">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </Container>
+      </section>
+
       {/* Published work */}
-      <section id="published" aria-labelledby="published-heading" className="scroll-mt-24">
+      <section id="published" aria-labelledby="published-heading" className="scroll-mt-24 border-t border-line">
         <Container className="section-compact">
           <Reveal className="max-w-3xl">
             <h2 id="published-heading" className="font-display text-h3 text-ink">
