@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { termsOfUse } from "@/lib/content/legal";
+import { termsOfUse, termsUpdated } from "@/lib/content/legal";
 
 export const metadata: Metadata = {
   title: "Terms of Use | FARMILY",
@@ -15,6 +15,7 @@ export default function TermsPage() {
       intro={termsOfUse.intro}
       sections={termsOfUse.sections}
       illustration="/images/legal/terms.svg"
+      updated={termsUpdated}
     />
   );
 }
