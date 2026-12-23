@@ -259,7 +259,7 @@ body {
 /* Materials — translucent header, tuned per Apple's HIG: content scrolls under a glass
    layer; the layer gains a scroll-edge shadow instead of a permanent hard border. */
 .material-header {
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
   transition: box-shadow 300ms var(--ease-out), background-color 300ms var(--ease-out);

@@ -36,6 +36,7 @@ export default function PageHero({
   children,
   backdrop,
   tone = "light",
+  compact = false,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -45,6 +46,8 @@ export default function PageHero({
   backdrop?: PageHeroBackdrop;
   /** "dark" sets white text on navy, for the photo banners. */
   tone?: "light" | "dark";
+  /** Less space above and below, when the page's main scene follows. */
+  compact?: boolean;
 }) {
   const dark = tone === "dark";
   const band = backdrop?.bandHeight ?? "14rem";
@@ -64,7 +67,7 @@ export default function PageHero({
         />
       )}
       <Container
-        className={`section-standard ${backdrop ? "max-lg:pt-(--hero-band)" : ""}`}
+        className={`${compact ? "py-8 lg:py-12" : "section-standard"} ${backdrop ? "max-lg:pt-(--hero-band)" : ""}`}
       >
         <Eyebrow tone={dark ? "paper" : "ink"} className={dark ? "text-mint!" : ""}>
           {eyebrow}
