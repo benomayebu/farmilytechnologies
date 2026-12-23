@@ -37,6 +37,7 @@ export const cards = {
     above: (limit: string) => `Above ${limit}`,
     peak: "Peak air reading",
   },
+  simulated: "Simulated",
   notLinked: "Not linked yet",
   placement: "Air beside the pallet",
   connection: {
@@ -117,6 +118,8 @@ export const transport = {
   stage: "Distributor / Follow the shipment",
   headline: "What changed?",
   body: "The refrigeration unit loses power in this simulation. Watch the reading rise, cross the example limit and recover.",
+  doneHeadline: (peak: string) => `The air peaked at ${peak}.`,
+  doneBody: (limit: string, minutes: number) => `The air was above the example limit of ${limit} for ${minutes} minutes.`,
   normalHeadline: "The same trip, power on.",
   normalBody: "The same trip with the power left on. The reading stays under the example limit.",
   incident: "Simulate a power loss",
@@ -151,11 +154,12 @@ export const warning = {
 
 export const buyer = {
   stage: "Buyer / The report",
-  headline: "What does the buyer still need?",
-  body: "The air beside the pallet was above the example limit. The buyer still needs to know whether anyone checked the food itself.",
+  headline: (peak: string) => `Did the seafood reach ${peak}?`,
+  normalHeadline: "What does the buyer still need?",
+  body: "The air beside the pallet was above the example limit. That doesn't tell us how warm the food got.",
   normalBody: "The air beside the pallet stayed within the example limit. The sensor still measured air, not the food.",
   question: "What would you still ask the distributor?",
-  answer: "Whether anyone checked the food itself. The sensor measured the air beside the pallet, so it can't tell you how warm the product got. Ask for the receiving team's product temperature check.",
+  answer: "We don't know how warm the seafood got. Ask whether anyone checked the food itself. The sensor measured the air beside the pallet, so it can't tell you how warm the product got. Ask for the receiving team's product temperature check. It only describes that moment.",
 };
 
 export const chart = {

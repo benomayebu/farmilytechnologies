@@ -17,6 +17,7 @@ import {
   transport,
   warning,
 } from "@/lib/content/howItWorksDemo";
+import { viewOf } from "@/lib/journey";
 import { OUTCOME, SHIPMENT, TRIP_MINUTES, formatTemp, readings } from "@/lib/demoShipment";
 import {
   START,
@@ -47,15 +48,19 @@ const PLAY_MS = 2400;
 const SEND_MS = 900;
 const W = OUTCOME.warning;
 const LEAD = W && OUTCOME.firstAbove !== null ? OUTCOME.firstAbove - W.at : 0;
+const PEAK = formatTemp(OUTCOME.peak);
 const ANCHORS = ["#demo", "#buyer-report"];
 
 const primaryBtn =
-  "group inline-flex min-h-11 items-center gap-2.5 rounded-xl bg-teal-deep px-6 py-3 text-body font-semibold text-white transition-[background-color,transform] duration-[140ms] ease-out hover:bg-ink active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
+  "group inline-flex min-h-11 items-center gap-2.5 rounded-xl bg-mint px-6 py-3 text-body font-semibold text-ink transition-[background-color,transform] duration-[140ms] ease-out hover:bg-paper active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
 const quietBtn =
+  "inline-flex min-h-11 items-center rounded-xl border border-paper/45 px-5 py-3 text-body font-medium text-paper transition-colors duration-[140ms] hover:border-paper hover:bg-paper/10";
+// The same button on a white card.
+const cardBtn =
   "inline-flex min-h-11 items-center rounded-xl border border-ink/20 bg-white px-5 py-3 text-body font-medium text-ink transition-colors duration-[140ms] hover:border-ink/50";
 const textBtn =
-  "inline-flex min-h-11 items-center px-1 text-body font-medium text-teal-deep underline decoration-teal-deep/40 underline-offset-4 hover:decoration-teal-deep";
-const disclosure = "group mt-6 max-w-md rounded-xl border border-line bg-white [&_summary::-webkit-details-marker]:hidden";
+  "inline-flex min-h-11 items-center px-1 text-body font-medium text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper";
+const disclosure = "group mt-6 max-w-md rounded-xl border border-line bg-white text-ink [&_summary::-webkit-details-marker]:hidden";
 const summaryCls =
   "flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-body font-medium text-teal-deep";
 
@@ -91,7 +96,7 @@ function soFar(normal: boolean, shown: number) {
   return { peak: Math.max(...temps), minutes: counted.filter((t) => t > SHIPMENT.limit).length };
 }
 
-export default function HowItWorksDemo() {
+export default function HowItWorksDemo({ onRole }: { onRole?: (role: Role) => void }) {
   const [s, dispatch] = useReducer(demoReducer, initialState);
   const [announcement, setAnnouncement] = useState("");
   const role = roleOf(s.step);
@@ -144,6 +149,10 @@ export default function HowItWorksDemo() {
     return () => window.clearTimeout(timer);
   }, [s.connection, s.token]);
 
+  useEffect(() => {
+    onRole?.(role);
+  }, [role, onRole]);
+
   // Keep the address bar in step with the role, without adding history.
   useEffect(() => {
     if (!syncUrl.current) return;
@@ -179,9 +188,10 @@ export default function HowItWorksDemo() {
       }
       if (!wanted && !ANCHORS.includes(url.hash)) return;
       titleRef.current?.focus({ preventScroll: true });
-      const top = titleRef.current?.getBoundingClientRect().top ?? 0;
-      if (top < 64 || top > window.innerHeight * 0.6) {
-        document.getElementById("demo")?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
+      const target = document.getElementById(wanted && wanted !== "loading" ? "demo-views" : "demo");
+      const top = target?.getBoundingClientRect().top ?? 0;
+      if (top < 120 || top > window.innerHeight * 0.4) {
+        target?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
       }
     }
     // Same-page links to the demo: Next's Link fires no hashchange, and a
@@ -198,7 +208,9 @@ export default function HowItWorksDemo() {
     }
     // Back and forward land on a coherent role.
     function onPop() {
-      const param = new URL(window.location.href).searchParams.get("role");
+      const url = new URL(window.location.href);
+      if (viewOf(url.hash)) return; // Back to the truck views: leave the demo as it is
+      const param = url.searchParams.get("role");
       dispatch({ type: "role", role: parseRole(param) });
     }
     apply();
@@ -250,31 +262,31 @@ export default function HowItWorksDemo() {
     : buyer.stage;
 
   const heading = (text: string) => (
-    <h3 ref={headingRef} tabIndex={-1} className="mt-3 font-display text-h2 text-ink outline-none">
+    <h3 ref={headingRef} tabIndex={-1} className="mt-3 font-display text-h2 text-paper outline-none">
       {text}
     </h3>
   );
-  const body = (text: string) => <p className="mt-4 max-w-md text-body-lg text-ink/75">{text}</p>;
+  const body = (text: string) => <p className="mt-4 max-w-md text-body-lg text-paper/85">{text}</p>;
 
   return (
-    <section id="demo" aria-labelledby="demo-heading" className="relative scroll-mt-24 border-t border-line bg-paper-deep">
-      <span id="buyer-report" aria-hidden="true" className="absolute top-0 scroll-mt-24" />
-      <Container className="section-standard">
+    <section id="demo" aria-labelledby="demo-heading" className="relative scroll-mt-32 border-t border-paper/15 bg-ink text-paper">
+      <span id="buyer-report" aria-hidden="true" className="absolute top-0 scroll-mt-32" />
+      <Container className="py-12 sm:py-16 lg:py-20">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-eyebrow font-semibold uppercase text-teal-deep">{intro.eyebrow}</p>
-          <SimulatedBadge />
+          <p className="text-eyebrow font-semibold uppercase text-mint">{intro.eyebrow}</p>
+          <SimulatedBadge tone="paper" />
         </div>
-        <h2 id="demo-heading" ref={titleRef} tabIndex={-1} className="mt-4 font-display text-h2 text-ink outline-none">
+        <h2 id="demo-heading" ref={titleRef} tabIndex={-1} className="mt-4 font-display text-h2 text-paper outline-none">
           {intro.headline}
         </h2>
-        <p className="mt-4 max-w-2xl text-body-lg text-ink/75">{intro.body}</p>
+        <p className="mt-4 max-w-2xl text-body-lg text-paper/85">{intro.body}</p>
 
         <noscript>
           <p className="mt-6 max-w-2xl rounded-xl bg-review-bg px-5 py-4 text-body text-ink">{intro.noscript}</p>
         </noscript>
 
         {/* The three views. Native buttons; arrow keys move between them. */}
-        <div role="tablist" aria-label={intro.tablistLabel} className="mt-8 flex flex-wrap gap-2">
+        <div id="demo-views" role="tablist" aria-label={intro.tablistLabel} className="mt-8 flex scroll-mt-36 flex-wrap gap-2">
           {roles.map((r, i) => {
             const selected = i === roleIndex;
             return (
@@ -296,8 +308,8 @@ export default function HowItWorksDemo() {
                   e.preventDefault();
                   chooseRole(roles[n].key, n);
                 }}
-                className={`min-h-11 rounded-full px-5 py-2.5 text-body font-medium transition-colors duration-[140ms] ${
-                  selected ? "bg-teal-deep text-white" : "bg-white text-ink ring-1 ring-line hover:ring-ink/40"
+                className={`min-h-11 rounded-full px-4 py-2.5 text-body font-medium max-sm:text-small sm:px-5 transition-colors duration-[140ms] ${
+                  selected ? "bg-mint text-ink" : "text-paper ring-1 ring-paper/45 hover:ring-paper"
                 }`}
               >
                 {r.label}
@@ -305,12 +317,6 @@ export default function HowItWorksDemo() {
             );
           })}
         </div>
-
-        {s.completedExample && (
-          <p className="mt-5 rounded-xl bg-review-bg px-4 py-3 text-body font-medium text-wheat-deep">
-            {intro.completedNote}
-          </p>
-        )}
 
         <p className="sr-only" aria-live="polite">
           {announcement}
@@ -320,20 +326,25 @@ export default function HowItWorksDemo() {
           {s.step === 2 && done ? tripMessage : ""}
         </p>
 
-        <div id="demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${role}`} className="mt-8">
+        <div id="demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${role}`} className="mt-6 sm:mt-8">
           <div
             key={`${s.step}-${offlineBranch}-${s.token}`}
-            className="animate-step-in grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14"
+            className="animate-step-in grid grid-cols-1 items-start gap-x-10 gap-y-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14"
             style={{ "--step-enter-x": "6px" } as CSSProperties}
           >
-            <div className="md:min-h-[22rem]">
-              <p className="text-eyebrow font-semibold uppercase text-teal-deep">{stage}</p>
+            {/* On phones the buyer sees the question, then the report, then
+                the rest, so this column opens up and its parts are ordered. */}
+            <div className={s.step === 4 ? "max-md:contents" : "md:min-h-[22rem]"}>
+              <div className="order-1">
+                <p className="text-eyebrow font-semibold uppercase text-mint">{stage}</p>
+                {s.step === 4 && heading(normal ? buyer.normalHeadline : buyer.headline(PEAK))}
+              </div>
 
               {s.step === 1 && !offlineBranch && (
                 <>
                   {heading(loading.headline)}
                   {body(loading.body)}
-                  {s.linked && <p className="animate-fade-in mt-3 max-w-md text-body font-medium text-ink">{loading.measures}</p>}
+                  {s.linked && <p className="animate-fade-in mt-3 max-w-md text-body font-medium text-paper">{loading.measures}</p>}
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     {!s.linked ? (
                       <button
@@ -393,14 +404,14 @@ export default function HowItWorksDemo() {
                       </>
                     )}
                   </div>
-                  <p className="mt-5 max-w-md text-small text-ink/75">{offline.note}</p>
+                  <p className="mt-5 max-w-md text-small text-paper/80">{offline.note}</p>
                 </>
               )}
 
               {s.step === 2 && (
                 <>
-                  {heading(normal ? transport.normalHeadline : transport.headline)}
-                  {body(normal ? transport.normalBody : transport.body)}
+                  {heading(normal ? transport.normalHeadline : done ? transport.doneHeadline(PEAK) : transport.headline)}
+                  {body(normal ? transport.normalBody : done ? transport.doneBody(LIMIT, OUTCOME.minutesAbove) : transport.body)}
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     {s.playback === "idle" && (
                       <>
@@ -452,13 +463,13 @@ export default function HowItWorksDemo() {
                 <>
                   {heading(normal ? warning.normalHeadline : warning.headline)}
                   {body(normal ? warning.normalBody : warning.body)}
-                  {!normal && <p className="mt-3 max-w-md text-small text-ink/75">{warning.caveat}</p>}
+                  {!normal && <p className="mt-3 max-w-md text-small text-paper/80">{warning.caveat}</p>}
                   {!normal && (
                     <div className="mt-6 max-w-md rounded-xl border-l-4 border-wheat bg-white p-5 ring-1 ring-line">
                       <p className="font-display text-title text-ink">{warning.alertTitle}</p>
                       <p className="mt-1 text-body text-ink/80">{warning.alertBody}</p>
                       {!s.acked ? (
-                        <button type="button" className={`${quietBtn} mt-4`} onClick={() => act({ type: "ack" }, warning.acked)}>
+                        <button type="button" className={`${cardBtn} mt-4`} onClick={() => act({ type: "ack" }, warning.acked)}>
                           {warning.ack}
                         </button>
                       ) : (
@@ -487,10 +498,14 @@ export default function HowItWorksDemo() {
               )}
 
               {s.step === 4 && (
-                <>
-                  {heading(buyer.headline)}
+                <div className="order-3">
                   {body(normal ? buyer.normalBody : buyer.body)}
                   <Disclosure title={buyer.question}>{buyer.answer}</Disclosure>
+                  {s.completedExample && (
+                    <p className="mt-6 max-w-md rounded-xl bg-review-bg px-4 py-3 text-body font-medium text-wheat-deep">
+                      {intro.completedNote}
+                    </p>
+                  )}
                   <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <button type="button" className={primaryBtn} onClick={replay}>
                       {nav.replay}
@@ -499,7 +514,7 @@ export default function HowItWorksDemo() {
                       {nav.feedback}
                     </Link>
                   </div>
-                </>
+                </div>
               )}
 
               {s.step > 1 && s.step < 4 && (
@@ -509,7 +524,7 @@ export default function HowItWorksDemo() {
               )}
             </div>
 
-            <div>
+            <div className={s.step === 4 ? "order-2" : undefined}>
               {s.step === 1 && <LoadingRecordCard linked={s.linked} connection={s.connection} />}
               {s.step === 2 && (
                 <Card title={cards.tripTitle}>
