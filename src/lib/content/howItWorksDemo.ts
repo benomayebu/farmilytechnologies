@@ -152,7 +152,7 @@ export const warning = {
 export const buyer = {
   stage: "Buyer / The report",
   headline: "What does the buyer still need?",
-  body: "The air beside the pallet was above the agreed limit. The buyer still needs to know whether anyone checked the food itself.",
+  body: "The air beside the pallet was above the example limit. The buyer still needs to know whether anyone checked the food itself.",
   normalBody: "The air beside the pallet stayed within the example limit. The sensor still measured air, not the food.",
   question: "What would you still ask the distributor?",
   answer: "Whether anyone checked the food itself. The sensor measured the air beside the pallet, so it can't tell you how warm the product got. Ask for the receiving team's product temperature check.",
