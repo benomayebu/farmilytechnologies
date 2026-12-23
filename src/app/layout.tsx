@@ -43,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Page changes jump straight to the top; links within a page still glide.
+      data-scroll-behavior="smooth"
       className={`${publicSans.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-body antialiased">

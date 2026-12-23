@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/PageHero";
+import Journey from "@/components/journey/Journey";
 import HowItWorksDemo from "@/components/how-it-works/Demo";
 import FaqAccordion from "@/components/how-it-works/FaqAccordion";
 import AppScreens from "@/components/AppScreens";
-import Button from "@/components/ui/Button";
+import { INSIDE_DELIVERY } from "@/lib/features";
 import { film, intro, status } from "@/lib/content/solution";
 
 export const metadata: Metadata = {
@@ -13,37 +14,28 @@ export const metadata: Metadata = {
     "Follow one simulated refrigerated delivery as the loading team, the distributor and the buyer: what the sensor measured, when a warning appeared, and what is still missing.",
 };
 
+const introLink =
+  "inline-flex min-h-11 items-center text-body font-medium text-mint underline decoration-mint/50 underline-offset-4 transition-colors duration-150 hover:decoration-mint";
+
 export default function SolutionPage() {
   return (
     <>
-      {/* A short intro, then straight into the demo. */}
-      <PageHero
-        eyebrow={intro.eyebrow}
-        title={intro.headline}
-        tone="dark"
-        backdrop={{
-          image: "/images/backgrounds/solution-loading-dock.webp",
-          mobileImage: "/images/backgrounds/solution-loading-dock-mobile.webp",
-          mobilePosition: "center",
-          bandHeight: "11rem",
-        }}
-      >
+      {/* A short intro on the same navy as the journey, so the page opens as
+          one scene. */}
+      <PageHero eyebrow={intro.eyebrow} title={intro.headline} tone="dark" compact>
         <p>{intro.sub}</p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button href={intro.start.href} variant="onDark">
-            {intro.start.label}
-          </Button>
-          {/* A plain anchor; the demo handles same-page links itself. */}
-          <a
-            href={intro.review.href}
-            className="inline-flex min-h-11 items-center text-body font-medium text-mint underline decoration-mint/50 underline-offset-4 transition-colors duration-150 hover:decoration-mint"
-          >
+        {/* Plain anchors; the journey and the demo handle same-page links. */}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={INSIDE_DELIVERY ? intro.start.href : "#demo"} className={introLink}>
+            {INSIDE_DELIVERY ? intro.start.label : intro.startDemo}
+          </a>
+          <a href={intro.review.href} className={introLink}>
             {intro.review.label}
           </a>
         </div>
       </PageHero>
 
-      <HowItWorksDemo />
+      {INSIDE_DELIVERY ? <Journey /> : <HowItWorksDemo />}
 
       <section aria-label="Questions">
         <Container className="pb-16 sm:pb-20">

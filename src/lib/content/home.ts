@@ -1,10 +1,10 @@
 export const hero = {
-  audience: "For refrigerated food distributors",
+  audience: "Cold-chain monitoring and reporting software",
   headline: "A chilled delivery is on hold. What happened?",
   subLine:
-    "FARMILY brings the shipment record, sensor location and temperature history together so buyers can see what happened and what's still missing.",
-  primaryCta: { label: "Try a simulated shipment", href: "/solution#demo" },
-  secondaryCta: { label: "Tell us about a delivery", href: "/contact" },
+    "FARMILY helps food distributors and buyers understand what happened during a delivery, using temperature readings, sensor location and shipment records.",
+  primaryCta: { label: "Look inside the truck", href: "/solution#inside" },
+  secondaryCta: { label: "See the buyer's report", href: "/solution?role=buyer#demo" },
   status: "Working demo with simulated data. Our first real-sensor trial is still ahead.",
 };
 
@@ -81,7 +81,10 @@ export const closingCta = {
   primary: { label: "Talk through your reporting process", href: "/contact" },
 };
 
-// Hero report card. Every number is worked out from the shared S2-DEMO
+// The hero's one line of evidence. The peak comes from the shipment.
+export const heroFacts = (peak: string) => ["Simulated shipment", `Peak cargo air ${peak}`, "Product temperature unknown"];
+
+// Report card for the earlier hero (see src/lib/features.ts). Every number is worked out from the shared S2-DEMO
 // readings in src/lib/demoShipment.ts. Always labelled as simulated. It shows
 // air temperature beside the pallet, never the food's own temperature.
 export const heroReport = {

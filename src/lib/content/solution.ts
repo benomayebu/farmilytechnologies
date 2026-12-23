@@ -1,8 +1,9 @@
 export const intro = {
   eyebrow: "How it works",
   headline: "Follow a refrigerated delivery",
-  sub: "One simulated chilled seafood shipment, from loading to the buyer's review. Start at the beginning or jump to the view you need.",
-  start: { label: "Start the walkthrough", href: "#demo" },
+  sub: "One simulated chilled seafood shipment, from loading to the buyer's review. Start inside the truck or jump to the view you need.",
+  start: { label: "Look inside the truck", href: "#inside" },
+  startDemo: "Start the walkthrough",
   review: { label: "Go to the buyer's review", href: "/solution?role=buyer#demo" },
 };
 

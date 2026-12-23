@@ -14,8 +14,11 @@ export const LIMIT = formatTemp(SHIPMENT.limit).replace(".0", "");
 
 export function Card({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl bg-white p-6 shadow-sm ring-1 ring-line sm:p-8 ${className}`}>
-      <p className="text-eyebrow font-semibold uppercase text-teal-deep">{cards.lot(SHIPMENT.cargo, SHIPMENT.id)}</p>
+    <div className={`rounded-2xl bg-white p-5 text-ink shadow-sm ring-1 ring-line sm:p-8 ${className}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-eyebrow font-semibold uppercase text-teal-deep">{cards.lot(SHIPMENT.cargo, SHIPMENT.id)}</p>
+        <span className="rounded-md bg-teal-deep/[0.08] px-2 py-0.5 text-xs font-semibold text-teal-deep">{cards.simulated}</span>
+      </div>
       <p className="mt-4 font-display text-h3 text-ink">{title}</p>
       {children}
     </div>
@@ -155,7 +158,7 @@ export function EvidenceCard() {
   const e = cards.evidence;
   const c = COVERAGE;
   return (
-    <section aria-labelledby="evidence-heading" className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-line sm:p-8">
+    <section aria-labelledby="evidence-heading" className="mt-6 rounded-2xl bg-white p-6 text-ink ring-1 ring-line sm:p-8">
       <h4 id="evidence-heading" className="font-display text-title text-ink">
         {e.title}
       </h4>
