@@ -153,8 +153,14 @@ export default function HowItWorksDemo() {
 
   // After Next, Back or Replay, focus the new heading. If a pressed button
   // disappeared and left focus nowhere, do the same so keyboard users keep
-  // their place. The page doesn't scroll.
+  // their place. The page doesn't scroll. Nothing moves on first load, so
+  // the first Tab still reaches the skip link and the menu.
+  const started = useRef(false);
   useEffect(() => {
+    if (!started.current) {
+      started.current = true;
+      return;
+    }
     if (focusHeading.current || document.activeElement === document.body) {
       headingRef.current?.focus({ preventScroll: true });
     }
