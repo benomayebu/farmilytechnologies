@@ -4,12 +4,14 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/ui/Button";
 import { founderStory, intro, tested, toLearn } from "@/lib/content/about";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About | FARMILY",
+export const metadata: Metadata = pageMeta({
+  path: "/about",
+  title: "About | FARMILY Technologies",
   description:
     "Who is behind FARMILY, what has been tested so far, and what we still need to learn about chilled deliveries that get questioned.",
-};
+});
 
 export default function AboutPage() {
   const bio = founderStory.bio;

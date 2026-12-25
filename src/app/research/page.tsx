@@ -6,12 +6,14 @@ import Button from "@/components/ui/Button";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import { evidence, intro, next, published, simulator, study } from "@/lib/content/research";
 import { CLEAN_OUTCOME, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Research | FARMILY",
+export const metadata: Metadata = pageMeta({
+  path: "/research",
+  title: "Research | FARMILY Technologies",
   description:
     "What FARMILY knows and is testing: the current research question and its status, earlier published work on food traceability, and the simulator behind the demo.",
-};
+});
 
 const LIMIT = formatTemp(SHIPMENT.limit).replace(".0", "");
 const W = OUTCOME.warning;
