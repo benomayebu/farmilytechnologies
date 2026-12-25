@@ -16,7 +16,7 @@ const chart = (name: string, height: number, alt: string): Picture => ({ src: `/
 
 export const pictures = {
   warningPhone: phone("early-warning", "Phone screen for simulated lot SIM-1060, chilled kingfish. A notice says it is warming toward the limit, with the newest reading, an estimate of when it reaches the limit, and four figures for the journey so far."),
-  buyerPhone: phone("buyer", "Buyer's report on a phone for simulated lot SIM-1060, chilled kingfish: highest cargo air, longest excursion, share of the journey measured and highest product temperature."),
+  buyerPhone: phone("buyer-report", "Buyer's report on a phone for simulated lot SIM-1060, chilled kingfish: highest cargo air, longest excursion, share of the journey measured and highest product temperature."),
   buyerChart: chart("buyer-chart", 1132, "Chart from the buyer's report for simulated lot SIM-1060. The cargo air line rises above the limit and falls back. The product probe line stays below the limit for the whole journey."),
   latePhone: phone("late-evidence-buyer", "Buyer's report on a phone for simulated lot SIM-1042, chilled sea bass. A notice says evidence received after sealing differs from the sealed finding, and each figure shows both results."),
   lateCompare: chart("late-evidence-compare", 833, "The distributor's comparison screen for simulated lot SIM-1042. A table sets the sealed finding beside the result with later records, which is marked as not sealed."),
