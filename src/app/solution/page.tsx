@@ -4,15 +4,20 @@ import PageHero from "@/components/PageHero";
 import Journey from "@/components/journey/Journey";
 import HowItWorksDemo from "@/components/how-it-works/Demo";
 import FaqAccordion from "@/components/how-it-works/FaqAccordion";
-import AppScreens from "@/components/AppScreens";
+import LateEvidence from "@/components/showcase/LateEvidence";
+import Steps from "@/components/showcase/Steps";
+import Button from "@/components/ui/Button";
 import { INSIDE_DELIVERY } from "@/lib/features";
+import { pilot } from "@/lib/content/showcase";
 import { film, intro, status } from "@/lib/content/solution";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How it works | FARMILY",
+export const metadata: Metadata = pageMeta({
+  path: "/solution",
+  title: "How FARMILY Works | Cold Chain Monitoring Demo",
   description:
     "Follow one simulated refrigerated delivery as the loading team, the distributor and the buyer: what the sensor measured, when a warning appeared, and what is still missing.",
-};
+});
 
 const introLink =
   "inline-flex min-h-11 items-center text-body font-medium text-mint underline decoration-mint/50 underline-offset-4 transition-colors duration-150 hover:decoration-mint";
@@ -80,12 +85,11 @@ export default function SolutionPage() {
         </Container>
       </section>
 
-      <div className="border-t border-line bg-paper-deep">
-        <AppScreens />
-      </div>
+      <Steps />
+      <LateEvidence />
 
       {/* Where things stand. Update the lists as milestones finish. */}
-      <section aria-labelledby="status-heading" className="border-t border-line">
+      <section aria-labelledby="status-heading" className="border-t border-line bg-paper-deep">
         <Container className="section-compact">
           <p className="text-eyebrow font-semibold uppercase text-teal-deep">
             {status.eyebrow}
@@ -109,6 +113,7 @@ export default function SolutionPage() {
               </div>
             ))}
           </div>
+          <Button href={pilot.primary.href} className="mt-10">{pilot.primary.label}</Button>
         </Container>
       </section>
     </>

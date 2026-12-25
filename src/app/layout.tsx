@@ -3,6 +3,7 @@ import { Public_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import IOSTapFix from "@/components/IOSTapFix";
+import { HOME, SITE_URL, pageMeta, structuredData } from "@/lib/seo";
 import "./globals.css";
 
 // One typeface for the whole site, matching the pitch deck's clean
@@ -13,31 +14,11 @@ const publicSans = Public_Sans({
   style: ["normal", "italic"],
 });
 
-const siteUrl = "https://farmilytechnologies.com";
-const title = "FARMILY | A chilled delivery is on hold. What happened?";
-const description =
-  "We're building software to help food distributors and buyers review temperature concerns together. Try a simulated chilled shipment.";
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
-  openGraph: {
-    title,
-    description,
-    url: siteUrl,
-    siteName: "FARMILY",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
-};
+export const metadata: Metadata = { metadataBase: new URL(SITE_URL), ...pageMeta(HOME) };
 
 const NO_SCRIPT_CSS =
-  ".reveal,.reveal-materialize,.animate-hero-card{opacity:1!important;transform:none!important;animation:none!important}";
+  ".reveal,.reveal-materialize,.animate-hero-card{opacity:1!important;transform:none!important;animation:none!important}" +
+  ".step-panel{display:block!important;margin-bottom:4rem}.step-tabs,.step-pager{display:none!important}";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -60,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <IOSTapFix />
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 scroll-mt-20 outline-none">

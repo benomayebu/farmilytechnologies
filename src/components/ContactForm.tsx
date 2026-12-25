@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { REASONS, reasonLabel } from "@/lib/content/contact";
 
 type Status = "idle" | "sending" | "success" | "error";
 type FieldName = "name" | "email" | "message";
@@ -45,12 +46,20 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const reasonRef = useRef<HTMLSelectElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
   // The form is replaced on success; move focus to the confirmation.
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
   }, [status]);
+
+  // Links such as /contact?reason=pilot choose the reason. The visitor can
+  // change it, and a value we don't offer is ignored.
+  useEffect(() => {
+    const label = reasonLabel(new URLSearchParams(window.location.search).get("reason"));
+    if (label && reasonRef.current) reasonRef.current.value = label;
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -190,6 +199,26 @@ export default function ContactForm() {
           className={fieldClass(!!fieldErrors.email)}
         />
         <FieldError id="email-error" message={fieldErrors.email} />
+      </div>
+
+      <div>
+        <label htmlFor="reason" className="mb-1.5 block text-small font-medium text-ink/80">
+          Reason for getting in touch (optional)
+        </label>
+        {/* Own arrow, because Safari ignores the height of its native menu button. */}
+        <div className="relative">
+          <select ref={reasonRef} id="reason" name="reason" defaultValue="" className={`${fieldClass(false)} min-h-12 appearance-none pr-12`}>
+            <option value="">Choose one</option>
+            {REASONS.map((r) => (
+              <option key={r.key} value={r.label}>
+                {r.label}
+              </option>
+            ))}
+          </select>
+          <svg aria-hidden="true" viewBox="0 0 12 8" className="pointer-events-none absolute top-1/2 right-4 w-3 -translate-y-1/2 text-ink/75" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M1 1.5l5 5 5-5" />
+          </svg>
+        </div>
       </div>
 
       <div>

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { privacyPolicy } from "@/lib/content/legal";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | FARMILY",
+export const metadata: Metadata = pageMeta({
+  path: "/privacy",
+  title: "Privacy Policy | FARMILY Technologies",
   description: "What information FARMILY collects through this website, and why.",
-};
+});
 
 export default function PrivacyPage() {
   return (

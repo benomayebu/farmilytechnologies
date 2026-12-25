@@ -15,7 +15,7 @@ export const study = {
   rows: [
     {
       label: "Status",
-      value: "Simulated trips tested. Conversations under way. The real-sensor trial hasn't started.",
+      value: "Simulated trips tested. Industry interviews are planned. The real-sensor trial hasn't started.",
     },
     {
       label: "Research question",

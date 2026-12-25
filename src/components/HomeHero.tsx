@@ -3,16 +3,13 @@ import Container from "@/components/ui/Container";
 import Link from "next/link";
 import SectionBackdrop from "@/components/ui/SectionBackdrop";
 import JourneyNav from "@/components/journey/JourneyNav";
-import { hero, heroFacts } from "@/lib/content/home";
-import { OUTCOME, formatTemp } from "@/lib/demoShipment";
+import { hero } from "@/lib/content/home";
 
 /**
  * Chapter 1, the dock. The truck has the right side, the headline asks the
- * question, and one line keeps the peak and the unknown in view. The chapter
- * bar underneath leads into the rest of the shipment.
+ * question, and the chapter bar underneath leads into the shipment.
  */
 export default function HomeHero() {
-  const facts = heroFacts(formatTemp(OUTCOME.peak));
   return (
     <>
     <section className="relative isolate flex items-center overflow-hidden bg-ink text-paper lg:min-h-[min(800px,calc(100svh-8.2rem))]">
@@ -48,15 +45,7 @@ export default function HomeHero() {
               {hero.secondaryCta.label}
             </Link>
           </div>
-          <ul className="mt-7 flex flex-wrap gap-x-2 gap-y-1 text-small font-medium text-mint">
-            {facts.map((f, i) => (
-              <li key={f}>
-                {f}
-                {i < facts.length - 1 && <span aria-hidden="true" className="ml-2 text-paper/50">·</span>}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-small text-paper/75">{hero.status}</p>
+          <p className="mt-6 text-small text-paper/75">{hero.status}</p>
         </div>
       </Container>
     </section>
