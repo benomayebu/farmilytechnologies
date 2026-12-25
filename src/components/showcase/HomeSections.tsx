@@ -24,11 +24,11 @@ export function ProductIntro() {
   ];
   return (
     <section aria-labelledby="product-heading" className="bg-paper">
-      <Container className="grid items-center gap-12 section-standard md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-16">
+      <Container className="grid items-center gap-8 section-standard md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-16">
         <Reveal>
           <h2 id="product-heading" className="font-display text-h2 text-ink">{product.headline}</h2>
           <p className="mt-4 text-body-lg text-ink/75">{product.body}</p>
-          <p className="mt-8 text-eyebrow font-semibold uppercase text-teal-deep">{lot}</p>
+          <p className="mt-6 text-eyebrow font-semibold uppercase text-teal-deep md:mt-8">{lot}</p>
           <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line">
             {facts.map((x) => (
               <div key={x.label} className="flex flex-col justify-between bg-white p-4 sm:p-5">
@@ -42,9 +42,12 @@ export function ProductIntro() {
           <Button href={product.cta.href} className="mt-7">{product.cta.label}</Button>
         </Reveal>
         <Reveal variant="materialize" delay={80}>
-          <figure className="rounded-[2rem] bg-[#e3f3ec] px-6 py-10 sm:py-12">
-            <PhoneShot picture={pictures.warningPhone} />
-            <figcaption className="mt-6 text-center"><DesignNote className="text-ink/75" /></figcaption>
+          {/* Phones show the notice only. The figures under it are already in the list above. */}
+          <figure className="flex flex-col-reverse gap-5 rounded-[2rem] bg-[#e3f3ec] px-6 pt-6 md:flex-col md:gap-6 md:py-12">
+            <div className="max-md:mx-auto max-md:aspect-[680/900] max-md:w-full max-md:max-w-[16rem] max-md:[clip-path:inset(-1rem_-2rem_0)]">
+              <PhoneShot picture={pictures.warningPhone} />
+            </div>
+            <figcaption className="text-center"><DesignNote className="text-ink/75" /></figcaption>
           </figure>
         </Reveal>
       </Container>
@@ -61,13 +64,14 @@ export function SensorQuestions() {
           <h2 id="sensors-heading" className="font-display text-h2 text-ink">{sensors.headline}</h2>
           <p className="mt-4 text-body-lg text-ink/75">{sensors.body}</p>
         </Reveal>
-        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-10">
+        <div className="mt-7 grid gap-6 md:mt-10 md:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-10">
           <Reveal className="order-last lg:order-none">
-            <figure>
+            {/* Left out on phones, where the same sensor is pictured further down. */}
+            <figure className="max-md:hidden">
               <Image src={sensors.photo.src} alt={sensors.photo.alt} width={1075} height={605} sizes="(min-width: 1024px) 440px, 90vw" className="aspect-video w-full rounded-2xl object-cover" />
               <figcaption className="mt-2 text-small text-ink/75">{sensors.photo.note}</figcaption>
             </figure>
-            <ul className="mt-5 grid grid-cols-2 gap-4">
+            <ul className="grid grid-cols-2 gap-4 md:mt-5">
               {sensors.placements.map((p) => (
                 <li key={p.label}>
                   {/* Small drawings; no resizing needed. */}
@@ -81,9 +85,9 @@ export function SensorQuestions() {
           <Reveal>
             <dl className="grid h-full gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line sm:grid-cols-2">
               {sensors.pairs.map((p) => (
-                <div key={p.question} className="bg-white p-6 sm:p-7">
+                <div key={p.question} className="bg-white px-5 py-4 sm:p-7">
                   <dt className="font-display text-title text-ink">{p.question}</dt>
-                  <dd className="mt-2 text-body text-ink/75">
+                  <dd className="mt-1 text-body text-ink/75 sm:mt-2">
                     {p.answer}
                     {"link" in p && (
                       <Link href={p.link.href} className={`${textLink} text-teal-deep decoration-teal-deep/40 hover:decoration-teal-deep`}>
@@ -120,7 +124,7 @@ export function BuyerReport() {
           <h2 id="buyer-heading" className="mt-4 font-display text-h1">{buyer.headline(air)}</h2>
           <p className="mt-5 text-body-lg text-paper/85">{buyer.body(air, probe)}</p>
         </Reveal>
-        <div className="mt-12 grid items-start gap-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-12">
+        <div className="mt-8 grid items-start gap-7 md:mt-12 md:gap-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-12">
           <Reveal variant="materialize">
             {/* The chart needs width to be read, so phones get the phone screen. */}
             <figure>
@@ -133,9 +137,9 @@ export function BuyerReport() {
             </figure>
           </Reveal>
           <Reveal delay={80}>
-            <dl>
+            <dl className="max-md:grid max-md:grid-cols-2 max-md:gap-x-6">
               {figures.map((x) => (
-                <div key={x.label} className="flex items-baseline justify-between gap-6 border-t border-paper/20 py-4 md:block lg:flex">
+                <div key={x.label} className="border-t border-paper/20 py-3 max-md:flex max-md:flex-col max-md:justify-between md:py-4 lg:flex lg:items-baseline lg:justify-between lg:gap-6">
                   <dt className="text-body text-paper/80">{x.label}</dt>
                   <dd className="shrink-0 font-display text-h3 tabular-nums">{x.value}</dd>
                 </div>
@@ -144,7 +148,7 @@ export function BuyerReport() {
             <p className="border-t border-paper/20 pt-5 text-body font-medium text-paper">{buyer.safety}</p>
           </Reveal>
         </div>
-        <Reveal className="mt-10">
+        <Reveal className="mt-7 md:mt-10">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a
               href={SAMPLE_REPORT}
@@ -171,11 +175,11 @@ export function PilotInvitation() {
   return (
     <section id="pilot" aria-labelledby="pilot-heading" className="scroll-mt-20 border-t border-line bg-paper">
       <Container className="section-standard">
-        <Reveal className="grid items-start gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-16">
+        <Reveal className="grid items-start gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-16">
           <div>
             <h2 id="pilot-heading" className="font-display text-h2 text-ink">{pilot.headline}</h2>
             <p className="mt-4 text-body-lg text-ink/75">{pilot.body}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
               <Button href={pilot.primary.href}>{pilot.primary.label}</Button>
               <Button href={SURVEY_URL} variant="ghost">{pilot.survey.label}</Button>
             </div>
@@ -189,9 +193,9 @@ export function PilotInvitation() {
           </div>
           <div className="rounded-2xl bg-white p-6 ring-1 ring-line sm:p-8">
             <h3 className="font-display text-title text-ink">{pilot.proposed}</h3>
-            <ul className="mt-4">
+            <ul className="mt-3 md:mt-4">
               {pilot.items.map((item) => (
-                <li key={item} className="border-t border-line py-3 text-body text-ink">{item}</li>
+                <li key={item} className="border-t border-line py-2 text-body text-ink md:py-3">{item}</li>
               ))}
             </ul>
             <p className="border-t border-line pt-4 text-small text-ink/75">{pilot.status}</p>

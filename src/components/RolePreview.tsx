@@ -24,7 +24,7 @@ export default function RolePreview() {
   }
 
   return (
-    <div className="mt-10">
+    <div className="mt-7 md:mt-10">
       <div role="tablist" aria-label={perspectives.tablistLabel} className="flex flex-wrap gap-2">
         {roles.map((r, i) => (
           <button
@@ -45,7 +45,7 @@ export default function RolePreview() {
               e.preventDefault();
               select(n);
             }}
-            className={`min-h-11 rounded-full px-5 py-2.5 text-body font-medium transition-colors duration-[140ms] ${
+            className={`min-h-11 rounded-full px-4 py-2.5 text-body font-medium max-sm:text-small sm:px-5 transition-colors duration-[140ms] ${
               i === active ? "bg-teal-deep text-white" : "bg-white text-ink ring-1 ring-line hover:ring-ink/40"
             }`}
           >
@@ -59,7 +59,7 @@ export default function RolePreview() {
         role="tabpanel"
         aria-labelledby={`preview-tab-${role.key}`}
         key={role.key}
-        className="animate-step-in mt-8 grid items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-x-14 md:gap-y-8"
+        className="animate-step-in mt-6 grid items-start gap-6 md:mt-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-x-14 md:gap-y-8"
         style={{ "--step-enter-x": "6px" } as CSSProperties}
       >
         <div>
@@ -81,14 +81,14 @@ export default function RolePreview() {
           {role.key === "buyer" && <BuyerCard />}
         </div>
         <figure className="md:col-start-1 md:row-start-2">
-          {/* Same 4:3 box for every role, so switching never moves the layout. */}
+          {/* Same box for every role, so switching never moves the layout. */}
           <Image
             src={role.photo}
             alt=""
             width={720}
             height={540}
             sizes="(min-width: 768px) 40vw, 100vw"
-            className="aspect-[4/3] w-full rounded-2xl bg-paper-deep object-cover"
+            className="aspect-video w-full md:aspect-[4/3] rounded-2xl bg-paper-deep object-cover"
           />
           <figcaption className="mt-3">
             <span className="block text-body text-ink">&ldquo;{role.quote}&rdquo;</span>
