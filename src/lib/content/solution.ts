@@ -48,14 +48,15 @@ export const status = {
       items: ["The new screens shown on this page", "Comparing two results side by side", "Marking a shipment as reviewed"],
     },
     {
-      key: "progress",
-      label: "In progress",
-      items: ["Talking to people who send and receive chilled food", "Connecting a first real sensor"],
-    },
-    {
       key: "planned",
       label: "Planned",
-      items: ["A first real-sensor trial", "A pilot on one delivery route", "Alerts that reach a phone"],
+      items: [
+        "Planned industry interviews with refrigerated food distributors and receiving teams",
+        "Planned integration and testing with a physical temperature sensor",
+        "A first real-sensor trial",
+        "A pilot on one delivery route",
+        "Alerts that reach a phone",
+      ],
     },
   ],
 } as const;

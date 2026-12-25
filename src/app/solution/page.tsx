@@ -98,7 +98,7 @@ export default function SolutionPage() {
             {status.headline}
           </h2>
           <p className="mt-4 max-w-2xl text-body text-ink/75">{status.note}</p>
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {status.groups.map((group) => (
               <div key={group.key} className="rounded-2xl border border-line bg-white p-6">
                 <h3 className="font-display text-title text-ink">{group.label}</h3>
