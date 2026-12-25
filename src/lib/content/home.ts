@@ -2,7 +2,7 @@ export const hero = {
   audience: "For refrigerated food distributors",
   headline: "A chilled delivery is on hold. What happened?",
   subLine:
-    "FARMILY helps distributors spot temperature problems during transport and give buyers a clear record of what happened.",
+    "FARMILY helps refrigerated food distributors identify temperature problems in transit and share verifiable shipment records with buyers at delivery.",
   primaryCta: { label: "Look inside the truck", href: "/solution#inside" },
   secondaryCta: { label: "See the buyer's report", href: "/solution?role=buyer#demo" },
   status: "Interactive prototype using simulated shipment data.",

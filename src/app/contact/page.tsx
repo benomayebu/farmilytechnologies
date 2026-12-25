@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({
   path: "/contact",
   title: "Contact and Pilots | FARMILY Technologies",
   description:
-    "Tell us how your last delivery review went, including if your current process works well. We'd like to hear from people who send, transport or receive chilled food.",
+    "Talk to FARMILY about refrigerated deliveries, a pilot or a partnership. Send a message, or share your experience in a short survey.",
 });
 
 export default function ContactPage() {
@@ -18,17 +18,12 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="How did your last delivery review go?"
+        title="Let's talk about your cold chain."
         backdrop={{ image: "/images/backgrounds/contact-symbols.webp" }}
       >
         <p>
-          We&apos;d like to hear from people who send, transport or receive
-          chilled food. A short description is enough. Please leave out
-          customer names and shipment IDs.
-        </p>
-        <p className="mt-4">
-          If your current process works well, tell us that too. It helps us
-          just as much.
+          Whether you&apos;re managing refrigerated deliveries, receiving food
+          shipments or exploring a partnership, we&apos;d like to hear from you.
         </p>
       </PageHero>
 
