@@ -1,6 +1,6 @@
-export const lastUpdated = "20 August 2026";
+export const lastUpdated = "25 December 2026";
 /** Terms changed separately, to correct the image credit. */
-export const termsUpdated = "21 December 2026";
+export const termsUpdated = "25 December 2026";
 
 export const privacyPolicy = {
   eyebrow: "Legal",
@@ -11,7 +11,7 @@ export const privacyPolicy = {
     {
       heading: "1. Information we collect",
       body: [
-        "Information you give us directly: when you submit the contact form, we receive your name, company (if provided), email address, and message.",
+        "Information you give us directly: when you submit the contact form, we receive your name, company (if provided), email address, reason for writing (if you choose one), and message.",
         "Information collected automatically: like any website, our hosting provider (Vercel) logs standard technical data for every visit (IP address, browser type and pages requested) for security and reliability purposes. We don't layer any additional tracking, advertising pixels, or analytics scripts on top of that.",
       ],
     },
@@ -27,6 +27,7 @@ export const privacyPolicy = {
       heading: "3. Who we share it with",
       body: [
         "Contact form submissions are processed by Formspree, a third-party form service, which forwards them to our email. Formspree has its own privacy policy governing how it handles that data in transit.",
+        "Our industry survey is a Google Form on Google's own site. Its questions and Google's privacy policy apply there. This site only links to it.",
         "The site itself is hosted on Vercel, which processes standard connection logs as described above.",
         "We don't share your information with anyone else, and we don't sell or rent it.",
       ],
@@ -91,7 +92,7 @@ export const termsOfUse = {
     {
       heading: "4. Third-party links and services",
       body: [
-        "This site links to and relies on third-party services (our contact form runs on Formspree; the published research chapter is hosted by Springer). We're not responsible for the content or practices of those third-party sites.",
+        "This site links to and relies on third-party services (our contact form runs on Formspree; our survey is a Google Form; the published research chapter is hosted by Springer). We're not responsible for the content or practices of those third-party sites.",
       ],
     },
     {
