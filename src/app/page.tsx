@@ -6,13 +6,38 @@ import HomeHero from "@/components/HomeHero";
 import HomeHeroReport from "@/components/HomeHeroReport";
 import RolePreview from "@/components/RolePreview";
 import { BuyerReport, PilotInvitation, ProductIntro, SensorQuestions } from "@/components/showcase/HomeSections";
-import { INSIDE_DELIVERY } from "@/lib/features";
+import StoryHero from "@/components/story/StoryHero";
+import AirOrFish from "@/components/story/AirOrFish";
+import ThreeQuestions from "@/components/story/ThreeQuestions";
+import Report from "@/components/story/Report";
+import LateReadings from "@/components/story/LateReadings";
+import Closing from "@/components/story/Closing";
+import { INSIDE_DELIVERY, STORY } from "@/lib/features";
 import { perspectives } from "@/lib/content/home";
 import { HOME, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(HOME);
 
 export default function Home() {
+  return STORY ? <StoryHome /> : <EarlierHome />;
+}
+
+/** One questioned delivery, in five scenes. */
+function StoryHome() {
+  return (
+    <>
+      <StoryHero />
+      <AirOrFish />
+      <ThreeQuestions />
+      <Report />
+      <LateReadings />
+      <Closing />
+    </>
+  );
+}
+
+/** Home before the redesign, for the switch in src/lib/features.ts. */
+function EarlierHome() {
   return (
     <>
       {INSIDE_DELIVERY ? <HomeHero /> : <HomeHeroReport />}

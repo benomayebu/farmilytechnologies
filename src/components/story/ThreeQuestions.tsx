@@ -1,0 +1,74 @@
+import Image from "next/image";
+import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import Container from "@/components/ui/Container";
+import SensorSpots from "@/components/story/SensorSpots";
+import { textLink } from "@/components/story/ui";
+import { questions as t } from "@/lib/content/story";
+import { KINGFISH as K, KINGFISH_COVERAGE as C, formatTime } from "@/lib/designShipments";
+
+function Rows({ rows }: { rows: { label: string; value: string }[] }) {
+  return (
+    <dl className="mt-5">
+      {rows.map((r) => (
+        <div key={r.label} className="border-t border-line py-2.5">
+          <dt className="text-small text-ink/75">{r.label}</dt>
+          <dd className="text-body font-semibold text-ink">{r.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Head({ status, question }: { status: string; question: string }) {
+  return (
+    <>
+      <p className="mt-6 text-small font-semibold text-teal-deep">{status}</p>
+      <h3 className="mt-1 font-display text-title text-ink">{question}</h3>
+    </>
+  );
+}
+
+function Photo({ src, alt }: { src: string; alt: string }) {
+  return <Image src={src} alt={alt} width={640} height={400} sizes="(min-width: 1024px) 370px, 92vw" className="aspect-[16/10] w-full rounded-xl object-cover" />;
+}
+
+/** Loading, transport and arrival of SIM-1060. Nothing was recorded before
+ *  loading or on arrival, and the cards say so. */
+export default function ThreeQuestions() {
+  return (
+    <section aria-labelledby="questions-heading" className="border-t border-line bg-white">
+      <Container className="section-standard">
+        <Reveal className="max-w-2xl">
+          <p className="text-small font-semibold text-teal-deep">{t.shipment(K.id, K.cargo)}</p>
+          <h2 id="questions-heading" className="mt-3 font-display text-h2 text-ink">{t.headline}</h2>
+          <p className="mt-4 text-body-lg text-ink/80">{t.body}</p>
+        </Reveal>
+        <ol className="mt-10 grid gap-14 lg:mt-14 lg:grid-cols-3 lg:gap-8">
+          <li>
+            <Photo {...t.loading.photo} />
+            <Head {...t.loading} />
+            <Rows rows={t.loading.rows(formatTime(K.air[0].at))} />
+            <p className="border-t border-line pt-3 text-body text-ink/80">{t.loading.note}</p>
+          </li>
+          <li>
+            <SensorSpots>
+              <Head {...t.transit} />
+            </SensorSpots>
+            <p className="mt-3 border-t border-line pt-3 text-body text-ink/80">{t.transit.note(C.total - C.minutes)}</p>
+          </li>
+          <li>
+            <Photo {...t.arrival.photo} />
+            <Head {...t.arrival} />
+            <Rows rows={t.arrival.rows(C.minutes, C.total, formatTime(K.delivered))} />
+            <p className="border-t border-line pt-3 text-body text-ink/80">{t.arrival.note}</p>
+          </li>
+        </ol>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+          <Link href={t.link.href} className={textLink}>{t.link.label}</Link>
+          <p className="text-small text-ink/75">{t.illustration}</p>
+        </div>
+      </Container>
+    </section>
+  );
+}
