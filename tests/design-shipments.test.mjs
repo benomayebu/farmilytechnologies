@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { KINGFISH, KINGFISH_RESULT, SEA_BASS_RESULT, SEALED, formatTime, measured } from "../src/lib/designShipments.ts";
-import { SEA_BASS } from "../src/lib/designShipments.ts";
+import { KINGFISH_COVERAGE, KINGFISH_PEAKS, SEA_BASS, coverage, longestAbove, tidy } from "../src/lib/designShipments.ts";
 import { REASONS, reasonLabel } from "../src/lib/content/contact.ts";
 import { STEPS, stepFromHash } from "../src/lib/content/showcase.ts";
 
@@ -54,4 +54,51 @@ test("contact links choose a reason the form offers, and nothing else", () => {
 
 test("the sample report is there and says it is simulated", () => {
   assert.ok(existsSync(new URL("../public/reports/farmily-sample-buyer-report-simulated.pdf", import.meta.url)));
+});
+
+test("the peaks carry their own times, and four minutes stay unknown", () => {
+  const { air, probe } = KINGFISH_PEAKS;
+  assert.deepEqual([air.temp, formatTime(air.at), probe.temp, formatTime(probe.at)], [8.6, "10:52", 3.1, "11:08"]);
+  assert.deepEqual(KINGFISH_COVERAGE, { minutes: 181, total: 185, unknown: [{ from: 540, to: 542 }, { from: 723, to: 725 }] });
+});
+
+// Each kind of bad data on its own, so a failure says which one broke.
+const at = (...pairs) => pairs.map(([m, temp]) => ({ at: m, temp }));
+test("missing readings are unknown, never filled in", () => {
+  assert.deepEqual(coverage(at([0, 2], [5, 2], [50, 2], [55, 2]), 0, 60).unknown, [{ from: 20, to: 50 }, { from: 55, to: 60 }]);
+  assert.deepEqual(coverage([], 0, 60), { minutes: 0, total: 60, unknown: [{ from: 0, to: 60 }] });
+});
+test("zero degrees is a reading, not a missing one", () => {
+  assert.deepEqual(tidy(at([0, 0], [5, -0.5])), at([0, 0], [5, -0.5]));
+  assert.equal(coverage(at([0, 0], [5, 0]), 0, 5).minutes, 5);
+});
+test("invalid readings are left out", () => {
+  assert.deepEqual(tidy(at([0, 2], [5, NaN], [10, Infinity], [15, 850], [NaN, 3], [20, null], [25, 3])), at([0, 2], [25, 3]));
+});
+test("readings out of order give the same result", () => {
+  const mixed = [...KINGFISH.air].reverse();
+  assert.deepEqual(tidy(mixed), [...KINGFISH.air]);
+  assert.equal(coverage(mixed, 540, 725).minutes, coverage(KINGFISH.air, 540, 725).minutes);
+});
+test("delayed readings change the later result, never the sealed one", () => {
+  assert.ok(SEALED.every((r) => !r.late));
+  assert.equal(SEALED.length + SEA_BASS_RESULT.lateCount, SEA_BASS.air.length);
+  assert.equal(SEA_BASS_RESULT.sealed.above, null);
+});
+test("a run that never comes back down still counts", () => {
+  assert.deepEqual(longestAbove(at([0, 2], [5, 6], [10, 7]), 5), { from: 5, to: 10 });
+});
+
+test("the redesign's wording never types a temperature or a share", () => {
+  const text = read("src/lib/content/story.ts");
+  assert.deepEqual([...text.matchAll(/\d+(\.\d)? ?°C|\d+(\.\d)?%/g)].map((m) => m[0]), []);
+  // Goals and proposals only: no result, customer or certificate may be claimed.
+  assert.ok(!/guarantee|certif|complian|proven|trusted by|saves? you|real[- ]time|AI-powered/i.test(text));
+});
+
+test("the status wording for Research matches items that exist", async () => {
+  const { statusItems } = await import("../src/lib/content/story.ts");
+  const { status } = await import("../src/lib/content/solution.ts");
+  const all = status.groups.flatMap((g) => g.items);
+  for (const k of Object.keys(statusItems)) assert.ok(all.includes(k), k);
 });
