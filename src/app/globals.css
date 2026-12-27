@@ -18,6 +18,70 @@
   --mint: #98f2cd; /* highlight, with ink text: 11.8:1 */
   --review-bg: #fff0db; /* caution background, with wheat-deep text: 6.2:1 */
   --alert-bg: #fcece6; /* measured breach, with alert text: 6.05:1 */
+  --page-width: 72rem;
+  --btn-radius: calc(infinity * 1px);
+}
+
+/* The "one questioned delivery" redesign (src/lib/features.ts). It changes
+   these values and nothing else; without it the ones above apply. */
+html[data-story] {
+  --ink: #091d32;
+  --ink-soft: #12304d;
+  --paper: #f4f7f7;
+  --paper-deep: #e6f1ee;
+  --teal-deep: #006c5b; /* white on it 6.4:1 */
+  --mint: #9af1d8;
+  --wheat-deep: #a34500; /* the air line: 6.2:1 on white */
+  --line: rgba(9, 29, 50, 0.15);
+  --page-width: 76.5rem; /* 1160px of content */
+  --btn-radius: 0.625rem;
+  --text-display: clamp(2.5rem, 1.35rem + 4.2vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --text-h2: clamp(2rem, 1.5rem + 1.9vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.03em;
+}
+
+html[data-story] :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+/* Time without readings. */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 45%, transparent) 0 1.5px, transparent 1.5px 5px);
+}
+
+/* The probe line draws itself when it is put back: a window slides open while
+   the line inside stays still. */
+@keyframes trace-window {
+  from { transform: translateX(-100%); }
+}
+@keyframes trace-hold {
+  from { transform: translateX(100%); }
+}
+.trace-in {
+  animation: trace-window 600ms var(--ease-in-out);
+}
+.trace-in > div {
+  animation: trace-hold 600ms var(--ease-in-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-in,
+  .trace-in > div {
+    animation: none;
+  }
+}
+
+/* The redesign's header: the same bar, in navy. */
+.story-header {
+  background: var(--ink);
+  color: var(--paper);
+  transition: box-shadow 300ms var(--ease-out);
+}
+.story-header.is-scrolled {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 @theme inline {
