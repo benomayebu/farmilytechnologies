@@ -29,7 +29,7 @@ function Trace({ points, color, dashed }: { points: string; color: string; dashe
 }
 
 function Dot({ at, className }: { at: Reading; className: string }) {
-  return <span aria-hidden="true" style={pos(at)} className={`absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white ${className}`} />;
+  return <span aria-hidden="true" style={pos(at)} className={`keep-colour absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white ${className}`} />;
 }
 
 export default function AirOrFish() {

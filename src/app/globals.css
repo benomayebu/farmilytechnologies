@@ -406,3 +406,24 @@ body {
     padding-block: 7rem;
   }
 }
+
+/* High contrast mode drops background colours. Keep the chosen option, the
+   chart's points and the time without readings visible. */
+@media (forced-colors: active) {
+  html[data-story] button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .hatch,
+  .keep-colour {
+    forced-color-adjust: none;
+  }
+  .hatch {
+    background-color: #fff;
+  }
+}
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  .story-header img {
+    filter: none;
+  }
+}

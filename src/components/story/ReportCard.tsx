@@ -18,8 +18,8 @@ export default function ReportCard({ as: Heading = "h3" }: { as?: "h2" | "h3" })
     { label: f.measured, value: t.covered(C.minutes, C.total) },
   ];
   const key = [
-    { label: t.legend.ok, className: "bg-teal-deep" },
-    { label: t.legend.above, className: "bg-wheat-deep" },
+    { label: t.legend.ok, className: "keep-colour bg-teal-deep" },
+    { label: t.legend.above, className: "keep-colour bg-wheat-deep" },
     { label: t.legend.unknown, className: "hatch ring-1 ring-inset ring-ink/40" },
   ];
   return (
@@ -39,7 +39,7 @@ export default function ReportCard({ as: Heading = "h3" }: { as?: "h2" | "h3" })
         ))}
       </dl>
       <p className="mt-6 text-small font-semibold text-ink">{t.bar}</p>
-      <div role="img" aria-label={t.barLabel(C.minutes, C.total, unknown, formatTime(above.from), formatTime(above.to))} className="relative mt-2 h-8 overflow-hidden rounded-md bg-teal-deep">
+      <div role="img" aria-label={t.barLabel(C.minutes, C.total, unknown, formatTime(above.from), formatTime(above.to))} className="keep-colour relative mt-2 h-8 overflow-hidden rounded-md bg-teal-deep">
         <span style={{ left: pct(above.from - K.loaded), width: pct(R.minutesAbove) }} className="absolute inset-y-0 border-x-2 border-white bg-wheat-deep" />
         {C.unknown.map((g) => (
           <span key={g.from} style={{ left: pct(g.from - K.loaded), width: pct(g.to - g.from) }} className="hatch absolute inset-y-0 bg-white" />

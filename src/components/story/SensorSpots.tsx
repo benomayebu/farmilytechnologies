@@ -48,7 +48,7 @@ export default function SensorSpots({ children }: { children: ReactNode }) {
             className="group absolute flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
           >
             <span
-              className={`h-6 w-6 rounded-full border-[3px] border-white transition-transform duration-150 ease-out group-hover:scale-110 motion-reduce:transition-none ${
+              className={`keep-colour h-6 w-6 rounded-full border-[3px] border-white transition-transform duration-150 ease-out group-hover:scale-110 motion-reduce:transition-none ${
                 i ? "bg-teal-deep" : "bg-wheat-deep"
               } ${i === at ? "scale-125 ring-2 ring-ink group-hover:scale-125" : "ring-1 ring-ink/40"}`}
             />
@@ -65,7 +65,7 @@ export default function SensorSpots({ children }: { children: ReactNode }) {
             onClick={() => setAt(i)}
             className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 text-body font-semibold ${i === at ? "bg-white text-ink shadow-sm ring-1 ring-ink/15" : "text-ink/80 hover:text-ink"}`}
           >
-            <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${i ? "bg-teal-deep" : "bg-wheat-deep"}`} />
+            <span aria-hidden="true" className={`keep-colour h-2.5 w-2.5 shrink-0 rounded-full ${i ? "bg-teal-deep" : "bg-wheat-deep"}`} />
             {s.label}
           </button>
         ))}
