@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Container from "@/components/ui/Container";
 import { ChartShot, DesignNote, PhoneShot } from "@/components/showcase/Screens";
 import { STEPS, stepFromHash, steps } from "@/lib/content/showcase";
+import { how } from "@/lib/content/story";
+import { STORY } from "@/lib/features";
 import { nextTab } from "@/lib/demoState";
 
 /**
@@ -38,7 +40,7 @@ export default function Steps() {
         <div className="max-w-2xl">
           <p className="text-eyebrow font-semibold uppercase text-teal-deep">{steps.lot}</p>
           <h2 id="steps-heading" className="mt-4 font-display text-h2 text-ink">{steps.headline}</h2>
-          <p className="mt-4 text-body-lg text-ink/75">{steps.sub}</p>
+          <p className="mt-4 text-body-lg text-ink/75">{STORY ? how.steps : steps.sub}</p>
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
@@ -76,6 +78,7 @@ export default function Steps() {
           </div>
 
           <div className="min-w-0">
+            {STORY && <Progress active={active} />}
             {STEPS.map((s, i) => (
               <div
                 key={s.short}
@@ -137,5 +140,27 @@ export default function Steps() {
         </div>
       </Container>
     </section>
+  );
+}
+
+/** Loading, transport, arrival: which part of the delivery this step is in. */
+function Progress({ active }: { active: number }) {
+  return (
+    <ol className="step-tabs mb-8 flex gap-2">
+      {how.groups.map((g, i) => {
+        const from = i ? how.groups[i - 1].to : 0;
+        const size = g.to - from;
+        const done = Math.min(1, Math.max(0, (active + 1 - from) / size));
+        const here = active >= from && active < g.to;
+        return (
+          <li key={g.label} style={{ flexGrow: size, flexBasis: 0 }} aria-current={here ? "step" : undefined}>
+            <span className={`text-small ${here ? "font-semibold text-ink" : "text-ink/75"}`}>{g.label}</span>
+            <span aria-hidden="true" className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-ink/15">
+              <span style={{ transform: `scaleX(${done})` }} className="block h-full origin-left bg-teal-deep transition-transform duration-200 ease-out motion-reduce:transition-none" />
+            </span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }

@@ -2,7 +2,11 @@ import Link from "next/link";
 import type { MouseEvent } from "react";
 import Container from "@/components/ui/Container";
 import { labels } from "@/lib/content/journey";
-import { CHAPTERS, type Chapter } from "@/lib/journey";
+import { CHAPTERS as ALL, type Chapter } from "@/lib/journey";
+import { STORY } from "@/lib/features";
+
+// The dock was the earlier Home. The redesign opens with another shipment.
+const CHAPTERS = STORY ? ALL.filter((c) => c.key !== "dock") : ALL;
 
 /**
  * Dock, Inside, Sensor, Trip, Buyer. The same bar on Home and How it works,
@@ -25,7 +29,7 @@ export default function JourneyNav({
   return (
     <nav aria-label={labels.nav} className={`border-y border-paper/15 bg-ink text-paper ${className}`}>
       <Container className="max-sm:px-3">
-        <ol className="flex sm:gap-2">
+        <ol className="flex sm:flex-wrap sm:gap-2">
           {CHAPTERS.map((c, i) => {
             const Tag = c.href.split(/[?#]/)[0] === page ? "a" : Link;
             return (

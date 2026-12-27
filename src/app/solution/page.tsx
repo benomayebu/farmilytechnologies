@@ -6,10 +6,13 @@ import HowItWorksDemo from "@/components/how-it-works/Demo";
 import FaqAccordion from "@/components/how-it-works/FaqAccordion";
 import LateEvidence from "@/components/showcase/LateEvidence";
 import Steps from "@/components/showcase/Steps";
+import Link from "next/link";
+import Status from "@/components/Status";
+import { textLink } from "@/components/story/ui";
 import Button from "@/components/ui/Button";
-import { INSIDE_DELIVERY } from "@/lib/features";
-import { pilot } from "@/lib/content/showcase";
-import { film, intro, status } from "@/lib/content/solution";
+import { INSIDE_DELIVERY, STORY } from "@/lib/features";
+import { closing, how } from "@/lib/content/story";
+import { film, intro } from "@/lib/content/solution";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -23,6 +26,46 @@ const introLink =
   "inline-flex min-h-11 items-center text-body font-medium text-mint underline decoration-mint/50 underline-offset-4 transition-colors duration-150 hover:decoration-mint";
 
 export default function SolutionPage() {
+  return STORY ? <StoryPage /> : <EarlierPage />;
+}
+
+/** The kingfish delivery first, then late readings, then the demo to try. */
+function StoryPage() {
+  return (
+    <>
+      <PageHero eyebrow={intro.eyebrow} title={intro.headline} tone="dark" compact>
+        <p>{how.sub}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={how.start.href} className={introLink}>{how.start.label}</a>
+          <a href={how.demo.href} className={introLink}>{how.demo.label}</a>
+        </div>
+      </PageHero>
+      <Steps />
+      <LateEvidence />
+      <section aria-labelledby="try-heading" className="bg-ink text-paper">
+        <Container className="pt-14 pb-10 sm:pt-20">
+          <p className="text-small font-semibold text-mint">{how.tryEyebrow}</p>
+          <h2 id="try-heading" className="mt-3 font-display text-h2">{how.tryHeading}</h2>
+          <p className="mt-4 max-w-2xl text-body-lg text-paper/85">{how.tryBody}</p>
+        </Container>
+      </section>
+      {INSIDE_DELIVERY ? <Journey /> : <HowItWorksDemo />}
+      <Extras />
+      <section aria-labelledby="stands-heading" className="border-t border-line bg-paper-deep">
+        <Container className="section-compact">
+          <h2 id="stands-heading" className="font-display text-h3 text-ink">{how.statusHeading}</h2>
+          <p className="mt-3 max-w-2xl text-body text-ink/80">{how.statusBody}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <Button href={closing.primary.href}>{closing.primary.label}</Button>
+            <Link href={how.statusLink.href} className={textLink}>{how.statusLink.label}</Link>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}
+
+function EarlierPage() {
   return (
     <>
       {/* A short intro on the same navy as the journey, so the page opens as
@@ -42,6 +85,18 @@ export default function SolutionPage() {
 
       {INSIDE_DELIVERY ? <Journey /> : <HowItWorksDemo />}
 
+      <Extras />
+      <Steps />
+      <LateEvidence />
+      <Status />
+    </>
+  );
+}
+
+/** Questions, and the recap film of S2-DEMO. */
+function Extras() {
+  return (
+    <>
       <section aria-label="Questions">
         <Container className="pb-16 sm:pb-20">
           <FaqAccordion />
@@ -82,38 +137,6 @@ export default function SolutionPage() {
               ))}
             </div>
           </details>
-        </Container>
-      </section>
-
-      <Steps />
-      <LateEvidence />
-
-      {/* Where things stand. Update the lists as milestones finish. */}
-      <section aria-labelledby="status-heading" className="border-t border-line bg-paper-deep">
-        <Container className="section-compact">
-          <p className="text-eyebrow font-semibold uppercase text-teal-deep">
-            {status.eyebrow}
-          </p>
-          <h2 id="status-heading" className="mt-4 font-display text-h3 text-ink">
-            {status.headline}
-          </h2>
-          <p className="mt-4 max-w-2xl text-body text-ink/75">{status.note}</p>
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {status.groups.map((group) => (
-              <div key={group.key} className="rounded-2xl border border-line bg-white p-6">
-                <h3 className="font-display text-title text-ink">{group.label}</h3>
-                <ul className="mt-4 flex flex-col gap-2 text-body text-ink/75">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span aria-hidden="true" className="text-teal-deep">•</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <Button href={pilot.primary.href} className="mt-10">{pilot.primary.label}</Button>
         </Container>
       </section>
     </>

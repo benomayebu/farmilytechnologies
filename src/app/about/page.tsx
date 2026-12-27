@@ -4,6 +4,10 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/ui/Button";
 import { founderStory, intro, tested, toLearn } from "@/lib/content/about";
+import { about } from "@/lib/content/story";
+import { STORY } from "@/lib/features";
+import Link from "next/link";
+import { textLink } from "@/components/story/ui";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -15,16 +19,17 @@ export const metadata: Metadata = pageMeta({
 
 export default function AboutPage() {
   const bio = founderStory.bio;
+  const top = STORY ? about : intro;
   return (
     <>
       <PageHero
         eyebrow={intro.eyebrow}
-        title={intro.headline}
+        title={top.headline}
         backdrop={{ image: "/images/backgrounds/about-crate-handover.webp" }}
       >
-        <p>{intro.body}</p>
-        <Button href={intro.cta.href} className="mt-7">
-          {intro.cta.label}
+        <p>{top.body}</p>
+        <Button href={top.cta.href} className="mt-7">
+          {top.cta.label}
         </Button>
       </PageHero>
 
@@ -54,8 +59,10 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Background: only facts that can be checked */}
-      <section aria-labelledby="background-heading" className="border-t border-line bg-paper-deep">
+      {STORY && <People />}
+
+      {/* Background: only facts that can be checked. The redesign keeps it on Research. */}
+      {!STORY && <section aria-labelledby="background-heading" className="border-t border-line bg-paper-deep">
         <Container className="section-compact">
           <h2 id="background-heading" className="font-display text-h3 text-ink">
             {founderStory.heading}
@@ -78,7 +85,28 @@ export default function AboutPage() {
             </p>
           </div>
         </Container>
-      </section>
+      </section>}
     </>
+  );
+}
+
+function People() {
+  return (
+    <section className="border-t border-line bg-paper-deep">
+      <Container className="grid gap-12 section-standard md:grid-cols-2 md:gap-16">
+        <div>
+          <h2 className="font-display text-h3 text-ink">{about.whoHeading}</h2>
+          <p className="mt-4 max-w-xl text-body-lg text-ink/80">{about.who}</p>
+          <Link href={about.research.href} className={`${textLink} mt-3`}>{about.research.label}</Link>
+        </div>
+        <div>
+          <h2 className="font-display text-h3 text-ink">{about.ideasHeading}</h2>
+          <ol className="mt-4 max-w-xl text-body-lg text-ink/80">
+            {about.ideas.map((idea) => <li key={idea} className="border-t border-line py-3">{idea}</li>)}
+          </ol>
+          <p className="mt-3 max-w-xl text-body text-ink/80">{about.ideasNote}</p>
+        </div>
+      </Container>
+    </section>
   );
 }

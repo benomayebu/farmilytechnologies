@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { STORY } from "@/lib/features";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import Container from "@/components/ui/Container";
@@ -40,13 +41,13 @@ const layerCls =
 const ring =
   "absolute left-[calc(var(--x)*1%)] top-[calc(var(--y)*1%)] size-14 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_6px_rgb(9_38_56/0.45)] hover:border-mint";
 const mainBtn =
-  "inline-flex min-h-12 items-center rounded-full bg-mint px-6 text-body font-medium text-ink transition-colors duration-150 hover:bg-paper";
+  "inline-flex min-h-12 items-center rounded-(--btn-radius) bg-mint px-6 text-body font-medium text-ink transition-colors duration-150 hover:bg-paper";
 const outlineBtn =
-  "inline-flex min-h-12 items-center rounded-full border border-paper/45 px-6 text-body font-medium text-paper transition-colors duration-150 hover:border-paper hover:bg-paper/10";
+  "inline-flex min-h-12 items-center rounded-(--btn-radius) border border-paper/45 px-6 text-body font-medium text-paper transition-colors duration-150 hover:border-paper hover:bg-paper/10";
 const quietBtn =
   "inline-flex min-h-11 items-center text-body font-medium text-paper underline decoration-paper/40 underline-offset-4 transition-colors duration-150 hover:decoration-paper";
 const turnBtn =
-  "inline-flex min-h-11 items-center rounded-full border border-paper/45 px-4 text-small font-medium text-paper transition-colors duration-150 hover:border-paper aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
+  "inline-flex min-h-11 items-center rounded-(--btn-radius) border border-paper/45 px-4 text-small font-medium text-paper transition-colors duration-150 hover:border-paper aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
 
 export default function InsideDelivery({
   view,
@@ -136,7 +137,7 @@ export default function InsideDelivery({
                 <a href="#sensor" className={mainBtn} onClick={(e) => go(e, "sensor")} onPointerEnter={ask("closeup")}>
                   {labels.inspect}
                 </a>
-                <Link href="/" className={`${quietBtn} ml-2`}>{labels.dock}</Link>
+                {!STORY && <Link href="/" className={`${quietBtn} ml-2`}>{labels.dock}</Link>}
               </>
             ) : (
               <>
