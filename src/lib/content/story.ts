@@ -144,12 +144,34 @@ export const late = {
   link: { label: "See the full comparison", href: "/solution#late-evidence" },
 };
 
+export const trust = {
+  heading: "Evidence you can understand.",
+  body: "Knowing what was measured is important. Knowing what remains uncertain matters just as much.",
+  items: [
+    { key: "record", name: "Record integrity", text: "Original sealed records remain separate from subsequent assessments, helping teams understand what changed." },
+    { key: "sensor", name: "Evidence transparency", text: "Sensor locations, missing readings and measurement coverage are made visible." },
+    { key: "checklist", name: "Responsible reporting", text: "Temperature reports support professional judgement and established receiving procedures." },
+  ],
+} as const;
+
 export const closing = {
   headline: "What happened the last time a delivery was questioned?",
-  body: "We'd like UAE distributors and receiving teams to walk us through one. It's a short conversation. You don't need to share trading partners' names or confidential files.",
-  primary: { label: "Discuss a delivery", href: "/contact?reason=discussion" },
-  pilot: { label: "Register interest in a pilot", href: "/contact?reason=pilot" },
-  survey: "Prefer to write? Take the short survey",
+  body: "We'd like UAE distributors and receiving teams to walk us through one. You don't need to share trading partners' names or confidential files.",
+  paths: [
+    {
+      audience: "Distributors and fleet operators",
+      heading: "Make delivery questions easier to answer.",
+      text: "Explore how clearer loading and temperature records could help your team investigate delivery disputes and reduce unnecessary follow-up work.",
+      action: { label: "Discuss a pilot", href: "/contact?reason=pilot" },
+    },
+    {
+      audience: "Buyers and receiving teams",
+      heading: "See what happened before delivery.",
+      text: "Explore a sample shipment report showing temperature readings, missing information and evidence that arrived later.",
+      action: { label: "Preview a buyer report", href: "/buyer-report" },
+    },
+  ],
+  survey: "Share your experience through our short survey.",
   goals: { label: "What we're working towards", href: "/research#goals" },
 };
 
