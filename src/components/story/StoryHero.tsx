@@ -44,7 +44,7 @@ export default function StoryHero() {
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <img {...narrow} fetchPriority="high" className="hero-settle h-full w-full object-cover object-right lg:object-[right_58%]" />
         </picture>
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink to-transparent to-35% lg:bg-gradient-to-r lg:from-ink lg:from-15% lg:via-ink/85 lg:via-42% lg:to-ink/0 lg:to-72%" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink to-transparent to-35% lg:bg-gradient-to-r lg:from-ink lg:from-15% lg:via-ink/85 lg:via-54% lg:to-ink/0 lg:to-80% xl:via-42% xl:to-72%" />
         <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-t from-ink/60 to-transparent to-40% lg:block" />
       </div>
     </section>

@@ -60,7 +60,7 @@ html[data-story] :is(h1, h2, h3) {
 @media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 30rem) and (orientation: landscape) {
   html[data-story] { --text-display: 2.25rem; }
   .hero-words { padding-block: 1.5rem; max-width: none; }
-  .hero-photo { position: absolute; inset: 0; aspect-ratio: auto; mask-image: linear-gradient(90deg, transparent 38%, #000 75%); }
+  .hero-photo { position: absolute; inset: 0; aspect-ratio: auto; mask-image: linear-gradient(90deg, transparent 50%, #000 92%); }
   .hero-photo .hero-settle { object-position: 100% 60%; }
 }
 
