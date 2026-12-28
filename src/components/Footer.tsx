@@ -12,7 +12,7 @@ const NAV = [
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-ink text-paper">
-      <Container className="flex flex-col gap-10 py-14 md:flex-row md:items-start md:justify-between">
+      <Container className="flex flex-col gap-10 py-14 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-xs">
           <Link href="/" aria-label="FARMILY home" className="flex items-center gap-2.5">
             {/* 579x640 source, shown 48px tall. */}
@@ -56,7 +56,7 @@ export default function Footer() {
 
       <div className="border-t border-paper/10">
         <Container className="flex flex-col gap-2 py-5 text-small text-paper/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Farmily Technologies.</p>
+          <p>© {new Date().getFullYear()} FARMILY Technologies.</p>
           <p>Working prototype. The demo uses simulated data, not a real sensor.</p>
         </Container>
       </div>

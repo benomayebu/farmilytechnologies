@@ -274,4 +274,3 @@ export const statusItems: Record<string, string> = {
   "This demo and the simulator behind it": "The interactive demo and the simulator behind it",
   "The new screens shown on this page": "The new screens shown in How it works",
 };
-/** The status list moved from How it works to Research, so "this page" is wrong there. */

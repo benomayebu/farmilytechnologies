@@ -162,6 +162,8 @@ export default function ContactForm() {
       />
       <input type="hidden" name="_subject" value="New message from farmilytechnologies.com" />
 
+      {STORY && <p className="text-small text-ink/75">Every field is required unless it says optional.</p>}
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-1.5 block text-small font-medium text-ink/80">

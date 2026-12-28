@@ -130,11 +130,11 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative rounded-sm py-1 text-body font-medium transition-colors active:opacity-60 ${look.link(active)}`}
+                className={`relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-body font-medium transition-colors active:opacity-60 ${look.link(active)}`}
               >
                 {item.label}
                 {active && (
-                  <span className={`absolute -bottom-1 left-0 h-[3px] w-full ${look.mark}`} />
+                  <span className={`absolute bottom-px left-0 h-[3px] w-full ${look.mark}`} />
                 )}
               </Link>
             );
