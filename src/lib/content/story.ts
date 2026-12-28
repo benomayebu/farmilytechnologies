@@ -177,14 +177,14 @@ export const closing = {
 
 export const goals = {
   heading: "What we're working towards",
-  lead: "These are development goals. Results will depend on customer procedures, compatible equipment and testing under real operating conditions.",
+  lead: "These are development objectives. Results will depend on customer workflows, compatible equipment, technical validation and real-world testing.",
   items: [
-    { name: "Faster receiving", text: "FARMILY aims to help receiving teams review temperature records sooner, with the goal of reducing avoidable delays at the dock." },
-    { name: "Carrier disputes", text: "FARMILY aims to help distributors organise loading and delivery records so they can present a clearer account when a shipment is disputed." },
-    { name: "Food safety decisions", text: "FARMILY is designed to support food safety teams by making temperature readings, gaps and exceptions easier to review. The responsible team makes the decision." },
-    { name: "Sensor compatibility", text: "We aim to connect FARMILY with more of the sensors and data systems distributors already use, starting with selected devices." },
-    { name: "Product temperature research", text: "We plan to study whether air readings and shipment details can help estimate how product temperatures change during transport." },
-    { name: "Potential savings", text: "We aim to test whether easier access to delivery records can reduce follow-up work, avoidable waiting and associated costs." },
+    { name: "Faster receiving", text: "FARMILY aims to help receiving teams review temperature records sooner and reduce avoidable delays." },
+    { name: "Dispute support", text: "We aim to help distributors organise clearer evidence when a delivery is disputed." },
+    { name: "Food safety support", text: "We are developing tools to help food safety professionals review temperature readings, gaps and exceptions." },
+    { name: "Sensor compatibility", text: "We aim to connect FARMILY with a growing range of existing temperature sensors and monitoring systems." },
+    { name: "Temperature research", text: "We plan to investigate whether shipment conditions can help estimate changes in product temperature." },
+    { name: "Operational savings", text: "We aim to evaluate whether clearer delivery records can reduce administrative work, unnecessary waiting and associated costs." },
   ],
 };
 
@@ -244,8 +244,22 @@ export const about = {
   headline: "Why we started with a questioned delivery",
   body: "A buyer questions a chilled delivery. The distributor has to explain what was loaded, where the sensor was, what it recorded and what nobody knows. We are building software to bring those records together.",
   cta: { label: "Discuss a delivery", href: "/contact?reason=discussion" },
-  whoHeading: "Who is building FARMILY",
-  who: "Benjamin Omayebu leads FARMILY, and co-wrote published research on keeping food supply chain records so that later changes show. FARMILY now asks a more practical question: what does a receiving team need to see when a delivery is questioned?",
+  missionHeading: "Our mission",
+  mission: "To make refrigerated deliveries easier to understand, document and investigate through clearer, more reliable temperature evidence.",
+  visionHeading: "Our vision",
+  vision: "A future where businesses across the food supply chain can make better-informed decisions using trustworthy and accessible delivery records.",
+  focus: "Our initial focus is the UAE, with a longer-term ambition to support refrigerated food supply chains across the GCC and wider international trade corridors.",
+  valuesHeading: "What we value",
+  values: [
+    { name: "Transparency", text: "Make missing information visible." },
+    { name: "Accountability", text: "Help teams understand what was recorded and when." },
+    { name: "Integrity", text: "Preserve original records and distinguish subsequent evidence." },
+    { name: "Practicality", text: "Design around real operational conditions." },
+    { name: "Collaboration", text: "Help distributors and buyers investigate delivery questions together." },
+  ],
+  whoHeading: "Benjamin Omayebu",
+  whoRole: "Founder",
+  who: "Benjamin leads FARMILY Technologies, building on his published research into verifiable food supply chain records. His focus is helping distributors and receiving teams understand what happened during refrigerated deliveries and resolve temperature-related questions with clearer evidence.",
   research: { label: "Read about the research", href: "/research#published" },
   ideasHeading: "Two ideas we haven't settled",
   ideas: [
@@ -255,10 +269,9 @@ export const about = {
   ideasNote: "They need different answers. We want to hear from people who control loading, receive goods or answer buyers' questions.",
 };
 
+/** The status list moved from How it works to Research, so "this page" is wrong there. */
 export const statusItems: Record<string, string> = {
   "This demo and the simulator behind it": "The interactive demo and the simulator behind it",
   "The new screens shown on this page": "The new screens shown in How it works",
 };
-
 /** The status list moved from How it works to Research, so "this page" is wrong there. */
-export const background = { heading: "Benjamin's background" };

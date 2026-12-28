@@ -6,8 +6,7 @@ import Button from "@/components/ui/Button";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import { evidence, intro, next, published, simulator, study } from "@/lib/content/research";
 import Status from "@/components/Status";
-import { founderStory } from "@/lib/content/about";
-import { background, goals } from "@/lib/content/story";
+import { goals } from "@/lib/content/story";
 import { STORY } from "@/lib/features";
 import { CLEAN_OUTCOME, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
 import { pageMeta } from "@/lib/seo";
@@ -133,14 +132,6 @@ export default function ResearchPage() {
               </a>
             </div>
             <p className="mt-4 text-body text-ink/75">{published.scope}</p>
-            {STORY && (
-              <>
-                <h3 className="mt-10 font-display text-title text-ink">{background.heading}</h3>
-                <ul className="mt-3 flex flex-col gap-2 text-body text-ink/80">
-                  {founderStory.bio.lines.map((line) => <li key={line}>{line}</li>)}
-                </ul>
-              </>
-            )}
           </Reveal>
         </Container>
       </section>
