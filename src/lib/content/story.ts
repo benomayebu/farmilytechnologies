@@ -112,6 +112,8 @@ export const report = {
   title: "What the buyer sees",
   figures: { air: "Highest truck air", above: "Air above the limit", probe: "Highest product probe", measured: "Trip measured" },
   minutes: (n: number) => `${n} minutes`,
+  at: (time: string) => `at ${time}`,
+  span: (from: string, to: string) => `${from} to ${to}`,
   covered: (a: number, b: number) => `${a} of ${b} min`,
   bar: "The trip, minute by minute",
   legend: { ok: "Measured, below the limit", above: "Measured, above the limit", unknown: "No readings" },
@@ -120,7 +122,7 @@ export const report = {
   unknown: (n: number) => `${n} minutes remain unknown.`,
   coverage: "Trip measured is about time with readings. It doesn't mean the temperature was in range.",
   read: { label: "How to read the report", href: "/buyer-report" },
-  download: "Download the simulated PDF",
+  download: "Download sample report (PDF)",
 };
 
 export const late = {
@@ -191,9 +193,8 @@ export const guide = {
   integrity:
     "The report can be checked for changes made after it was sealed. That is about the record only. Whether the sensor was accurate, where it sat and the condition of the food all need separate evidence.",
   pdfHeading: "Take the sample with you",
-  pdf: "A 3-page PDF of the same delivery. The delivery and the check inside it are simulated: where it says \"checked just now\", that is part of the example, not a live check.",
+  pdf: "A 3-page PDF of the same delivery. The delivery, the readings and the check for changes inside it are all simulated.",
   view: "Open the sample PDF",
-  download: "Download it",
   cta: { label: "Discuss a delivery", href: "/contact?reason=discussion" },
 };
 

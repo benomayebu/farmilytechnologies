@@ -7,6 +7,8 @@ type ButtonProps = {
   children: ReactNode;
   variant?: "primary" | "secondary" | "ghost" | "ghostOnDark" | "onDark";
   className?: string;
+  /** Save the file at `href` instead of opening it. */
+  download?: boolean;
 };
 
 const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
@@ -26,6 +28,7 @@ export default function Button({
   children,
   variant = "primary",
   className = "",
+  download = false,
 }: ButtonProps) {
   const isExternal = href.startsWith("http") || href.startsWith("mailto:");
   const classes = `group inline-flex items-center gap-2.5 rounded-(--btn-radius) px-6 py-3.5 text-body font-medium tracking-wide transition-[background-color,color,border-color,transform] duration-200 ease-out active:scale-[0.97] ${variants[variant]} ${className}`;
@@ -36,6 +39,15 @@ export default function Button({
       <ArrowRight className="h-4 w-4 shrink-0 -translate-x-0.5 transition-transform duration-200 group-hover:translate-x-0.5" />
     </>
   );
+
+  if (download) {
+    return (
+      <a href={href} download className={classes}>
+        {children}
+        <ArrowRight className="h-4 w-4 shrink-0 rotate-90" />
+      </a>
+    );
+  }
 
   if (isExternal) {
     return (

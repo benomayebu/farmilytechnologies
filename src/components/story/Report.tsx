@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
@@ -28,8 +29,8 @@ export default function Report() {
           <Reveal>
             <ReportCard />
             <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
-              <Button href={t.read.href}>{t.read.label}</Button>
-              <a href={SAMPLE_REPORT} download className={textLink}>{t.download}</a>
+              <Button href={SAMPLE_REPORT} download>{t.download}</Button>
+              <Link href={t.read.href} className={textLink}>{t.read.label}</Link>
             </div>
           </Reveal>
         </div>

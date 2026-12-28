@@ -1,7 +1,7 @@
 import { Simulated, panel } from "@/components/story/ui";
 import { report as t } from "@/lib/content/story";
 import { formatTemp } from "@/lib/demoShipment";
-import { KINGFISH as K, KINGFISH_COVERAGE as C, KINGFISH_RESULT as R, formatTime } from "@/lib/designShipments";
+import { KINGFISH as K, KINGFISH_COVERAGE as C, KINGFISH_PEAKS, KINGFISH_RESULT as R, formatTime } from "@/lib/designShipments";
 
 const pct = (m: number) => `${(m / C.total) * 100}%`;
 
@@ -12,10 +12,10 @@ export default function ReportCard({ as: Heading = "h3" }: { as?: "h2" | "h3" })
   const above = R.above!;
   const f = t.figures;
   const figures = [
-    { label: f.air, value: formatTemp(R.peak) },
-    { label: f.above, value: t.minutes(R.minutesAbove) },
-    { label: f.probe, value: formatTemp(R.probePeak) },
-    { label: f.measured, value: t.covered(C.minutes, C.total) },
+    { label: f.air, value: formatTemp(R.peak), note: t.at(formatTime(KINGFISH_PEAKS.air.at)) },
+    { label: f.above, value: t.minutes(R.minutesAbove), note: t.span(formatTime(above.from), formatTime(above.to)) },
+    { label: f.probe, value: formatTemp(R.probePeak), note: t.at(formatTime(KINGFISH_PEAKS.probe.at)) },
+    { label: f.measured, value: `${R.coverage}%`, note: t.covered(C.minutes, C.total) },
   ];
   const key = [
     { label: t.legend.ok, className: "keep-colour bg-teal-deep" },
@@ -34,7 +34,7 @@ export default function ReportCard({ as: Heading = "h3" }: { as?: "h2" | "h3" })
         {figures.map((x) => (
           <div key={x.label} className="flex flex-col justify-between bg-white p-4">
             <dt className="text-small text-ink/75">{x.label}</dt>
-            <dd className="mt-1 font-display text-title tabular-nums text-ink">{x.value}</dd>
+            <dd className="mt-1 font-display text-title tabular-nums text-ink">{x.value}<span className="block font-body text-small font-normal tracking-normal text-ink/75">{x.note}</span></dd>
           </div>
         ))}
       </dl>
