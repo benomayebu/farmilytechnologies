@@ -20,10 +20,13 @@ function Rows({ rows }: { rows: { label: string; value: string }[] }) {
   );
 }
 
-function Head({ status, question }: { status: string; question: string }) {
+function Head({ stage, status, question }: { stage: string; status: string; question: string }) {
   return (
     <>
-      <p className="mt-6 text-small font-semibold text-teal-deep">{status}</p>
+      <p className="mt-6 flex items-center gap-2.5 text-body font-semibold text-teal-deep">
+        {stage}
+        <span className={`rounded-md px-2 py-0.5 text-small font-medium text-ink ${status === "Simulated" ? "bg-mint/60" : "border border-dashed border-ink/45"}`}>{status}</span>
+      </p>
       <h3 className="mt-1 font-display text-title text-ink">{question}</h3>
     </>
   );

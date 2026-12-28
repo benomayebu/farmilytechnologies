@@ -59,7 +59,8 @@ export const questions = {
   body: "Each team can answer a different one. A missing answer should stay visible, because it is hard to fill in later.",
   shipment: (id: string, cargo: string) => `The same delivery · ${id} · ${cargo}`,
   loading: {
-    status: "Loading · Proposed",
+    stage: "Loading",
+    status: "Proposed",
     question: "What left the warehouse?",
     photo: { src: "/images/inside/truck.webp", alt: "Illustration of an open refrigerated truck at a dock, with insulated cartons strapped to a pallet inside." },
     rows: (firstAir: string) => [
@@ -70,7 +71,8 @@ export const questions = {
     note: "A loading check would record both, separately, each with its time, sensor, position and shipment.",
   },
   transit: {
-    status: "In transit · Simulated",
+    stage: "In transit",
+    status: "Simulated",
     question: "What did the sensor see?",
     choose: "Choose a sensor",
     drawing: "Drawing of a refrigerated trailer with its side cut away. One sensor hangs in the air above the cartons. Another has a probe in a carton of fish.",
@@ -85,7 +87,8 @@ export const questions = {
     note: (n: number) => `Before the first reading and after the last, ${n} minutes are unknown.`,
   },
   arrival: {
-    status: "Arrival · Proposed",
+    stage: "Arrival",
+    status: "Proposed",
     question: "What did the buyer find?",
     photo: { src: "/images/roles/buyer.webp", alt: "Illustration of a person in a hairnet and gloves writing on a clipboard beside stacked insulated cartons." },
     rows: (minutes: number, total: number, delivered: string) => [
