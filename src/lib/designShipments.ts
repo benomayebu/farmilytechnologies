@@ -13,12 +13,43 @@
 
 export type Reading = { at: number; temp: number; late?: boolean };
 
+/** Where a set of readings came from, and what it can speak for. */
+export type Sensor = { id: string | null; measures: "cargo air" | "product"; placement: string };
+
+/** What every example shares. Times are when a reading was taken, not received. */
+const common = {
+  unit: "°C",
+  timeZone: "Gulf time (UTC+4)",
+  status: "simulated",
+  coverageBasis: "A reading counts until the next one, for at most 15 minutes. Time without readings is unknown.",
+} as const;
+
+/** 0 is a real temperature. Readings without a usable time or value are left out. */
+const usable = (r: Reading) => Number.isFinite(r.at) && Number.isFinite(r.temp) && Math.abs(r.temp) < 100;
+
+/** Usable readings in time order. If two share a time, the first one stays. */
+export function tidy(readings: readonly Reading[]): Reading[] {
+  const seen = new Set<number>();
+  return readings
+    .filter((r) => usable(r) && !seen.has(r.at) && seen.add(r.at))
+    .sort((a, b) => a.at - b.at);
+}
+
 const every5 = (start: number, temps: readonly number[]): Reading[] =>
   temps.map((temp, i) => ({ at: start + i * 5, temp }));
 
 export const KINGFISH = {
+  ...common,
   id: "SIM-1060",
   cargo: "Chilled kingfish",
+  route: "Fujairah port to Al Quoz cold store",
+  date: "25 December 2026",
+  reportVersion: 1,
+  sealed: 729,
+  sensors: {
+    air: { id: "SIM-S21", measures: "cargo air", placement: "In the cargo space" },
+    probe: { id: "SIM-S22", measures: "product", placement: "On the product" },
+  } satisfies Record<string, Sensor>,
   limit: 5,
   loaded: 540,
   delivered: 725,
@@ -35,8 +66,10 @@ export const KINGFISH = {
 } as const;
 
 export const SEA_BASS = {
+  ...common,
   id: "SIM-1042",
   cargo: "Chilled sea bass",
+  sensors: { air: { id: null, measures: "cargo air", placement: "In the cargo space" } } satisfies Record<string, Sensor>,
   limit: 5,
   loaded: 1042,
   /** 19:17:40. */
@@ -54,7 +87,7 @@ const REACH = 15;
 
 /** Stretches of the journey that readings cover, joined where they touch. */
 export function measured(readings: readonly Reading[], delivered: number) {
-  const trip = readings.filter((r) => r.at <= delivered).sort((a, b) => a.at - b.at);
+  const trip = tidy(readings).filter((r) => r.at <= delivered);
   const spans: { from: number; to: number }[] = [];
   trip.forEach((r, i) => {
     const next = trip[i + 1];
@@ -75,7 +108,22 @@ export function coveragePct(readings: readonly Reading[], loaded: number, delive
 
 export const peak = (readings: readonly Reading[]) => Math.max(...readings.map((r) => r.temp));
 
-/** Longest run above the limit: from its first reading to the first one back in range. */
+/** Minutes with readings, and the stretches without. */
+export function coverage(readings: readonly Reading[], loaded: number, delivered: number) {
+  const spans = measured(readings, delivered);
+  const unknown: { from: number; to: number }[] = [];
+  let at = loaded;
+  for (const s of spans) {
+    if (s.from > at) unknown.push({ from: at, to: s.from });
+    at = s.to;
+  }
+  if (at < delivered) unknown.push({ from: at, to: delivered });
+  const minutes = spans.reduce((sum, s) => sum + s.to - s.from, 0);
+  return { minutes, total: delivered - loaded, unknown };
+}
+
+/** Longest run above the limit: from its first reading to the first one back in
+ *  range, or to the last reading if it never came back. */
 export function longestAbove(readings: readonly Reading[], limit: number): { from: number; to: number } | null {
   let best: { from: number; to: number } | null = null;
   let from: number | null = null;
@@ -86,13 +134,16 @@ export function longestAbove(readings: readonly Reading[], limit: number): { fro
       from = null;
     }
   }
+  const last = readings[readings.length - 1];
+  if (from !== null && (!best || last.at - from > best.to - best.from)) best = { from, to: last.at };
   return best;
 }
 
 export const formatTime = (minute: number) =>
   `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(Math.floor(minute % 60)).padStart(2, "0")}`;
 
-function summarise(readings: readonly Reading[], trip: { limit: number; loaded: number; delivered: number }) {
+function summarise(all: readonly Reading[], trip: { limit: number; loaded: number; delivered: number }) {
+  const readings = tidy(all);
   const above = longestAbove(readings, trip.limit);
   return {
     peak: peak(readings),
@@ -119,3 +170,9 @@ export const SEA_BASS_RESULT = {
   later: summarise(SEA_BASS.air, SEA_BASS),
   lateCount: SEA_BASS.air.length - SEALED.length,
 };
+
+const first = (readings: readonly Reading[]) => readings.find((r) => r.temp === peak(readings))!;
+/** When each kingfish sensor first reached its highest reading. */
+export const KINGFISH_PEAKS = { air: first(KINGFISH.air), probe: first(KINGFISH.probe) };
+/** Both kingfish sensors together. */
+export const KINGFISH_COVERAGE = coverage([...KINGFISH.air, ...KINGFISH.probe], KINGFISH.loaded, KINGFISH.delivered);

@@ -5,6 +5,10 @@ import Reveal from "@/components/Reveal";
 import Button from "@/components/ui/Button";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import { evidence, intro, next, published, simulator, study } from "@/lib/content/research";
+import Status from "@/components/Status";
+import { founderStory } from "@/lib/content/about";
+import { background, goals } from "@/lib/content/story";
+import { STORY } from "@/lib/features";
 import { CLEAN_OUTCOME, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
 import { pageMeta } from "@/lib/seo";
 
@@ -52,7 +56,7 @@ export default function ResearchPage() {
             </h2>
             <dl className="mt-6">
               {study.rows.map((row) => (
-                <div key={row.label} className="grid gap-1 border-t border-line py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
+                <div key={row.label} className="grid gap-1 border-t border-line py-4 sm:grid-cols-[min(12rem,35%)_minmax(0,1fr)] sm:gap-6">
                   <dt className="text-body font-semibold text-ink">{row.label}</dt>
                   <dd className="text-body text-ink/80">{row.value}</dd>
                 </div>
@@ -61,6 +65,9 @@ export default function ResearchPage() {
           </Reveal>
         </Container>
       </section>
+
+      {STORY && <Status />}
+      {STORY && <Goals />}
 
       {/* Measured, worked out, unknown */}
       <section aria-labelledby="evidence-heading" className="border-t border-line bg-paper-deep">
@@ -126,6 +133,14 @@ export default function ResearchPage() {
               </a>
             </div>
             <p className="mt-4 text-body text-ink/75">{published.scope}</p>
+            {STORY && (
+              <>
+                <h3 className="mt-10 font-display text-title text-ink">{background.heading}</h3>
+                <ul className="mt-3 flex flex-col gap-2 text-body text-ink/80">
+                  {founderStory.bio.lines.map((line) => <li key={line}>{line}</li>)}
+                </ul>
+              </>
+            )}
           </Reveal>
         </Container>
       </section>
@@ -144,7 +159,7 @@ export default function ResearchPage() {
               <p className="text-eyebrow font-semibold uppercase text-teal-deep">{simulator.method}</p>
               <SimulatedBadge />
             </div>
-            <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+            <dl className="mt-5 grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))]">
               {trips.map((t) => (
                 <div key={t.label} className={`rounded-xl p-5 ${t.alert ? "bg-alert-bg" : "bg-teal-deep/[0.08]"}`}>
                   <dt className="text-body font-medium text-ink">{t.label}</dt>
@@ -194,5 +209,25 @@ export default function ResearchPage() {
         </Container>
       </section>
     </>
+  );
+}
+
+/** Six aims. Goals only: nothing here has been shown yet. */
+function Goals() {
+  return (
+    <section id="goals" aria-labelledby="goals-heading" className="scroll-mt-20 border-t border-line">
+      <Container className="section-standard">
+        <h2 id="goals-heading" className="font-display text-h2 text-ink">{goals.heading}</h2>
+        <p className="mt-4 max-w-2xl text-body-lg text-ink/80">{goals.lead}</p>
+        <dl className="mt-10 grid gap-x-16 md:grid-cols-2">
+          {goals.items.map((g) => (
+            <div key={g.name} className="border-t border-line py-6">
+              <dt className="font-display text-title text-ink">{g.name}</dt>
+              <dd className="mt-2 max-w-prose text-body text-ink/80">{g.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
+    </section>
   );
 }

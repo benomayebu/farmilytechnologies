@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/content/story";
+import { STORY } from "@/lib/features";
 
 /** The bare domain redirects here, so this is the address search engines should keep. */
 export const SITE_URL = "https://www.farmilytechnologies.com";
@@ -8,14 +10,14 @@ export const HOME = {
   path: "/",
   title: "FARMILY Technologies | Cold Chain Monitoring and Shipment Evidence",
   description:
-    "Explore how FARMILY helps refrigerated food distributors monitor temperature changes and share verifiable shipment records with buyers.",
+    STORY ? seo.description : "Explore how FARMILY helps refrigerated food distributors monitor temperature changes and share verifiable shipment records with buyers.",
 };
 
 const image = {
-  url: "/social/farmily-link-preview.jpg",
+  url: STORY ? seo.image : "/social/farmily-link-preview.jpg",
   width: 1200,
   height: 630,
-  alt: "A refrigerated truck at a loading dock at dusk, beside the words: A chilled delivery is on hold. What happened? FARMILY, interactive prototype using simulated shipment data.",
+  alt: STORY ? seo.imageAlt : "A refrigerated truck at a loading dock at dusk, beside the words: A chilled delivery is on hold. What happened? FARMILY, interactive prototype using simulated shipment data.",
 };
 
 /**

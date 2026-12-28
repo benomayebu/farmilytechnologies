@@ -3,6 +3,7 @@ import { Public_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import IOSTapFix from "@/components/IOSTapFix";
+import { STORY } from "@/lib/features";
 import { HOME, SITE_URL, pageMeta, structuredData } from "@/lib/seo";
 import "./globals.css";
 
@@ -18,7 +19,9 @@ export const metadata: Metadata = { metadataBase: new URL(SITE_URL), ...pageMeta
 
 const NO_SCRIPT_CSS =
   ".reveal,.reveal-materialize,.animate-hero-card{opacity:1!important;transform:none!important;animation:none!important}" +
-  ".step-panel{display:block!important;margin-bottom:4rem}.step-tabs,.step-pager{display:none!important}";
+  ".step-panel{display:block!important;margin-bottom:4rem}.step-tabs,.step-pager{display:none!important}" +
+  // The redesign shows every version side by side instead of the buttons.
+  ".version{display:block!important;margin-bottom:1rem}.needs-js{display:none!important}";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -26,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // Page changes jump straight to the top; links within a page still glide.
       data-scroll-behavior="smooth"
+      data-story={STORY ? "" : undefined}
       className={`${publicSans.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-body antialiased">

@@ -1,5 +1,7 @@
 /** Why someone is writing. `key` is for links, `label` is what we receive. */
 export const REASONS = [
+  // Offered by the redesign only (src/lib/features.ts).
+  { key: "discussion", label: "Discuss a delivery", story: true },
   { key: "pilot", label: "Pilot enquiry" },
   { key: "distribution", label: "Distribution partnership" },
   { key: "sensor", label: "Sensor integration partnership" },

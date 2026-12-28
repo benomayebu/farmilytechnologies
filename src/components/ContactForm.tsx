@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { REASONS, reasonLabel } from "@/lib/content/contact";
+import { REASONS as ALL, reasonLabel } from "@/lib/content/contact";
+import { STORY } from "@/lib/features";
+
+const REASONS = ALL.filter((r) => STORY || !("story" in r));
 
 type Status = "idle" | "sending" | "success" | "error";
 type FieldName = "name" | "email" | "message";
@@ -25,6 +28,9 @@ function validate(form: HTMLFormElement): FieldErrors {
 }
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mljrzevr";
+// Review builds set NEXT_PUBLIC_CONTACT_TEST=on. The form then behaves the
+// same, but nothing leaves the browser and the confirmation says so.
+const TEST = process.env.NEXT_PUBLIC_CONTACT_TEST === "on";
 const EMAIL = "benjamin.omayebu@farmilytechnologies.com";
 // Give up after this long, so a stalled request shows the failure message.
 const TIMEOUT_MS = 15000;
@@ -48,6 +54,7 @@ export default function ContactForm() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const reasonRef = useRef<HTMLSelectElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const sending = useRef(false);
 
   // The form is replaced on success; move focus to the confirmation.
   useEffect(() => {
@@ -64,6 +71,8 @@ export default function ContactForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    // A second press before the button turns off must not send twice.
+    if (sending.current) return;
 
     // noValidate turns off the browser's bubbles, so check here instead:
     // nothing is sent until every required field is filled in.
@@ -75,11 +84,13 @@ export default function ContactForm() {
       return;
     }
 
+    sending.current = true;
     setStatus("sending");
     const formData = new FormData(form);
 
     // Formspree's own honeypot check, in addition to our hidden field.
     if (formData.get("website")) {
+      sending.current = false;
       setStatus("success");
       form.reset();
       return;
@@ -91,7 +102,7 @@ export default function ContactForm() {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = TEST ? { ok: true } : await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         body: formData,
         headers: { Accept: "application/json" },
@@ -107,6 +118,7 @@ export default function ContactForm() {
       setStatus("error");
     } finally {
       window.clearTimeout(timer);
+      sending.current = false;
     }
   }
 
@@ -118,8 +130,8 @@ export default function ContactForm() {
         role="status"
         className="animate-pop-in rounded-2xl border border-teal/30 bg-teal/[0.06] p-8 outline-none"
       >
-        <p className="font-display text-xl text-ink">Thanks. Your message has reached FARMILY.</p>
-        <p className="mt-2 text-body text-ink/75">Benjamin will reply by email.</p>
+        <p className="font-display text-xl text-ink">{TEST ? "Test version. Your message was not sent." : "Thanks. Your message has reached FARMILY."}</p>
+        <p className="mt-2 text-body text-ink/75">{TEST ? "On the live site, this is where it would confirm that FARMILY received it." : "Benjamin will reply by email."}</p>
       </div>
     );
   }
@@ -128,8 +140,8 @@ export default function ContactForm() {
   // JavaScript is off; with JavaScript, handleSubmit takes over.
   return (
     <form
-      action={FORMSPREE_ENDPOINT}
-      method="POST"
+      action={TEST ? "/contact" : FORMSPREE_ENDPOINT}
+      method={TEST ? "GET" : "POST"}
       onSubmit={handleSubmit}
       onChange={(e) => {
         // Clear a field's message as soon as the visitor starts fixing it.

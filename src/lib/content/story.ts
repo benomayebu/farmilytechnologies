@@ -1,0 +1,234 @@
+/**
+ * Wording for the "one questioned delivery" redesign (src/lib/features.ts).
+ * Two simulated shipments appear here and never share a figure: SIM-1060
+ * (kingfish) and SIM-1042 (sea bass). Figures come from designShipments.ts and
+ * are passed in, not typed. No imports, so `npm test` can read it.
+ *
+ * FARMILY is still being built, so say "is building", "aims to", "proposed".
+ */
+
+export const simulated = "Design prototype · Simulated data";
+
+export const seo = {
+  title: "FARMILY Technologies | Cold Chain Monitoring and Shipment Evidence",
+  description:
+    "FARMILY is building a way to bring loading checks, truck temperatures and receiving records together for one refrigerated delivery. Explore a simulated example.",
+  image: "/social/farmily-delivery-preview.jpg",
+  imageAlt:
+    "A refrigerated truck at a loading dock at dusk, beside the words: When a buyer questions a delivery, show what happened. FARMILY, design prototype, simulated data.",
+};
+
+export const hero = {
+  audience: "For refrigerated food distributors in the UAE",
+  headline: ["When a buyer questions a delivery,", "show what happened."],
+  body: "FARMILY is building a way to bring loading checks, truck temperatures and receiving records together for one delivery.",
+  primary: { label: "Explore a simulated delivery", href: "#air-or-fish" },
+  secondary: { label: "Discuss your process", href: "/contact?reason=discussion" },
+};
+
+export const air = {
+  headline: "Was it the air or the fish?",
+  body: (t: string) => `The air in the truck reached ${t}. What does that tell us about the fish?`,
+  hint: "Take the probe away and see what you still know.",
+  toggle: "Readings to show",
+  both: "Air and probe",
+  only: "Air only",
+  airPeak: "Air peak",
+  probePeak: "Probe peak",
+  airNow: "Air",
+  probeNow: "Probe",
+  at: (t: string) => `at ${t}`,
+  unknown: "Unknown",
+  noProbe: "No probe on the fish",
+  withProbe: (t: string) => `The probe peaked at ${t}. It measured one spot on the fish. Neither reading establishes food safety.`,
+  withoutProbe: "Without a probe, the temperature of the fish is unknown. Truck air alone can't tell us.",
+  airLine: "Cargo air",
+  probeLine: "Product probe",
+  limit: (l: string) => `${l} example limit`,
+  slider: "Move through the trip",
+  reset: "Show the peaks",
+  gaps: (n: number) => `Striped edges: no readings, so ${n} minutes are unknown. Lines join readings taken every 5 minutes.`,
+  table: (n: number) => `See all ${n} readings`,
+  tableCaption: "Every reading shown on the chart, for simulated shipment SIM-1060",
+  chart: (airPeak: string, airAt: string, probe: string | null) =>
+    `Temperature from 09:00 to 12:05. The air rises to ${airPeak} at ${airAt} and falls again. ${probe ? `The probe rises slowly to ${probe}.` : "The product temperature is unknown."}`,
+};
+
+export const questions = {
+  headline: "One delivery. Three questions.",
+  body: "Each team can answer a different one. A missing answer should stay visible, because it is hard to fill in later.",
+  shipment: (id: string, cargo: string) => `The same delivery · ${id} · ${cargo}`,
+  loading: {
+    status: "Loading · Proposed",
+    question: "What left the warehouse?",
+    photo: { src: "/images/inside/truck.webp", alt: "Illustration of an open refrigerated truck at a dock, with insulated cartons strapped to a pallet inside." },
+    rows: (firstAir: string) => [
+      { label: "Truck, before loading", value: "Not recorded" },
+      { label: "Fish, before loading", value: "Product temperature at loading unknown" },
+      { label: "First reading", value: `${firstAir}, truck air, after loading` },
+    ],
+    note: "A loading check would record both, separately, each with its time, sensor, position and shipment.",
+  },
+  transit: {
+    status: "In transit · Simulated",
+    question: "What did the sensor see?",
+    choose: "Choose a sensor",
+    drawing: "Drawing of a refrigerated trailer with its side cut away. One sensor hangs in the air above the cartons. Another has a probe in a carton of fish.",
+    air: (id: string, peak: string, at: string) => ({
+      label: "Air sensor",
+      text: `${id} measures the air in the truck. It peaked at ${peak} at ${at}. It doesn't know how warm the fish is.`,
+    }),
+    probe: (id: string, peak: string, at: string) => ({
+      label: "Product probe",
+      text: `${id} is on the fish. It peaked at ${peak} at ${at}. It speaks for that one spot, not the whole load.`,
+    }),
+    note: (n: number) => `Before the first reading and after the last, ${n} minutes are unknown.`,
+  },
+  arrival: {
+    status: "Arrival · Proposed",
+    question: "What did the buyer find?",
+    photo: { src: "/images/roles/buyer.webp", alt: "Illustration of a person in a hairnet and gloves writing on a clipboard beside stacked insulated cartons." },
+    rows: (minutes: number, total: number, delivered: string) => [
+      { label: "Trip record", value: `${minutes} of ${total} minutes measured` },
+      { label: "Delivered", value: delivered },
+      { label: "Receiving check", value: "Not recorded" },
+    ],
+    note: "A receiving check is one reading at one moment, with its own time. It sits beside the trip record and doesn't replace it.",
+  },
+  illustration: "Illustrations. The people, truck and sensors are fictional.",
+  link: { label: "Follow all seven steps", href: "/solution#steps" },
+};
+
+export const report = {
+  headline: "Give the buyer the details behind the graph.",
+  body: (minutes: string, limit: string) =>
+    `In this example, the air was above the ${limit} example limit for ${minutes}. The buyer can see that, and what nobody measured.`,
+  title: "What the buyer sees",
+  figures: { air: "Highest truck air", above: "Air above the limit", probe: "Highest product probe", measured: "Trip measured" },
+  minutes: (n: number) => `${n} minutes`,
+  covered: (a: number, b: number) => `${a} of ${b} min`,
+  bar: "The trip, minute by minute",
+  legend: { ok: "Measured, below the limit", above: "Measured, above the limit", unknown: "No readings" },
+  barLabel: (a: number, b: number, n: number, from: string, to: string) =>
+    `Of ${b} minutes, ${a} were measured and ${n} are unknown. The air was above the example limit from ${from} to ${to}.`,
+  unknown: (n: number) => `${n} minutes remain unknown.`,
+  coverage: "Trip measured is about time with readings. It doesn't mean the temperature was in range.",
+  read: { label: "How to read the report", href: "/buyer-report" },
+  download: "Download the simulated PDF",
+};
+
+export const late = {
+  shipment: (id: string) => `Another delivery · ${id} · Simulated sea bass`,
+  headline: "What if more readings arrive later?",
+  body: "A sensor can lose its signal and send its readings after the record is closed. Compare what the buyer could see before and after.",
+  toggle: "Which record to show",
+  original: "Original record",
+  updated: "Updated assessment",
+  sealed: "Sealed after delivery",
+  unsealed: "Worked out later, not sealed",
+  covered: (pct: string) => `${pct} of the trip measured`,
+  none: "No excursion recorded. Part of the trip was missing.",
+  found: (minutes: number, limit: string, peak: string) =>
+    `The later readings show ${minutes} minutes above the ${limit} example limit. The air peaked at ${peak}.`,
+  product: "Product temperature: unknown in both.",
+  keep: "The original stays unchanged. A PDF someone already downloaded doesn't update.",
+  link: { label: "See the full comparison", href: "/solution#late-evidence" },
+};
+
+export const closing = {
+  headline: "What happened the last time a delivery was questioned?",
+  body: "We'd like UAE distributors and receiving teams to walk us through one. It's a short conversation. You don't need to share trading partners' names or confidential files.",
+  primary: { label: "Discuss a delivery", href: "/contact?reason=discussion" },
+  pilot: { label: "Register interest in a pilot", href: "/contact?reason=pilot" },
+  survey: "Prefer to write? Take the short survey",
+  goals: { label: "What we're working towards", href: "/research#goals" },
+};
+
+export const goals = {
+  heading: "What we're working towards",
+  lead: "These are development goals. Results will depend on customer procedures, compatible equipment and testing under real operating conditions.",
+  items: [
+    { name: "Faster receiving", text: "FARMILY aims to help receiving teams review temperature records sooner, with the goal of reducing avoidable delays at the dock." },
+    { name: "Carrier disputes", text: "FARMILY aims to help distributors organise loading and delivery records so they can present a clearer account when a shipment is disputed." },
+    { name: "Food safety decisions", text: "FARMILY is designed to support food safety teams by making temperature readings, gaps and exceptions easier to review. The responsible team makes the decision." },
+    { name: "Sensor compatibility", text: "We aim to connect FARMILY with more of the sensors and data systems distributors already use, starting with selected devices." },
+    { name: "Product temperature research", text: "We plan to study whether air readings and shipment details can help estimate how product temperatures change during transport." },
+    { name: "Potential savings", text: "We aim to test whether easier access to delivery records can reduce follow-up work, avoidable waiting and associated costs." },
+  ],
+};
+
+export const guide = {
+  seo: {
+    title: "Sample Buyer Report | FARMILY Technologies",
+    description:
+      "Read a simulated buyer report for one refrigerated delivery: what each number means, what was measured, and what the report cannot establish.",
+  },
+  eyebrow: (id: string) => `Buyer report · ${id}`,
+  headline: "What the buyer sees, and what it means",
+  body: "This is a sample report for one simulated delivery of chilled kingfish. You can read it here or download it. You don't need to sign up.",
+  numbers: "What the numbers mean",
+  terms: (f: { air: string; airAt: string; probe: string; probeAt: string; above: string; from: string; to: string; limit: string; minutes: number; total: number; unknown: number; pct: string }) => [
+    { term: "Highest truck air", value: f.air, text: `The warmest the air got, at ${f.airAt}. Air warms and cools faster than the fish does.` },
+    { term: "Air above the limit", value: f.above, text: `From ${f.from} to ${f.to}. The ${f.limit} limit is an example set for this load. It isn't a regulation.` },
+    { term: "Highest product probe", value: f.probe, text: `The warmest the probe got, at ${f.probeAt}. It touched one spot, so it can't speak for the whole load.` },
+    { term: "Trip measured", value: f.pct, text: `The two sensors together covered ${f.minutes} of ${f.total} minutes, and ${f.unknown} are unknown. This is about time with readings, not time in range.` },
+  ],
+  limitsHeading: "What this report cannot establish",
+  limits: [
+    { term: "Whether the food is safe", text: "That is for the responsible team, following its own procedures." },
+    { term: "The temperature of the whole load", text: "Each sensor describes the place where it was." },
+    { term: "What happened without readings", text: "Those minutes are unknown. They are never counted as in range." },
+    { term: "The condition before loading", text: "The first reading came after the trip began." },
+    { term: "What the buyer found on arrival", text: "No receiving check is in this record." },
+  ],
+  integrityHeading: "What the check for changes covers",
+  integrity:
+    "The report can be checked for changes made after it was sealed. That is about the record only. Whether the sensor was accurate, where it sat and the condition of the food all need separate evidence.",
+  pdfHeading: "Take the sample with you",
+  pdf: "A 3-page PDF of the same delivery. The delivery and the check inside it are simulated: where it says \"checked just now\", that is part of the example, not a live check.",
+  view: "Open the sample PDF",
+  download: "Download it",
+  cta: { label: "Discuss a delivery", href: "/contact?reason=discussion" },
+};
+
+export const how = {
+  sub: "One simulated delivery of chilled kingfish, from the loading bay to the buyer's report. Then step inside a truck and try it yourself.",
+  start: { label: "Follow the seven steps", href: "#steps" },
+  demo: { label: "Go to the interactive demo", href: "#demo" },
+  steps: "Seven screens from the FARMILY design, following one lot from loading to the buyer. Each step says what is built and what is only designed.",
+  groups: [
+    { label: "Loading", to: 3 },
+    { label: "Transport", to: 5 },
+    { label: "Arrival", to: 7 },
+  ],
+  late: "This is a separate simulated shipment. It is not a later stage of the kingfish delivery.",
+  tryEyebrow: "S2-DEMO · Chilled seafood · Simulated data",
+  tryHeading: "Now try one yourself",
+  tryBody: "This is a third, separate delivery. It has one sensor, in the air beside the pallet, so the temperature of the food stays unknown. Look inside the truck, then see the trip as each team.",
+  statusHeading: "What exists today, and what is planned",
+  statusBody: "FARMILY is a working prototype tested with simulated data. There are no customers and no real-sensor trial yet.",
+  statusLink: { label: "See where things stand", href: "/research#status" },
+};
+
+export const about = {
+  headline: "Why we started with a questioned delivery",
+  body: "A buyer questions a chilled delivery. The distributor has to explain what was loaded, where the sensor was, what it recorded and what nobody knows. We are building software to bring those records together.",
+  cta: { label: "Discuss a delivery", href: "/contact?reason=discussion" },
+  whoHeading: "Who is building FARMILY",
+  who: "Benjamin Omayebu leads FARMILY, and co-wrote published research on keeping food supply chain records so that later changes show. FARMILY now asks a more practical question: what does a receiving team need to see when a delivery is questioned?",
+  research: { label: "Read about the research", href: "/research#published" },
+  ideasHeading: "Two ideas we haven't settled",
+  ideas: [
+    "Something nobody checked at dispatch can be hard to work out at delivery.",
+    "The check may have been done, and the record is simply hard to find.",
+  ],
+  ideasNote: "They need different answers. We want to hear from people who control loading, receive goods or answer buyers' questions.",
+};
+
+/** The status list moved from How it works to Research, so "this page" is wrong there. */
+export const statusItems: Record<string, string> = {
+  "This demo and the simulator behind it": "The interactive demo and the simulator behind it",
+  "The new screens shown on this page": "The new screens shown in How it works",
+};
+
+export const background = { heading: "Benjamin's background" };

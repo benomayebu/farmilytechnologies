@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { STORY } from "@/lib/features";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -6,6 +7,7 @@ export const dynamic = "force-static";
 const routes = [
   "",
   "/solution",
+  ...(STORY ? ["/buyer-report"] : []),
   "/about",
   "/research",
   "/contact",
