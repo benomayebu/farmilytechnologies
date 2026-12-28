@@ -13,10 +13,10 @@ const SPOTS = [
 
 /** The two sensors of SIM-1060, where each one sits. Tap a sensor or its name;
  *  no dragging. The explanation is under the drawing from the start. */
-export default function SensorSpots({ children }: { children: ReactNode }) {
+export default function SensorSpots({ children, note, className = "" }: { children: ReactNode; note: string; className?: string }) {
   const [at, setAt] = useState(0);
   return (
-    <div>
+    <div className={className}>
       <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#dfe9ee]">
         <svg viewBox="0 0 320 200" role="img" aria-label={t.drawing} className="h-full w-full">
           <path d="M0 172h320v28H0z" fill="#c3d0d8" />
@@ -55,23 +55,26 @@ export default function SensorSpots({ children }: { children: ReactNode }) {
           </button>
         ))}
       </div>
-      {children}
-      <div role="group" aria-label={t.choose} className="needs-js mt-4 grid grid-cols-2 gap-1 rounded-xl bg-ink/[0.08] p-1">
-        {SPOTS.map((s, i) => (
-          <button
-            key={s.key}
-            type="button"
-            aria-pressed={i === at}
-            onClick={() => setAt(i)}
-            className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 text-body font-semibold ${i === at ? "bg-white text-ink shadow-sm ring-1 ring-ink/15" : "text-ink/80 hover:text-ink"}`}
-          >
-            <span aria-hidden="true" className={`keep-colour h-2.5 w-2.5 shrink-0 rounded-full ${i ? "bg-teal-deep" : "bg-wheat-deep"}`} />
-            {s.label}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite" className="mt-3 text-body text-ink/80 sm:min-h-[4.8rem]">
-        {SPOTS.map((s, i) => <p key={s.key} className={`version ${i === at ? "" : "hidden"}`}>{s.text}</p>)}
+      <div>
+        {children}
+        <div role="group" aria-label={t.choose} className="needs-js mt-4 grid grid-cols-2 gap-1 rounded-xl bg-ink/[0.08] p-1">
+          {SPOTS.map((s, i) => (
+            <button
+              key={s.key}
+              type="button"
+              aria-pressed={i === at}
+              onClick={() => setAt(i)}
+              className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 text-body font-semibold ${i === at ? "bg-white text-ink shadow-sm ring-1 ring-ink/15" : "text-ink/80 hover:text-ink"}`}
+            >
+              <span aria-hidden="true" className={`keep-colour h-2.5 w-2.5 shrink-0 rounded-full ${i ? "bg-teal-deep" : "bg-wheat-deep"}`} />
+              {s.label}
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite" className="mt-3 text-body text-ink/80 sm:min-h-[4.8rem]">
+          {SPOTS.map((s, i) => <p key={s.key} className={`version ${i === at ? "" : "hidden"}`}>{s.text}</p>)}
+        </div>
+        <p className="mt-3 border-t border-line pt-3 text-body text-ink/80">{note}</p>
       </div>
     </div>
   );
