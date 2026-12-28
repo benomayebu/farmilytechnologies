@@ -6,7 +6,9 @@ import Button from "@/components/ui/Button";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import { evidence, intro, next, published, simulator, study } from "@/lib/content/research";
 import Status from "@/components/Status";
-import { goals } from "@/lib/content/story";
+import { SURVEY_URL } from "@/lib/content/showcase";
+import { closing, goals } from "@/lib/content/story";
+import { textLink } from "@/components/story/ui";
 import { STORY } from "@/lib/features";
 import { CLEAN_OUTCOME, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
 import { pageMeta } from "@/lib/seo";
@@ -196,6 +198,11 @@ export default function ResearchPage() {
               ))}
             </ul>
             <p className="mt-6 text-body text-ink/70">{next.note}</p>
+            {STORY && (
+              <a href={SURVEY_URL} target="_blank" rel="noopener noreferrer" className={`${textLink} mt-4`}>
+                {closing.survey}<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
           </Reveal>
         </Container>
       </section>
