@@ -12,18 +12,18 @@ export const simulated = "Design prototype · Simulated data";
 export const seo = {
   title: "FARMILY Technologies | Cold Chain Monitoring and Shipment Evidence",
   description:
-    "FARMILY is building a way to bring loading checks, truck temperatures and receiving records together for one refrigerated delivery. Explore a simulated example.",
+    "FARMILY is developing software to bring loading checks, temperature readings and receiving records together for refrigerated food distributors in the UAE.",
   image: "/social/farmily-delivery-preview.jpg",
   imageAlt:
     "A refrigerated truck at a loading dock at dusk, beside the words: When a buyer questions a delivery, show what happened. FARMILY, design prototype, simulated data.",
 };
 
 export const hero = {
-  audience: "For refrigerated food distributors in the UAE",
+  audience: "For refrigerated food distributors in the UAE.",
   headline: ["When a buyer questions a delivery,", "show what happened."],
-  body: "FARMILY is building a way to bring loading checks, truck temperatures and receiving records together for one delivery.",
+  body: "FARMILY is developing software to bring loading checks, temperature readings and receiving records together, helping distributors respond to delivery disputes and reduce avoidable delays.",
   primary: { label: "Explore a simulated delivery", href: "#air-or-fish" },
-  secondary: { label: "Discuss your process", href: "/contact?reason=discussion" },
+  secondary: { label: "Discuss a pilot", href: "/contact?reason=pilot" },
 };
 
 export const air = {
@@ -225,10 +225,10 @@ export const about = {
   ideasNote: "They need different answers. We want to hear from people who control loading, receive goods or answer buyers' questions.",
 };
 
-/** The status list moved from How it works to Research, so "this page" is wrong there. */
 export const statusItems: Record<string, string> = {
   "This demo and the simulator behind it": "The interactive demo and the simulator behind it",
   "The new screens shown on this page": "The new screens shown in How it works",
 };
 
+/** The status list moved from How it works to Research, so "this page" is wrong there. */
 export const background = { heading: "Benjamin's background" };
