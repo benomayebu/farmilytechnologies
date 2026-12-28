@@ -50,7 +50,7 @@ export const buyer = {
   safety: "The report describes what the sensors recorded. It does not determine whether the food is safe to consume.",
   view: "View the sample buyer report",
   download: "Download the simulated PDF",
-  fileNote: "PDF, 3 pages, 0.6 MB. No sign-up needed.",
+  fileNote: "PDF, 3 pages, 0.5 MB. No sign-up needed.",
 };
 
 export type Step = {
