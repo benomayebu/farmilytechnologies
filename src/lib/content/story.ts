@@ -49,6 +49,9 @@ export const air = {
   reset: "Show the peaks",
   gaps: (n: number) => `Striped edges: no readings, so ${n} minutes are unknown. Lines join readings taken every 5 minutes.`,
   table: (n: number) => `See all ${n} readings`,
+  tableTime: (sensor: string) => `${sensor}, time`,
+  tableTemp: (sensor: string, unit: string) => `${sensor}, ${unit}`,
+  tableMore: "Scroll inside the table to see every reading.",
   tableCaption: "Every reading shown on the chart, for simulated shipment SIM-1060",
   chart: (airPeak: string, airAt: string, probe: string | null) =>
     `Temperature from 09:00 to 12:05. The air rises to ${airPeak} at ${airAt} and falls again. ${probe ? `The probe rises slowly to ${probe}.` : "The product temperature is unknown."}`,
