@@ -6,8 +6,9 @@ import Button from "@/components/ui/Button";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import { evidence, intro, next, published, simulator, study } from "@/lib/content/research";
 import Status from "@/components/Status";
-import { founderStory } from "@/lib/content/about";
-import { background, goals } from "@/lib/content/story";
+import { SURVEY_URL } from "@/lib/content/showcase";
+import { closing, goals } from "@/lib/content/story";
+import { textLink } from "@/components/story/ui";
 import { STORY } from "@/lib/features";
 import { CLEAN_OUTCOME, OUTCOME, SHIPMENT, formatTemp } from "@/lib/demoShipment";
 import { pageMeta } from "@/lib/seo";
@@ -133,14 +134,6 @@ export default function ResearchPage() {
               </a>
             </div>
             <p className="mt-4 text-body text-ink/75">{published.scope}</p>
-            {STORY && (
-              <>
-                <h3 className="mt-10 font-display text-title text-ink">{background.heading}</h3>
-                <ul className="mt-3 flex flex-col gap-2 text-body text-ink/80">
-                  {founderStory.bio.lines.map((line) => <li key={line}>{line}</li>)}
-                </ul>
-              </>
-            )}
           </Reveal>
         </Container>
       </section>
@@ -205,6 +198,11 @@ export default function ResearchPage() {
               ))}
             </ul>
             <p className="mt-6 text-body text-ink/70">{next.note}</p>
+            {STORY && (
+              <a href={SURVEY_URL} target="_blank" rel="noopener noreferrer" className={`${textLink} mt-4`}>
+                {closing.survey}<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
           </Reveal>
         </Container>
       </section>

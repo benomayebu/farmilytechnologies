@@ -44,7 +44,7 @@ export default function Steps() {
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
-          <div role="tablist" aria-label={steps.listLabel} className="step-tabs grid grid-cols-7 gap-1 self-start lg:sticky lg:top-40 lg:grid-cols-1">
+          <div role="tablist" aria-label={steps.listLabel} className="step-tabs grid grid-cols-7 gap-1 self-start max-[389px]:-mx-[1.125rem] max-[389px]:gap-0 lg:sticky lg:top-40 lg:grid-cols-1">
             {STEPS.map((s, i) => (
               <button
                 key={s.short}

@@ -102,6 +102,9 @@ export default function ContactForm() {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
+      // Longer than a double click, so its second click can't land on whatever
+      // moves up when the confirmation replaces the form.
+      const settle = new Promise((done) => setTimeout(done, 600));
       const response = TEST ? { ok: true } : await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         body: formData,
@@ -109,6 +112,7 @@ export default function ContactForm() {
         signal: controller.signal,
       });
       if (response.ok) {
+        await settle;
         setStatus("success");
         form.reset();
       } else {
@@ -161,6 +165,8 @@ export default function ContactForm() {
         aria-hidden="true"
       />
       <input type="hidden" name="_subject" value="New message from farmilytechnologies.com" />
+
+      {STORY && <p className="text-small text-ink/75">Every field is required unless it says optional.</p>}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>

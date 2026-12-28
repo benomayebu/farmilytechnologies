@@ -11,6 +11,7 @@ import AirOrFish from "@/components/story/AirOrFish";
 import ThreeQuestions from "@/components/story/ThreeQuestions";
 import Report from "@/components/story/Report";
 import LateReadings from "@/components/story/LateReadings";
+import Trust from "@/components/story/Trust";
 import Closing from "@/components/story/Closing";
 import { INSIDE_DELIVERY, STORY } from "@/lib/features";
 import { perspectives } from "@/lib/content/home";
@@ -31,6 +32,7 @@ function StoryHome() {
       <ThreeQuestions />
       <Report />
       <LateReadings />
+      <Trust />
       <Closing />
     </>
   );

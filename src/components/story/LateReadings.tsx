@@ -15,8 +15,8 @@ export default function LateReadings() {
   const [view, setView] = useState<"original" | "updated">("original");
   const limit = formatTemp(S.limit).replace(".0", "");
   const versions = [
-    { key: "original", name: t.original, note: t.sealed, pct: R.sealed.coverage, text: t.none },
-    { key: "updated", name: t.updated, note: t.unsealed, pct: R.later.coverage, text: t.found(R.later.minutesAbove, limit, formatTemp(R.later.peak)) },
+    { key: "original", name: t.original, note: t.sealed, r: R.sealed },
+    { key: "updated", name: t.updated, note: t.unsealed, r: R.later },
   ];
   return (
     <section aria-labelledby="late-readings-heading" className="border-t border-line bg-paper-deep">
@@ -32,18 +32,29 @@ export default function LateReadings() {
           <Link href={t.link.href} className={`${textLink} mt-1`}>{t.link.label}</Link>
         </div>
         <div className={`${panel} min-w-0 p-5 sm:p-8`}>
-          <div aria-live="polite" className="sm:min-h-44">
+          <div aria-live="polite">
             {versions.map((v) => (
               <div key={v.key} className={`version ${v.key === view ? "" : "hidden"}`}>
                 <h3 className="text-body font-semibold text-ink">{v.name} <span className="font-normal text-ink/75 max-sm:block"><span className="max-sm:hidden">· </span>{v.note}</span></h3>
-                <p className="mt-2 font-display text-h3 tabular-nums text-ink">{t.covered(`${v.pct}%`)}</p>
-                <p className="mt-2 text-body text-ink/80">{v.text}</p>
+                <p className="mt-2 font-display text-h3 tabular-nums text-ink">{t.covered(`${v.r.coverage}%`)}</p>
+                <dl className="mt-4 text-body">
+                  {[
+                    { term: t.rows.excursion, value: v.r.minutesAbove ? t.minutes(v.r.minutesAbove, limit) : t.none },
+                    { term: t.rows.air, value: formatTemp(v.r.peak) },
+                    { term: t.rows.product, value: t.unknown },
+                  ].map((x) => (
+                    <div key={x.term} className="flex flex-wrap justify-between gap-x-6 border-t border-line py-2">
+                      <dt className="text-ink/75">{x.term}</dt>
+                      <dd className="font-semibold tabular-nums text-ink">{x.value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             ))}
-            <p className="mt-1 text-body text-ink/80">{t.product}</p>
           </div>
           <div className="mt-6"><LateChart later={view === "updated"} /></div>
-          <Simulated className="mt-4" />
+          <p className="mt-3 text-small text-ink/75">{t.limit(limit)}</p>
+          <Simulated className="mt-1" />
         </div>
       </Container>
     </section>

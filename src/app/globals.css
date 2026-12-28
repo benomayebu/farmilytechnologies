@@ -48,6 +48,61 @@ html[data-story] :is(h1, h2, h3) {
   text-wrap: balance;
 }
 
+/* Phones: the longest line of the hero headline fits whole, so no word is
+   left alone on the last line. */
+@media (max-width: 39.99rem) {
+  html[data-story] {
+    --text-display: clamp(1.75rem, calc((100vw - 3rem) / 9.7), 2.6rem);
+  }
+}
+
+/* A phone on its side: less empty space, and the truck beside the words. */
+@media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 30rem) and (orientation: landscape) {
+  html[data-story] { --text-display: 2.25rem; }
+  .hero-words { padding-block: 1.5rem; max-width: none; }
+  .hero-photo { position: absolute; inset: 0; aspect-ratio: auto; mask-image: linear-gradient(90deg, transparent 50%, #000 92%); }
+  .hero-photo .hero-settle { object-position: 100% 60%; }
+}
+
+/* Paragraphs don't end on a single short word where the browser can help. */
+@layer base {
+  html[data-story] main p {
+    text-wrap: pretty;
+  }
+}
+
+/* The hero photo is 1672px wide. On very wide screens it stops growing and
+   fades into the navy, so the truck stays sharp and whole. */
+@media (min-width: 121rem) {
+  .hero-photo {
+    width: 120rem;
+    left: calc(50% - 60rem) !important;
+    right: auto !important;
+    mask-image: linear-gradient(90deg, #000 90%, transparent);
+  }
+}
+
+/* One slow settle when Home opens. The words don't wait for it. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-settle {
+    animation: hero-settle 1400ms var(--ease-out);
+    transform-origin: 80% 60%;
+  }
+}
+@keyframes hero-settle {
+  from { transform: scale(1.04); }
+}
+
+/* A shadow at the top or bottom while there are more rows to scroll to. */
+.scroll-cue {
+  background:
+    linear-gradient(#fff 40%, transparent) top / 100% 2.5rem local,
+    linear-gradient(transparent, #fff 60%) bottom / 100% 2.5rem local,
+    linear-gradient(transparent, rgba(9, 29, 50, 0.18)) bottom / 100% 0.9rem scroll;
+  background-repeat: no-repeat;
+  background-color: #fff;
+}
+
 /* Time without readings. */
 .hatch {
   background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 45%, transparent) 0 1.5px, transparent 1.5px 5px);

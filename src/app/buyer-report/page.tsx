@@ -40,7 +40,11 @@ export default function BuyerReportPage() {
 
       <section aria-labelledby="numbers-heading">
         <Container className="grid items-start gap-12 section-compact lg:grid-cols-2 lg:gap-16">
-          <div className="lg:sticky lg:top-28"><ReportCard as="h2" /></div>
+          <div className="lg:sticky lg:top-28">
+            <ReportCard as="h2" />
+            <Button href={SAMPLE_REPORT} download className="mt-6">{report.download}</Button>
+            <p className="mt-2 text-small text-ink/75">{buyer.fileNote}</p>
+          </div>
           <div>
             <h2 id="numbers-heading" className="font-display text-h3 text-ink">{t.numbers}</h2>
             <dl className="mt-5">
@@ -80,7 +84,7 @@ export default function BuyerReportPage() {
               <a href={SAMPLE_REPORT} target="_blank" rel="noopener" className={textLink}>
                 {t.view}<span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <a href={SAMPLE_REPORT} download className={textLink}>{t.download}</a>
+              <a href={SAMPLE_REPORT} download className={textLink}>{report.download}</a>
             </div>
             <p className="mt-1 text-small text-ink/75">{buyer.fileNote}</p>
             <Button href={t.cta.href} className="mt-8">{t.cta.label}</Button>

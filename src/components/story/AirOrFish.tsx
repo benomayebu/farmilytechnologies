@@ -168,24 +168,24 @@ export default function AirOrFish() {
             <summary className="inline-flex min-h-11 cursor-pointer items-center text-body font-semibold text-teal-deep underline decoration-teal-deep/40 underline-offset-4 hover:decoration-teal-deep">
               {t.table(both ? K.air.length + K.probe.length : K.air.length)}
             </summary>
-            <div tabIndex={0} role="region" aria-label={t.tableCaption} className="max-h-72 overflow-auto overscroll-contain rounded-lg ring-1 ring-line">
+            <p className="mb-2 text-small text-ink/75">{t.tableMore}</p>
+            <div tabIndex={0} role="region" aria-label={t.tableCaption} className="scroll-cue max-h-72 overflow-auto rounded-lg ring-1 ring-line">
               <table className="w-full border-collapse text-left text-small tabular-nums">
                 <caption className="sr-only">{t.tableCaption}</caption>
                 <thead className="sticky top-0 bg-paper-deep">
                   <tr>
-                    <th scope="col" className="px-3 py-2">{t.airLine}</th>
-                    <th scope="col" className="px-3 py-2">{K.unit}</th>
-                    {both && <th scope="col" className="px-3 py-2">{t.probeLine}</th>}
-                    {both && <th scope="col" className="px-3 py-2">{K.unit}</th>}
+                    {(both ? [t.airNow, t.probeNow] : [t.airNow]).flatMap((s) => [t.tableTime(s), t.tableTemp(s, K.unit)]).map((h) => (
+                      <th key={h} scope="col" className="px-2 py-2 align-bottom sm:px-3">{h}</th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
                   {K.air.map((r, i) => (
                     <tr key={r.at} className="border-t border-line">
-                      <td className="px-3 py-1.5">{formatTime(r.at)}</td>
-                      <td className="px-3 py-1.5">{r.temp.toFixed(1)}</td>
-                      {both && <td className="px-3 py-1.5">{formatTime(K.probe[i].at)}</td>}
-                      {both && <td className="px-3 py-1.5">{K.probe[i].temp.toFixed(1)}</td>}
+                      <td className="px-2 py-1.5 sm:px-3">{formatTime(r.at)}</td>
+                      <td className="px-2 py-1.5 sm:px-3">{r.temp.toFixed(1)}</td>
+                      {both && <td className="px-2 py-1.5 sm:px-3">{formatTime(K.probe[i].at)}</td>}
+                      {both && <td className="px-2 py-1.5 sm:px-3">{K.probe[i].temp.toFixed(1)}</td>}
                     </tr>
                   ))}
                 </tbody>

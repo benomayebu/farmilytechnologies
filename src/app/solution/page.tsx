@@ -56,7 +56,7 @@ function StoryPage() {
           <h2 id="stands-heading" className="font-display text-h3 text-ink">{how.statusHeading}</h2>
           <p className="mt-3 max-w-2xl text-body text-ink/80">{how.statusBody}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <Button href={closing.primary.href}>{closing.primary.label}</Button>
+            <Button href={closing.paths[0].action.href}>{closing.paths[0].action.label}</Button>
             <Link href={how.statusLink.href} className={textLink}>{how.statusLink.label}</Link>
           </div>
         </Container>
