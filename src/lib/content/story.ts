@@ -128,18 +128,19 @@ export const report = {
 export const late = {
   shipment: (id: string) => `Another delivery · ${id} · Simulated sea bass`,
   headline: "What if more readings arrive later?",
-  body: "A sensor can lose its signal and send its readings after the record is closed. Compare what the buyer could see before and after.",
+  body: "A sensor can lose its signal and send its readings after the record is closed. They cover time nobody could see before, so the finding can change.",
   toggle: "Which record to show",
   original: "Original record",
   updated: "Updated assessment",
   sealed: "Sealed after delivery",
   unsealed: "Worked out later, not sealed",
   covered: (pct: string) => `${pct} of the trip measured`,
-  none: "No excursion recorded. Part of the trip was missing.",
-  found: (minutes: number, limit: string, peak: string) =>
-    `The later readings show ${minutes} minutes above the ${limit} example limit. The air peaked at ${peak}.`,
-  product: "Product temperature: unknown in both.",
-  keep: "The original stays unchanged. A PDF someone already downloaded doesn't update.",
+  rows: { excursion: "Time above the limit", air: "Highest cargo air", product: "Product temperature" },
+  none: "None recorded",
+  minutes: (n: number, limit: string) => `${n} minutes above ${limit}`,
+  unknown: "Unknown",
+  limit: (l: string) => `The ${l} limit is an example. No probe was used, so the product stays unknown.`,
+  keep: "The original stays separate and unchanged, so anyone can see what the buyer knew at the time. A PDF is a fixed copy, so one already downloaded can't update itself.",
   link: { label: "See the full comparison", href: "/solution#late-evidence" },
 };
 
